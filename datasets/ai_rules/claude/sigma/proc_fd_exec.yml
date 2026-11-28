@@ -1,0 +1,47 @@
+# file: proc_fd_exec.yml
+title: Thực thi qua /proc/*/fd, /dev/fd hoặc binary đã bị xoá
+id: c4e8b2f1-6a9d-4e3c-b7f0-2d5a8e1c6b94
+status: experimental
+description: |
+  Rule bắt ba trường hợp:
+  - execve trực tiếp đường dẫn /proc/<pid|self|thread-self>/fd/N hoặc /dev/fd/N;
+  - exe kết thúc bằng " (deleted)", tức binary đã bị unlink trước khi exec;
+  - shell/interpreter/ld.so chạy file qua fd, ví dụ "bash /dev/fd/63" sinh ra từ
+    "bash <(curl ...)", "python3 /proc/self/fd/3", hoặc
+    "/lib64/ld-linux-x86-64.so.2 /proc/self/fd/3".
+  Giả định:
+  - auditd ghi execve/execveat trên x86_64 (59/322). cmdline là các đối số EXECVE nối
+    bằng dấu cách. paths là danh sách tên trong bản ghi PATH.
+  - Exec từ memfd bị loại để không trùng với rule memfd_exec. Exception tối thiểu là
+    runc. /proc/self/exe không bị tính (Go/runc dùng hợp lệ).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1620/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_fd_exec:
+    - paths|re: '^/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+$'
+    - argv0|re: '^/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+$'
+    - exe|endswith: ' (deleted)'
+    - cmdline|re: '^(\S*/)?(busybox\s+)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|(ba|da|z|k|a|mk)?sh|ld-(linux|musl)\S*)(\s+-\S+)*\s+/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+(\s|$)'
+  filter_memfd:
+    exe|startswith: '/memfd:'
+  filter_runc:
+    comm|startswith: 'runc'
+  condition: sel_exec and sel_fd_exec and not filter_memfd and not filter_runc
+falsepositives:
+  - Script quản trị dùng process substitution với nguồn tin cậy
+level: high

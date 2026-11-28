@@ -1,0 +1,24 @@
+title: Linux socketpair Usage
+id: c2d3e4f5-a6b7-8c9d-0e1f-2a3b4c5d6e7f
+status: experimental
+description: >
+  Phát hiện syscall socketpair trên Linux. Socketpair thường được dùng
+  để thiết lập kênh liên lạc giữa các process, có thể bị lạm dụng trong
+  các kỹ thuật fileless (ví dụ: chuyển payload qua socket).
+references:
+  - https://man7.org/linux/man-pages/man2/socketpair.2.html
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'socketpair'
+  condition: selection_syscall
+falsepositives:
+  - Legitimate applications using socketpair for IPC (e.g., SSH, X11, container runtimes)
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004

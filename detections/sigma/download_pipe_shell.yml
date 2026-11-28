@@ -1,0 +1,23 @@
+title: Downloaded Content Piped Into A Shell In Container
+id: 5b0d6f0e-2f5e-4c3a-9a51-6c1f6c8a0a02
+status: experimental
+description: |
+  A command line that pipes into a shell (curl ... | sh), so the downloaded script never lands on disk.
+  Mirrors SentinelAI indicator f_cmd_pipe_to_shell. DESIGN-AWARE (D-027).
+author: Group 8 (SentinelAI Lab 1, drafted with Claude Code)
+date: 2026-11-12
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    cmdline|re: '\|\s*(?:/\S*/)?(?:ba|da|z)?sh\b'
+  condition: selection
+falsepositives:
+  - install scripts and build steps that pipe into sh
+level: high

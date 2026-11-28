@@ -1,0 +1,284 @@
+# ============================================================================
+# falco.yaml - Bộ rule phát hiện thực thi fileless trong container Docker
+# Nạp SAU falco_rules.yaml mặc định (sử dụng macro/list có sẵn)
+# Falco 0.45, driver modern_ebpf
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# Danh sách (lists) - có thể mở rộng
+# ---------------------------------------------------------------------------
+- list: shell_binaries
+  items: [sh, bash, dash, zsh, ksh, csh, tcsh, ash, busybox]
+
+- list: interpreter_binaries
+  items: [python, python3, perl, ruby, node, php, lua]
+
+- list: suspicious_interpreters
+  items: [python, python3, perl, ruby, php]
+
+- list: base64_binaries
+  items: [base64, openssl]
+
+- list: dd_binaries
+  items: [dd]
+
+- list: mkfifo_binaries
+  items: [mkfifo]
+
+- list: known_ptrace_binaries
+  items: [strace, ltrace, gdb, ptrace, perf, bpftrace]
+
+- list: known_ld_preload_images
+  items: []   # Thêm image hợp pháp nếu cần
+
+# ---------------------------------------------------------------------------
+# Macro (macros) - kết hợp điều kiện có sẵn
+# ---------------------------------------------------------------------------
+- macro: container_spawned_process
+  condition: spawned_process and container.id != host
+
+- macro: execution_from_memfd
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (evt.arg.flags contains "EXE_FROM_MEMFD" or
+     proc.exepath startswith "memfd:" or
+     proc.exe startswith "/memfd:")
+
+- macro: execution_from_proc_self_fd
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (proc.exe startswith "/proc/self/fd/" or
+     proc.exepath startswith "/proc/self/fd/")
+
+- macro: execution_from_dev_shm
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (proc.exe startswith "/dev/shm/" or
+     (proc.cwd startswith "/dev/shm/" and proc.exe startswith "./"))
+
+- macro: execveat_syscall
+  condition: evt.type = execveat
+
+- macro: ptrace_attach
+  condition: >
+    evt.type = ptrace and evt.dir = > and
+    evt.arg.request in (5, 6, 11, 16, 20, 27) and
+    not proc.name in (known_ptrace_binaries)
+
+- macro: ld_preload_in_env
+  condition: >
+    evt.type = execve and evt.dir = < and
+    proc.env contains "LD_PRELOAD="
+
+- macro: python_inline_exec
+  condition: >
+    spawned_process and proc.name in (python, python3) and
+    proc.args contains "-c"
+
+- macro: perl_inline_exec
+  condition: >
+    spawned_process and proc.name = perl and
+    proc.args contains "-e"
+
+- macro: base64_decode_exec
+  condition: >
+    spawned_process and proc.name in (base64_binaries) and
+    (proc.args contains "-d" or proc.args contains "--decode")
+
+- macro: dd_exec
+  condition: spawned_process and proc.name = dd
+
+- macro: mkfifo_exec
+  condition: spawned_process and proc.name = mkfifo
+
+- macro: socketpair_usage
+  condition: >
+    evt.type = socketpair and
+    container.id != host
+
+# ---------------------------------------------------------------------------
+# RULES
+# ---------------------------------------------------------------------------
+
+# 1. Phát hiện memfd_create (fileless execution via anonymous memory file)
+- rule: Fileless Execution via memfd_create in Container
+  desc: >
+    Phát hiện thực thi fileless thông qua memfd_create trong container.
+    Kỹ thuật này tạo file ẩn danh trong bộ nhớ và thực thi nó, thường được
+    dùng bởi malware để tránh bị phát hiện trên đĩa.
+  condition: >
+    container_spawned_process and execution_from_memfd
+  output: >
+    Fileless execution via memfd_create detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline evt_flags=%evt.arg.flags)
+  priority: CRITICAL
+  tags: [container, fileless, memfd, T1620, mitre_defense_evasion]
+
+# 2. Thực thi từ /proc/self/fd (inherited file descriptor)
+- rule: Fileless Execution from /proc/self/fd in Container
+  desc: >
+    Phát hiện thực thi binary từ đường dẫn ảo /proc/self/fd trong container.
+    Đây là dấu hiệu của payload được nạp qua file descriptor kế thừa,
+    không ghi xuống đĩa.
+  condition: >
+    container_spawned_process and execution_from_proc_self_fd
+  output: >
+    Fileless execution from /proc/self/fd (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, fileless, proc_self_fd, T1055, mitre_defense_evasion]
+
+# 3. Thực thi từ /dev/shm (RAM-backed shared memory)
+- rule: Execution from /dev/shm in Container
+  desc: >
+    Phát hiện thực thi file từ /dev/shm trong container. Đây là tmpfs
+    backed by RAM, thường bị lạm dụng để staging payload fileless.
+  condition: >
+    container_spawned_process and execution_from_dev_shm and
+    not container.image.repository in (known_ld_preload_images)
+  output: >
+    Execution from /dev/shm detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, fileless, dev_shm, T1059.004, mitre_execution]
+
+# 4. Sử dụng execveat trong container
+- rule: Suspicious execveat Usage in Container
+  desc: >
+    Phát hiện syscall execveat trong container. execveat cho phép thực thi
+    từ file descriptor, thường được dùng trong kỹ thuật fileless.
+  condition: >
+    container_spawned_process and execveat_syscall and
+    not proc.name in (runc, containerd-shim, docker-runc)
+  output: >
+    execveat syscall detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, execveat, fileless, T1055, mitre_defense_evasion]
+
+# 5. Ptrace attach (process injection)
+- rule: Ptrace Attach in Container
+  desc: >
+    Phát hiện nỗ lực ptrace attach vào process khác trong container,
+    thường được dùng để inject code (fileless).
+  condition: >
+    container.id != host and ptrace_attach
+  output: >
+    Ptrace attach detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name target_pid=%evt.arg.pid proc_cmdline=%proc.cmdline
+    parent=%proc.pname)
+  priority: WARNING
+  tags: [container, ptrace, injection, T1055, mitre_defense_evasion]
+
+# 6. LD_PRELOAD trong container
+- rule: LD_PRELOAD in Container Execution
+  desc: >
+    Phát hiện biến môi trường LD_PRELOAD trong quá trình execve bên trong
+    container. Kỹ thuật này được dùng để hijack thư viện, thực thi code
+    fileless.
+  condition: >
+    container.id != host and ld_preload_in_env and
+    not container.image.repository in (known_ld_preload_images)
+  output: >
+    LD_PRELOAD detected in container execution (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath env=%proc.env
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, ld_preload, hijack, T1574.006, mitre_defense_evasion]
+
+# 7. Python inline execution (-c)
+- rule: Python Inline Execution in Container
+  desc: >
+    Phát hiện thực thi Python với tùy chọn -c trong container. Kỹ thuật này
+    thường được dùng để chạy payload fileless từ chuỗi lệnh.
+  condition: >
+    container_spawned_process and python_inline_exec
+  output: >
+    Python inline execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, python, inline, T1059.006, mitre_execution]
+
+# 8. Perl inline execution (-e)
+- rule: Perl Inline Execution in Container
+  desc: >
+    Phát hiện thực thi Perl với tùy chọn -e trong container. Tương tự
+    Python -c, đây là dấu hiệu của payload fileless.
+  condition: >
+    container_spawned_process and perl_inline_exec
+  output: >
+    Perl inline execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, perl, inline, T1059.006, mitre_execution]
+
+# 9. Base64 decode execution trong container
+- rule: Base64 Decode Execution in Container
+  desc: >
+    Phát hiện lệnh base64 với tùy chọn decode trong container. Thường được
+    dùng để giải mã payload fileless trước khi thực thi.
+  condition: >
+    container_spawned_process and base64_decode_exec
+  output: >
+    Base64 decode execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, base64, obfuscation, T1140, mitre_defense_evasion]
+
+# 10. dd execution trong container
+- rule: dd Execution in Container
+  desc: >
+    Phát hiện lệnh dd trong container. dd có thể được dùng để ghi payload
+    trực tiếp vào bộ nhớ hoặc các thiết bị đặc biệt, hỗ trợ kỹ thuật fileless.
+  condition: >
+    container_spawned_process and dd_exec
+  output: >
+    dd execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, dd, fileless, T1059.004, mitre_execution]
+
+# 11. mkfifo execution trong container
+- rule: mkfifo Execution in Container
+  desc: >
+    Phát hiện lệnh mkfifo trong container. Named pipe (FIFO) thường được
+    dùng trong các chuỗi lệnh fileless để truyền dữ liệu giữa các process
+    mà không cần file trên đĩa.
+  condition: >
+    container_spawned_process and mkfifo_exec
+  output: >
+    mkfifo execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, mkfifo, fifo, T1059.004, mitre_execution]
+
+# 12. socketpair usage trong container
+- rule: socketpair Usage in Container
+  desc: >
+    Phát hiện syscall socketpair trong container. Socketpair thường được
+    dùng để thiết lập kênh liên lạc giữa các process, có thể bị lạm dụng
+    trong các kỹ thuật fileless (ví dụ: chuyển payload qua socket).
+  condition: >
+    container.id != host and socketpair_usage and
+    not proc.name in (runc, containerd-shim, docker-runc)
+  output: >
+    socketpair syscall detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: NOTICE
+  tags: [container, socketpair, fileless, T1059.004, mitre_execution]

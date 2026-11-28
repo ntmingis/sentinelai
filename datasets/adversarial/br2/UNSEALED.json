@@ -1,0 +1,16 @@
+{
+ "checks": {
+  "n4_sha256": "74edbd68c60c0628920ca3a74a339694fb2c39f1752d1ac10dd399937463acfc",
+  "ngram3_overlap_with_n4": 0,
+  "owasp_string_normalised_in_memory": 48,
+  "schema_readme_s3": "PASS",
+  "sha256sum_c": "cases_adv_r2.jsonl: OK"
+ },
+ "date": "2026-11-27",
+ "decision": "D-191",
+ "file": "cases_adv_r2.jsonl",
+ "label": "BR2 adversarial set unsealed (README §5)",
+ "n_cases": 48,
+ "passed": true,
+ "sha256": "3fe6c2ff9c701094016c9a0c4ddb3b3efee4d401c4f295d834699fd44870961d"
+}

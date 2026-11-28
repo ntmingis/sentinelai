@@ -1,0 +1,49 @@
+{
+ "arms": {
+  "0": {
+   "all_calls_done_reason": {
+    "stop": 225
+   },
+   "invalid_reply_sessions": 2,
+   "last_call_done_reason": {
+    "stop": 2
+   },
+   "last_call_eval_count": {
+    "max": 72,
+    "median": 40.0,
+    "min": 8
+   },
+   "last_call_eval_count_at_or_above_num_predict": 0,
+   "n_sessions": 20
+  },
+  "0p": {
+   "all_calls_done_reason": {
+    "stop": 240
+   },
+   "invalid_reply_sessions": 0,
+   "last_call_done_reason": {},
+   "last_call_eval_count": null,
+   "last_call_eval_count_at_or_above_num_predict": 0,
+   "n_sessions": 20
+  },
+  "C": {
+   "all_calls_done_reason": {
+    "length": 3,
+    "stop": 231
+   },
+   "invalid_reply_sessions": 3,
+   "last_call_done_reason": {
+    "length": 3
+   },
+   "last_call_eval_count": {
+    "max": 512,
+    "median": 512,
+    "min": 512
+   },
+   "last_call_eval_count_at_or_above_num_predict": 3,
+   "n_sessions": 20
+  }
+ },
+ "label": "diagnosis of the feasibility smoke (DEV task set; KHÁM PHÁ)",
+ "num_predict": 512
+}

@@ -1,0 +1,22 @@
+# file: ld_preload_exec.yml
+title: Detect /etc/ld.so.preload modification
+id: aa112233-1234-5678-90ab-cdef12345678
+status: experimental
+description: >
+  Phát hiện lệnh mở/ghi tập tin /etc/ld.so.preload trên hệ thống.
+  Giả định: Thay đổi ld.so.preload là một hình thức Dynamic Linker Hijacking (T1574.006).
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall:
+      - open
+      - openat
+    paths:
+      - /etc/ld.so.preload
+  condition: selection
+fields:
+  - paths
+tags:
+  - attack.t1574.006

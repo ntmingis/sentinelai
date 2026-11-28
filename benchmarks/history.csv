@@ -1,0 +1,150 @@
+date,code_version,git_commit,subset,config,role,pr_auc,recall,fp_per_container_hour,latency_s_median,n_pos,n_neg,note
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,A,primary,0.4538,0.7487,197.677,-6.072,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,A_warn,sensitivity,0.4447,0.5641,5.115,0.006,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,B,primary,0.4500,0.0256,2.174,4.611,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,B_full,sensitivity,0.4629,0.0000,2.174,–,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,baseline_rule,comparator,0.7525,0.8205,2.941,7.279,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,C,primary,0.5003,0.7487,199.723,-6.072,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,C_warn,sensitivity,0.5003,0.5641,7.160,0.006,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,A_attr,post-hoc diagnostic,–,0.5897,197.677,0.003,195,1659,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,all_test_runs,B,primary,0.5897,0.0274,1.608,4.628,365,2140,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,all_test_runs,B_full,sensitivity,0.6027,0.0000,1.608,–,365,2140,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,all_test_runs,baseline_rule,comparator,0.7985,0.8219,2.175,7.335,365,2140,"baseline v0.1.0, TEST-LOOK-1"
+2026-11-11,a15d5f48b6cc,no-git,main_falco_runs,D,primary,,,,,,,pending P3
+2026-11-11,9f6005645770,no-git,dev,B,primary,0.4992,0.0312,1.442,5.739,224,950,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,dev,B_full,sensitivity,0.5033,0.0000,1.442,–,224,950,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,dev,baseline_rule,comparator,0.7523,0.8348,6.409,9.072,224,950,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,A,primary,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,A_attr,post-hoc diagnostic,–,0.2000,0.000,0.008,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,A_warn,sensitivity,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,B,primary,0.9409,0.0000,0.000,–,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,baseline_rule,comparator,0.7410,0.8000,7.579,6.171,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default,C,primary,0.8841,0.2000,0.000,0.008,25,70,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,A,primary,0.3142,0.7059,207.127,-6.140,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,A_attr,post-hoc diagnostic,–,0.4118,207.127,0.006,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,A_warn,sensitivity,0.3213,0.4118,5.345,0.007,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,B,primary,0.4094,0.0235,2.405,3.736,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,baseline_rule,comparator,0.7596,0.8235,2.673,8.983,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community,C,primary,0.4556,0.7059,209.265,-6.140,85,802,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,A,primary,0.6524,0.9529,209.321,-6.188,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,A_attr,post-hoc diagnostic,–,0.8824,209.321,0.002,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,A_warn,sensitivity,0.6224,0.8235,5.430,0.005,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,B,primary,0.4370,0.0353,2.172,4.611,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,baseline_rule,comparator,0.7598,0.8235,2.715,6.848,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,9f6005645770,no-git,ruleset_default_community_v1,C,primary,0.4846,0.9529,211.493,-6.188,85,787,TEST-LOOK-1 M1 ruleset breakdown (declared after look 1) + first dev baseline
+2026-11-11,29de7fcaee2d,6160343,dev,B,primary,0.4992,0.0312,1.442,5.739,224,950,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,dev,B_full,sensitivity,0.5033,0.0000,1.442,–,224,950,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,dev,baseline_rule,comparator,0.7523,0.8348,6.409,9.072,224,950,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,A,primary,0.4539,0.7487,197.783,-6.072,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,A_warn,sensitivity,0.4449,0.5641,5.117,0.006,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,B,primary,0.4583,0.0256,0.256,4.611,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,B_full,sensitivity,0.4490,0.0000,0.128,–,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,baseline_rule,comparator,0.7525,0.8205,2.942,7.279,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,C,primary,0.5162,0.7487,197.910,-6.072,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,C_warn,sensitivity,0.5162,0.5641,5.245,0.006,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,A_attr,post-hoc diagnostic,–,0.5897,197.783,0.003,195,1652,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,all_test_runs,B,primary,0.5955,0.0274,0.189,4.628,365,2133,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,all_test_runs,B_full,sensitivity,0.5887,0.0000,0.095,–,365,2133,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,all_test_runs,baseline_rule,comparator,0.7986,0.8219,2.176,7.335,365,2133,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,A,primary,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,A_attr,post-hoc diagnostic,–,0.2000,0.000,0.008,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,A_warn,sensitivity,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,B,primary,0.9409,0.0000,0.000,–,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,baseline_rule,comparator,0.7410,0.8000,7.579,6.171,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default,C,primary,0.8841,0.2000,0.000,0.008,25,70,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,A,primary,0.3143,0.7059,207.358,-6.140,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,A_attr,post-hoc diagnostic,–,0.4118,207.358,0.006,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,A_warn,sensitivity,0.3215,0.4118,5.351,0.007,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,B,primary,0.4212,0.0235,0.535,3.736,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,baseline_rule,comparator,0.7596,0.8235,2.676,8.983,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community,C,primary,0.4671,0.7059,207.625,-6.140,85,798,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,A,primary,0.6524,0.9529,209.321,-6.188,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,A_attr,post-hoc diagnostic,–,0.8824,209.321,0.002,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,A_warn,sensitivity,0.6225,0.8235,5.430,0.005,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,B,primary,0.4484,0.0353,0.000,4.611,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,baseline_rule,comparator,0.7599,0.8235,2.715,6.848,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,ruleset_default_community_v1,C,primary,0.5102,0.9529,209.321,-6.188,85,784,TEST-LOOK-1r recomputed after D-031 (lineage fix; no new test design)
+2026-11-11,29de7fcaee2d,6160343,main_falco_runs,D,primary,,,,,,,pending P3
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions,B,primary,0.9980,0.2277,0.000,10.184,101,25,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions,B_full,sensitivity,0.9980,0.1485,0.000,11.244,101,25,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions,baseline_rule,comparator,0.9411,0.7030,0.000,8.219,101,25,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,A,primary,0.7602,0.1515,0.000,5.054,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,A_attr,post-hoc diagnostic,–,0.1515,0.000,5.054,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,A_warn,sensitivity,0.7602,0.1515,0.000,5.054,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,B,primary,0.9965,0.2424,0.000,8.882,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,baseline_rule,comparator,0.9144,0.6970,0.000,7.889,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default,C,primary,0.9771,0.2424,0.000,5.057,33,13,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,A,primary,0.9350,0.6667,0.000,0.003,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,A_attr,post-hoc diagnostic,–,0.6667,0.000,0.003,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,A_warn,sensitivity,0.9054,0.5152,0.000,0.003,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,B,primary,0.9982,0.2121,0.000,10.667,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,baseline_rule,comparator,0.9409,0.6970,0.000,8.219,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1,C,primary,0.9879,0.7273,0.000,0.003,33,8,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,A,primary,0.9678,0.6857,0.000,0.003,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,A_attr,post-hoc diagnostic,–,0.6857,0.000,0.003,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,A_warn,sensitivity,0.9502,0.5143,0.000,0.003,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,B,primary,1.0000,0.2286,0.000,9.242,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,baseline_rule,comparator,0.9707,0.7143,0.000,8.247,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2,C,primary,1.0000,0.7429,0.000,0.004,35,4,TEST-LOOK-2 E8 independent (window tables not primary)
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default@trial,A,primary,,0.1250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default@trial,A_warn,sensitivity,,0.1250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default@trial,B,primary,,0.3250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default@trial,baseline_rule,comparator,,0.7500,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 6/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_default@trial,C,primary,,0.3250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1@trial,A,primary,,0.6250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 5/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1@trial,A_warn,sensitivity,,0.5000,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 4/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1@trial,B,primary,,0.2750,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1@trial,baseline_rule,comparator,,0.7500,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 6/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_v1@trial,C,primary,,0.7000,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 5/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2@trial,A,primary,,0.6500,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 5/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2@trial,A_warn,sensitivity,,0.5000,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 4/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2@trial,B,primary,,0.2750,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2@trial,baseline_rule,comparator,,0.7500,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 6/8
+2026-11-11,29de7fcaee2d,6160343,e8_falco_defv1v2@trial,C,primary,,0.7250,,,40,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 5/8
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions@trial,B,primary,,0.2917,,,120,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions@trial,B_full,sensitivity,,0.1917,,,120,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 1/8
+2026-11-11,29de7fcaee2d,6160343,e8_all_conditions@trial,baseline_rule,comparator,,0.7500,,,120,,TEST-LOOK-2 E8 independent (window tables not primary) variants direct 6/8
+2026-11-11,03bb8e340cf2,bbab803,dev-ablation,pre_e4 (all),M2 analysis,0.4992,0.0312,,,224,950,M2 dev only; recall@val FP 5/10/20%: 0.058/0.9464/0.9464
+2026-11-11,03bb8e340cf2,bbab803,dev-ablation,volume only,M2 analysis,0.4980,0.0312,,,224,950,M2 dev only; recall@val FP 5/10/20%: 0.058/0.9241/0.9241
+2026-11-11,03bb8e340cf2,bbab803,dev-ablation,indicator only,M2 analysis,0.6537,0.0000,,,224,950,M2 dev only; recall@val FP 5/10/20%: 0.683/0.7634/0.7634
+2026-11-11,03bb8e340cf2,bbab803,dev-ablation,"baseline_rule (10 indicators, no learning)",M2 analysis,0.7523,0.8348,,,224,950,M2 dev only
+2026-11-11,71c96b383382,483bbfd,dev-R15,"V3a global IF, per-image thresholds",M2 analysis,,0.0580,,,224,950,"M2 dev only, per-image thresholds (D-038); recall@val FP 5/10/20%: 0.0893/0.9464/0.9464"
+2026-11-11,71c96b383382,483bbfd,dev-R15,"V3b per-image IF, per-image thresholds",M2 analysis,,0.0000,,,224,950,"M2 dev only, per-image thresholds (D-038); recall@val FP 5/10/20%: 0.1875/0.9464/0.9464"
+2026-11-12,efcdc5eb1ef0,7e622b2,dev-R16,V4a rate + structural,M2 analysis,0.5565,0.0804,,,224,950,"M2 dev only, D-039 falsification; recall@val FP 5/10/20%: 0.183/0.8929/0.8929; rho(score,n_exec)=0.989; verdict: INCONCLUSIVE (manipulation check failed: score still tracks n_exec)"
+2026-11-12,efcdc5eb1ef0,7e622b2,dev-R16,V4b rate only,M2 analysis,0.7172,0.0804,,,224,950,"M2 dev only, D-039 falsification; recall@val FP 5/10/20%: 0.5625/0.8929/0.8929; rho(score,n_exec)=0.989; verdict: INCONCLUSIVE (manipulation check failed: score still tracks n_exec)"
+2026-11-13,c31d4c6a0a1b,9728852,dev,B,primary,0.4992,0.0312,1.442,5.739,224,950,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,dev,B_full,sensitivity,0.5033,0.0000,1.442,–,224,950,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,dev,baseline_rule,comparator,0.7523,0.8348,6.409,9.072,224,950,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,A,primary,0.4539,0.7487,197.783,-6.072,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,A_warn,sensitivity,0.4449,0.5641,5.117,0.006,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,B,primary,0.4583,0.0256,0.256,4.611,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,B_full,sensitivity,0.4490,0.0000,0.128,–,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,baseline_rule,comparator,0.7525,0.8205,2.942,7.279,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,C,primary,0.5162,0.7487,197.910,-6.072,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,C_warn,sensitivity,0.5162,0.5641,5.245,0.006,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,A_attr,post-hoc diagnostic,–,0.5897,197.783,0.003,195,1652,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,all_test_runs,B,primary,0.5955,0.0274,0.189,4.628,365,2133,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,all_test_runs,B_full,sensitivity,0.5887,0.0000,0.095,–,365,2133,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,all_test_runs,baseline_rule,comparator,0.7986,0.8219,2.176,7.335,365,2133,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,A,primary,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,A_attr,post-hoc diagnostic,–,0.2000,0.000,0.008,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,A_warn,sensitivity,0.4105,0.2000,0.000,0.008,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,B,primary,0.9409,0.0000,0.000,–,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,baseline_rule,comparator,0.7410,0.8000,7.579,6.171,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default,C,primary,0.8841,0.2000,0.000,0.008,25,70,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,A,primary,0.3143,0.7059,207.358,-6.140,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,A_attr,post-hoc diagnostic,–,0.4118,207.358,0.006,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,A_warn,sensitivity,0.3215,0.4118,5.351,0.007,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,B,primary,0.4212,0.0235,0.535,3.736,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,baseline_rule,comparator,0.7596,0.8235,2.676,8.983,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community,C,primary,0.4671,0.7059,207.625,-6.140,85,798,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,A,primary,0.6524,0.9529,209.321,-6.188,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,A_attr,post-hoc diagnostic,–,0.8824,209.321,0.002,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,A_warn,sensitivity,0.6225,0.8235,5.430,0.005,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,B,primary,0.4484,0.0353,0.000,4.611,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,baseline_rule,comparator,0.7599,0.8235,2.715,6.848,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,ruleset_default_community_v1,C,primary,0.5102,0.9529,209.321,-6.188,85,784,TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r
+2026-11-13,c31d4c6a0a1b,9728852,main_falco_runs,D,primary,,,,,,,pending P3
+2026-11-14,57bc3fedfe88,98927e8,dev,LOF_k20,primary,0.8412,0.5402,–,–,224,950,M6 P1 LOF on dev (D-069); H7 NOT SUPPORTED
+2026-11-14,57bc3fedfe88,98927e8,dev,LOF_k10,sensitivity,0.9131,0.7143,–,–,224,950,M6 P1 LOF on dev (D-069); H7 NOT SUPPORTED
+2026-11-14,57bc3fedfe88,98927e8,dev,LOF_k50,sensitivity,0.8643,0.8036,–,–,224,950,M6 P1 LOF on dev (D-069); H7 NOT SUPPORTED

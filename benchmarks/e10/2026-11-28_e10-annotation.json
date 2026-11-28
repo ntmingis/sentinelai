@@ -1,0 +1,25 @@
+{
+ "schema": "sentinelai.result_annotation/v1",
+ "decision": "D-200 (owner 2026-11-28 approves Q-D199-1 as recommended)",
+ "annotates": {
+  "file": "benchmarks/e10/2026-11-27_e10-live.json",
+  "sha256": "e87c8de077a243f1c7bafedef299a2665e5c1c3ae9fa8f48291a08a193fa06e3",
+  "markdown": "benchmarks/e10/2026-11-27_e10-live.md",
+  "markdown_sha256": "761687051c3ab3ac11491cdd37483df1e06577908bb569576912e59181236d43",
+  "decision_scored": "D-198",
+  "row": "auditd_execve"
+ },
+ "numbers_changed": false,
+ "note": "thiếu dữ liệu thu (khoảng trống audit.log 523 s): 23/50 lượt E10 nằm trong khoảng audit.log của run thiếu 523 s liền (serial nhảy 6 655, lost 0); ngoài khoảng đó 27/27 lượt và bản gốc 11/11 có EXECVE mang token. Số 11/20 và retention 0,9583 giữ nguyên như đã chấm (D-198); hàng này đo khả năng thấy EXECVE khi dữ liệu thu bị thiếu, không phải độ phủ của auditd.",
+ "note_en": "capture data missing (523 s gap in audit.log): 23/50 E10 trials fall inside the gap; outside it 27/27 trials and 11/11 base trials have a token-bearing EXECVE. Numbers kept as scored (D-198).",
+ "evidence": {
+  "file": "benchmarks/e10/2026-11-27_e10-diag.json",
+  "sha256": "822914e25de7f5d9e619bae1fe8c1c2f7a62ad3f7932460e1382494e6924aa93",
+  "label": "KHAM_PHA (D-199)",
+  "cause": "INFERRED, not verifiable (the middle rotated file is gone): audit.log rotated twice during the run and slice() of ../run_e10_20261126.sh joined only the start-inode file and the current file"
+ },
+ "fix": {
+  "code": "sentinelai/log_slice.py (tests/test_log_slice.py)",
+  "applies_to": "NEW runs only; E10 is scored and its prereg (config/e10_prereg.json, FROZEN D-197, which hashes ../run_e10_20261126.sh in inputs_sha256) is kept unchanged; the old script is not edited"
+ }
+}

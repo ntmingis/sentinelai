@@ -1,0 +1,35 @@
+# file: sigma_ld_preload.yml
+title: Linux Shared Library Hijacking via LD_PRELOAD
+id: 2e61b8d4-9a0c-4e73-a156-5f8c2d45e504
+status: experimental
+description: >
+  Phát hiện thiết lập biến LD_PRELOAD trên dòng lệnh thực thi hoặc ghi đè tệp /etc/ld.so.preload.
+  Giả định: Do auditd không ghi nhận toàn bộ biến môi trường tiến trình, rule giả định kẻ tấn công truyền LD_PRELOAD= qua cmdline hoặc sửa /etc/ld.so.preload trong container.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_cmdline:
+    syscall:
+      - execve
+      - execveat
+    cmdline|contains: 'LD_PRELOAD='
+  selection_preload_file:
+    syscall:
+      - open
+      - openat
+      - creat
+      - rename
+      - renameat
+    paths: '/etc/ld.so.preload'
+  filter_main_allocators:
+    cmdline|contains:
+      - 'libjemalloc'
+      - 'libtcmalloc'
+  condition: (selection_cmdline or selection_preload_file) and not filter_main_allocators
+falsepositives:
+  - Gỡ lỗi ứng dụng hoặc tối ưu bộ nhớ bằng jemalloc/tcmalloc
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.t1574

@@ -1,0 +1,840 @@
+{
+  "caveat": "when every positive window comes from ONE run (column 'runs w/ pos' = 1), the run-clustered recall CI collapses to a point: run-level uncertainty cannot be estimated there, it is not zero",
+  "note": "TEST-LOOK-3 run-clustered CI sensitivity (D-057); point estimates identical to TEST-LOOK-1r",
+  "primary_ci": "cluster bootstrap n=2000 seed=0 (pos by variant, neg by run); FP rate Wilson (optimistic)",
+  "rows": [
+    {
+      "config": "B",
+      "n_neg": 950,
+      "n_pos": 224,
+      "n_runs": 13,
+      "n_runs_with_pos": 11,
+      "pr_auc": 0.4992,
+      "pr_auc_ci_primary": [
+        0.3186,
+        0.9819
+      ],
+      "pr_auc_ci_run": [
+        0.2829,
+        0.9695
+      ],
+      "recall": 0.0312,
+      "recall_ci_primary": [
+        0.0,
+        0.0963
+      ],
+      "recall_ci_run": [
+        0.0068,
+        0.0535
+      ],
+      "subset": "dev"
+    },
+    {
+      "config": "B_full",
+      "n_neg": 950,
+      "n_pos": 224,
+      "n_runs": 13,
+      "n_runs_with_pos": 11,
+      "pr_auc": 0.5033,
+      "pr_auc_ci_primary": [
+        0.3223,
+        1.0
+      ],
+      "pr_auc_ci_run": [
+        0.2894,
+        0.9894
+      ],
+      "recall": 0.0,
+      "recall_ci_primary": [
+        0.0,
+        0.0
+      ],
+      "recall_ci_run": [
+        0.0,
+        0.0
+      ],
+      "subset": "dev"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 950,
+      "n_pos": 224,
+      "n_runs": 13,
+      "n_runs_with_pos": 11,
+      "pr_auc": 0.7523,
+      "pr_auc_ci_primary": [
+        0.5737,
+        0.9377
+      ],
+      "pr_auc_ci_run": [
+        0.6125,
+        0.9043
+      ],
+      "recall": 0.8348,
+      "recall_ci_primary": [
+        0.6552,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.7969,
+        0.8889
+      ],
+      "subset": "dev"
+    },
+    {
+      "config": "A",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.4539,
+      "pr_auc_ci_primary": [
+        0.2807,
+        0.7016
+      ],
+      "pr_auc_ci_run": [
+        0.1616,
+        0.7743
+      ],
+      "recall": 0.7487,
+      "recall_ci_primary": [
+        0.6476,
+        0.855
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.9529
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "A_warn",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.4449,
+      "pr_auc_ci_primary": [
+        0.27,
+        0.6942
+      ],
+      "pr_auc_ci_run": [
+        0.1616,
+        0.7499
+      ],
+      "recall": 0.5641,
+      "recall_ci_primary": [
+        0.3902,
+        0.75
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.8235
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "B",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.4583,
+      "pr_auc_ci_primary": [
+        0.3026,
+        0.9712
+      ],
+      "pr_auc_ci_run": [
+        0.257,
+        0.9517
+      ],
+      "recall": 0.0256,
+      "recall_ci_primary": [
+        0.0,
+        0.0789
+      ],
+      "recall_ci_run": [
+        0.0,
+        0.0353
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "B_full",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.449,
+      "pr_auc_ci_primary": [
+        0.2969,
+        0.9872
+      ],
+      "pr_auc_ci_run": [
+        0.2408,
+        0.9726
+      ],
+      "recall": 0.0,
+      "recall_ci_primary": [
+        0.0,
+        0.0
+      ],
+      "recall_ci_run": [
+        0.0,
+        0.0
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.7525,
+      "pr_auc_ci_primary": [
+        0.5685,
+        0.9201
+      ],
+      "pr_auc_ci_run": [
+        0.6398,
+        0.8334
+      ],
+      "recall": 0.8205,
+      "recall_ci_primary": [
+        0.6154,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8,
+        0.8235
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "C",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.5162,
+      "pr_auc_ci_primary": [
+        0.3566,
+        0.9586
+      ],
+      "pr_auc_ci_run": [
+        0.3152,
+        0.9445
+      ],
+      "recall": 0.7487,
+      "recall_ci_primary": [
+        0.6476,
+        0.855
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.9529
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "C_warn",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": 0.5162,
+      "pr_auc_ci_primary": [
+        0.3566,
+        0.9586
+      ],
+      "pr_auc_ci_run": [
+        0.3152,
+        0.9445
+      ],
+      "recall": 0.5641,
+      "recall_ci_primary": [
+        0.3902,
+        0.75
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.8235
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "A_attr",
+      "n_neg": 1652,
+      "n_pos": 195,
+      "n_runs": 5,
+      "n_runs_with_pos": 3,
+      "pr_auc": null,
+      "pr_auc_ci_primary": [
+        null,
+        null
+      ],
+      "pr_auc_ci_run": [
+        null,
+        null
+      ],
+      "recall": 0.5897,
+      "recall_ci_primary": [
+        0.4323,
+        0.7568
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.8824
+      ],
+      "subset": "main_falco_runs"
+    },
+    {
+      "config": "B",
+      "n_neg": 2133,
+      "n_pos": 365,
+      "n_runs": 7,
+      "n_runs_with_pos": 5,
+      "pr_auc": 0.5955,
+      "pr_auc_ci_primary": [
+        0.4116,
+        0.9758
+      ],
+      "pr_auc_ci_run": [
+        0.4069,
+        0.9577
+      ],
+      "recall": 0.0274,
+      "recall_ci_primary": [
+        0.0,
+        0.0845
+      ],
+      "recall_ci_run": [
+        0.0197,
+        0.0329
+      ],
+      "subset": "all_test_runs"
+    },
+    {
+      "config": "B_full",
+      "n_neg": 2133,
+      "n_pos": 365,
+      "n_runs": 7,
+      "n_runs_with_pos": 5,
+      "pr_auc": 0.5887,
+      "pr_auc_ci_primary": [
+        0.4168,
+        0.9951
+      ],
+      "pr_auc_ci_run": [
+        0.3952,
+        0.9769
+      ],
+      "recall": 0.0,
+      "recall_ci_primary": [
+        0.0,
+        0.0
+      ],
+      "recall_ci_run": [
+        0.0,
+        0.0
+      ],
+      "subset": "all_test_runs"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 2133,
+      "n_pos": 365,
+      "n_runs": 7,
+      "n_runs_with_pos": 5,
+      "pr_auc": 0.7986,
+      "pr_auc_ci_primary": [
+        0.6318,
+        0.9491
+      ],
+      "pr_auc_ci_run": [
+        0.7398,
+        0.8535
+      ],
+      "recall": 0.8219,
+      "recall_ci_primary": [
+        0.6351,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8163,
+        0.8235
+      ],
+      "subset": "all_test_runs"
+    },
+    {
+      "config": "A",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.4105,
+      "pr_auc_ci_primary": [
+        0.2632,
+        0.7053
+      ],
+      "pr_auc_ci_run": [
+        0.4105,
+        0.4105
+      ],
+      "recall": 0.2,
+      "recall_ci_primary": [
+        0.0,
+        0.6
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.2
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "A_attr",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": null,
+      "pr_auc_ci_primary": [
+        null,
+        null
+      ],
+      "pr_auc_ci_run": [
+        null,
+        null
+      ],
+      "recall": 0.2,
+      "recall_ci_primary": [
+        0.0,
+        0.6
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.2
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "A_warn",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.4105,
+      "pr_auc_ci_primary": [
+        0.2632,
+        0.7053
+      ],
+      "pr_auc_ci_run": [
+        0.4105,
+        0.4105
+      ],
+      "recall": 0.2,
+      "recall_ci_primary": [
+        0.0,
+        0.6
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.2
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "B",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.9409,
+      "pr_auc_ci_primary": [
+        0.8758,
+        0.9872
+      ],
+      "pr_auc_ci_run": [
+        0.9409,
+        0.9409
+      ],
+      "recall": 0.0,
+      "recall_ci_primary": [
+        0.0,
+        0.0
+      ],
+      "recall_ci_run": [
+        0.0,
+        0.0
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.741,
+      "pr_auc_ci_primary": [
+        0.4656,
+        0.9196
+      ],
+      "pr_auc_ci_run": [
+        0.741,
+        0.741
+      ],
+      "recall": 0.8,
+      "recall_ci_primary": [
+        0.4,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8,
+        0.8
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "C",
+      "n_neg": 70,
+      "n_pos": 25,
+      "n_runs": 1,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.8841,
+      "pr_auc_ci_primary": [
+        0.8621,
+        0.9283
+      ],
+      "pr_auc_ci_run": [
+        0.8841,
+        0.8841
+      ],
+      "recall": 0.2,
+      "recall_ci_primary": [
+        0.0,
+        0.6
+      ],
+      "recall_ci_run": [
+        0.2,
+        0.2
+      ],
+      "subset": "ruleset_default"
+    },
+    {
+      "config": "A",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.3143,
+      "pr_auc_ci_primary": [
+        0.1268,
+        0.6433
+      ],
+      "pr_auc_ci_run": [
+        0.2324,
+        0.4869
+      ],
+      "recall": 0.7059,
+      "recall_ci_primary": [
+        0.5879,
+        0.8235
+      ],
+      "recall_ci_run": [
+        0.7059,
+        0.7059
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "A_attr",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": null,
+      "pr_auc_ci_primary": [
+        null,
+        null
+      ],
+      "pr_auc_ci_run": [
+        null,
+        null
+      ],
+      "recall": 0.4118,
+      "recall_ci_primary": [
+        0.1765,
+        0.6471
+      ],
+      "recall_ci_run": [
+        0.4118,
+        0.4118
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "A_warn",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.3215,
+      "pr_auc_ci_primary": [
+        0.1437,
+        0.6485
+      ],
+      "pr_auc_ci_run": [
+        0.2377,
+        0.4978
+      ],
+      "recall": 0.4118,
+      "recall_ci_primary": [
+        0.1765,
+        0.6471
+      ],
+      "recall_ci_run": [
+        0.4118,
+        0.4118
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "B",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.4212,
+      "pr_auc_ci_primary": [
+        0.2468,
+        1.0
+      ],
+      "pr_auc_ci_run": [
+        0.2855,
+        0.9397
+      ],
+      "recall": 0.0235,
+      "recall_ci_primary": [
+        0.0,
+        0.0706
+      ],
+      "recall_ci_run": [
+        0.0235,
+        0.0235
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.7596,
+      "pr_auc_ci_primary": [
+        0.5651,
+        0.9498
+      ],
+      "pr_auc_ci_run": [
+        0.6924,
+        0.8493
+      ],
+      "recall": 0.8235,
+      "recall_ci_primary": [
+        0.6471,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8235,
+        0.8235
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "C",
+      "n_neg": 798,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.4671,
+      "pr_auc_ci_primary": [
+        0.2991,
+        1.0
+      ],
+      "pr_auc_ci_run": [
+        0.3228,
+        0.9397
+      ],
+      "recall": 0.7059,
+      "recall_ci_primary": [
+        0.5879,
+        0.8235
+      ],
+      "recall_ci_run": [
+        0.7059,
+        0.7059
+      ],
+      "subset": "ruleset_default_community"
+    },
+    {
+      "config": "A",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.6524,
+      "pr_auc_ci_primary": [
+        0.4329,
+        0.972
+      ],
+      "pr_auc_ci_run": [
+        0.5171,
+        0.8898
+      ],
+      "recall": 0.9529,
+      "recall_ci_primary": [
+        0.8824,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.9529,
+        0.9529
+      ],
+      "subset": "ruleset_default_community_v1"
+    },
+    {
+      "config": "A_attr",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": null,
+      "pr_auc_ci_primary": [
+        null,
+        null
+      ],
+      "pr_auc_ci_run": [
+        null,
+        null
+      ],
+      "recall": 0.8824,
+      "recall_ci_primary": [
+        0.7059,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8824,
+        0.8824
+      ],
+      "subset": "ruleset_default_community_v1"
+    },
+    {
+      "config": "A_warn",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.6225,
+      "pr_auc_ci_primary": [
+        0.393,
+        0.9502
+      ],
+      "pr_auc_ci_run": [
+        0.493,
+        0.8507
+      ],
+      "recall": 0.8235,
+      "recall_ci_primary": [
+        0.6471,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8235,
+        0.8235
+      ],
+      "subset": "ruleset_default_community_v1"
+    },
+    {
+      "config": "B",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.4484,
+      "pr_auc_ci_primary": [
+        0.2632,
+        1.0
+      ],
+      "pr_auc_ci_run": [
+        0.3088,
+        0.9602
+      ],
+      "recall": 0.0353,
+      "recall_ci_primary": [
+        0.0,
+        0.1059
+      ],
+      "recall_ci_run": [
+        0.0353,
+        0.0353
+      ],
+      "subset": "ruleset_default_community_v1"
+    },
+    {
+      "config": "baseline_rule",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.7599,
+      "pr_auc_ci_primary": [
+        0.5651,
+        0.9502
+      ],
+      "pr_auc_ci_run": [
+        0.6924,
+        0.8507
+      ],
+      "recall": 0.8235,
+      "recall_ci_primary": [
+        0.6471,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.8235,
+        0.8235
+      ],
+      "subset": "ruleset_default_community_v1"
+    },
+    {
+      "config": "C",
+      "n_neg": 784,
+      "n_pos": 85,
+      "n_runs": 2,
+      "n_runs_with_pos": 1,
+      "pr_auc": 0.5102,
+      "pr_auc_ci_primary": [
+        0.3299,
+        1.0
+      ],
+      "pr_auc_ci_run": [
+        0.3652,
+        0.9602
+      ],
+      "recall": 0.9529,
+      "recall_ci_primary": [
+        0.8824,
+        1.0
+      ],
+      "recall_ci_run": [
+        0.9529,
+        0.9529
+      ],
+      "subset": "ruleset_default_community_v1"
+    }
+  ],
+  "run_ci": "cluster bootstrap n=2000 seed=0 (ALL windows clustered by run, D-057 sensitivity); FP rate Wilson (optimistic)"
+}

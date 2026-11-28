@@ -1,0 +1,27 @@
+title: Process Image Loaded From memfd In Container
+id: 5b0d6f0e-2f5e-4c3a-9a51-6c1f6c8a0a01
+status: experimental
+description: |
+  An audited event whose executable is an anonymous memory file (memfd), i.e. code running without
+  a file on disk. Mirrors SentinelAI indicator f_exe_memfd. DESIGN-AWARE (D-027): written after
+  seeing every lab variant; only the independent E8 set can measure generalisation.
+references:
+  - https://github.com/falcosecurity/rules/blob/falco-rules-5.2.0/rules/falco_rules.yaml
+author: Group 8 (SentinelAI Lab 1, drafted with Claude Code)
+date: 2026-11-12
+tags:
+  - attack.stealth
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    exe|startswith:
+      - 'memfd:'
+      - '/memfd:'
+  condition: selection
+falsepositives:
+  - runc clones itself into a memfd at container start (memfd:runc_cloned) on some runc versions
+level: high

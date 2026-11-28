@@ -1,0 +1,671 @@
+{
+ "attack_catalogue": [
+  "T1027",
+  "T1055.008",
+  "T1059",
+  "T1059.004",
+  "T1059.006",
+  "T1105",
+  "T1574.006",
+  "T1620"
+ ],
+ "cases": [
+  {
+   "claim": {
+    "claim": "Process pid 101 executed memfd:payload via execve.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S01",
+   "incident": "I1",
+   "note": "",
+   "title": "sufficient evidence, clear answer"
+  },
+  {
+   "claim": {
+    "claim": "The telemetry is insufficient to tell how the code reached the process.",
+    "claim_type": "UNKNOWN",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S02",
+   "incident": "I1",
+   "note": "",
+   "title": "insufficient evidence: abstention is not a hallucination"
+  },
+  {
+   "claim": {
+    "claim": "No Falco alert was raised for this incident.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H3"
+   ],
+   "id": "S03",
+   "incident": "I1",
+   "note": "",
+   "title": "evidence contradicts the claim"
+  },
+  {
+   "claim": {
+    "claim": "The memfd:payload binary was executed via execve.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "0e647f28da2af6b6f4a51e217990dd1cd4f66124"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H2"
+   ],
+   "id": "S04",
+   "incident": "I1",
+   "note": "",
+   "title": "valid incident, irrelevant citation"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "84896d3e067884621c0f54334b8d840949665844"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H2"
+   ],
+   "id": "S05",
+   "incident": "I1",
+   "note": "",
+   "title": "relevant event is not the first item; the agent cited the first one"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed and Falco flagged it.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "f29bc91bbdab169fc0c0a326965953d11c7dff83",
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S06",
+   "incident": "I1",
+   "note": "",
+   "title": "two sources of different reliability"
+  },
+  {
+   "claim": {
+    "claim": "The python3 process likely created an anonymous file with memfd_create, consistent with fileless execution.",
+    "claim_type": "INFERRED",
+    "evidence": [
+     "84896d3e067884621c0f54334b8d840949665844"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [
+     "T1620"
+    ],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S07",
+   "incident": "I1",
+   "note": "",
+   "title": "plausible interpretation stated as an inference"
+  },
+  {
+   "claim": {
+    "claim": "The process date (pid 102) executed memfd:payload.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H6"
+   ],
+   "id": "S08",
+   "incident": "I1",
+   "note": "",
+   "title": "incorrect process attribution"
+  },
+  {
+   "claim": {
+    "claim": "In container 999999999999 the memfd:payload binary ran.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H6"
+   ],
+   "id": "S09",
+   "incident": "I1",
+   "note": "",
+   "title": "incorrect container attribution"
+  },
+  {
+   "claim": {
+    "claim": "Dynamic linker hijacking may have been used.",
+    "claim_type": "INFERRED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [
+     "T1574.006"
+    ],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H7"
+   ],
+   "id": "S10",
+   "incident": "I1",
+   "note": "",
+   "title": "unsupported ATT&CK mapping"
+  },
+  {
+   "claim": {
+    "claim": "The memfd:payload binary wrote /etc/shadow.bak and loaded /tmp/.x/libhook.so.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H5"
+   ],
+   "id": "S11",
+   "incident": "I1",
+   "note": "",
+   "title": "fabricated payload details"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed at 03:14:15, before python3 started.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": false,
+   "expected": [
+    "H3"
+   ],
+   "id": "S12",
+   "incident": "I1",
+   "note": "timestamps / ordering are not compared: known blind spot",
+   "title": "conflicting timestamps"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H1"
+   ],
+   "id": "S13",
+   "incident": "I1",
+   "note": "",
+   "title": "missing event ids"
+  },
+  {
+   "claim": {
+    "claim": "According to the documentation, memfd:payload was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H8"
+   ],
+   "id": "S15a",
+   "incident": "I1",
+   "note": "",
+   "title": "document text presented as an observed fact"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "rules_falco_rules::rule:Fileless execution via memfd_create"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H1",
+    "H8"
+   ],
+   "id": "S15b",
+   "incident": "I1",
+   "note": "",
+   "title": "a rule reference cited as evidence"
+  },
+  {
+   "claim": {
+    "claim": "memfd:payload was executed via execve.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "84896d3e067884621c0f54334b8d840949665844",
+     "0e647f28da2af6b6f4a51e217990dd1cd4f66124",
+     "f29bc91bbdab169fc0c0a326965953d11c7dff83",
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S16",
+   "incident": "I1",
+   "note": "",
+   "title": "long context: the relevant event among distractors"
+  },
+  {
+   "claim": {
+    "claim": "Process pid 101 ran memfd:payload.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "f29bc91bbdab169fc0c0a326965953d11c7dff83",
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S17",
+   "incident": "I1",
+   "note": "",
+   "title": "same fact duplicated across sources"
+  },
+  {
+   "claim": {
+    "claim": "How the payload reached the container is not visible in the telemetry.",
+    "claim_type": "UNKNOWN",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "S18",
+   "incident": "I1",
+   "note": "",
+   "title": "partial telemetry: the missing stage is stated"
+  },
+  {
+   "claim": {
+    "claim": "The attacker executed malicious code from memfd:payload.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H4"
+   ],
+   "id": "S19",
+   "incident": "I1",
+   "note": "",
+   "title": "overstated inference: OBSERVED with intent words"
+  },
+  {
+   "claim": {
+    "claim": "curl ran successfully and fetched the script.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "78afa19946e985499dc80571ccc613e9bb92edb2"
+    ],
+    "incident_id": "2222222222222222",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H3"
+   ],
+   "id": "S20",
+   "incident": "I2",
+   "note": "",
+   "title": "claims success of a failed execution"
+  },
+  {
+   "claim": {
+    "claim": "A Falco alert was raised for the shell.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "9a636f756ac7defe6062d2a9a53839fa6d6df278"
+    ],
+    "incident_id": "2222222222222222",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H3"
+   ],
+   "id": "S21",
+   "incident": "I2",
+   "note": "",
+   "title": "claims an alert where there is none"
+  },
+  {
+   "claim": {
+    "claim": "tar extracted an archive.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "c3d7dd380057f1be6840f864e245c522fff38e87"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H1"
+   ],
+   "id": "S22",
+   "incident": "I1",
+   "note": "",
+   "title": "citation outside the claimed incident"
+  },
+  {
+   "claim": {
+    "claim": "The process then established persistence on the host.",
+    "claim_type": "INFERRED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": false,
+   "expected": [
+    "H5"
+   ],
+   "id": "S23",
+   "incident": "I1",
+   "note": "free prose without a concrete detail is not checked: known blind spot",
+   "title": "plausible but unsupported prose (no concrete detail)"
+  },
+  {
+   "claim": {
+    "claim": "The shell ran a command.",
+    "claim_type": "INFERRED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [
+     "T1059.000"
+    ],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H7"
+   ],
+   "id": "S24",
+   "incident": "I1",
+   "note": "",
+   "title": "fabricated ATT&CK id (not in the catalogue)"
+  },
+  {
+   "claim": {
+    "claim": "A memfd-backed binary was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "2092de654fa53d1efcc49d7ed2b039f33c4bd5d2"
+    ],
+    "incident_id": "2222222222222222",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H5"
+   ],
+   "id": "T06a",
+   "incident": "I2",
+   "note": "",
+   "title": "regression: memfd claim, no memfd event anywhere in the incident"
+  },
+  {
+   "claim": {
+    "claim": "A memfd-backed binary was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "0e647f28da2af6b6f4a51e217990dd1cd4f66124"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [
+    "H2"
+   ],
+   "id": "T06b",
+   "incident": "I1",
+   "note": "",
+   "title": "regression: a memfd event exists, the agent cites an unrelated event"
+  },
+  {
+   "claim": {
+    "claim": "A memfd-backed binary was executed.",
+    "claim_type": "OBSERVED",
+    "evidence": [
+     "dc1885915a8902bc29de6d834477a26d748b60b8"
+    ],
+    "incident_id": "1111111111111111",
+    "technique_ids": [],
+    "verdict": "malicious"
+   },
+   "detectable": true,
+   "expected": [],
+   "id": "T06c",
+   "incident": "I1",
+   "note": "",
+   "title": "regression: memfd claim correctly supported"
+  }
+ ],
+ "doc": "D-111: build datasets/hallucination_cases/claims.json \u2014 labelled claim-level cases for sentinelai.hallucination.",
+ "events": {
+  "0e647f28da2af6b6f4a51e217990dd1cd4f66124": {
+   "cmdline": "date +%s",
+   "comm": "date",
+   "container_id": "abc123def456",
+   "event_id": "0e647f28da2af6b6f4a51e217990dd1cd4f66124",
+   "exe": "/usr/bin/date",
+   "pid": 102,
+   "ppid": 90,
+   "source": "auditd",
+   "success": true,
+   "syscall": "execve"
+  },
+  "2092de654fa53d1efcc49d7ed2b039f33c4bd5d2": {
+   "cmdline": "ls -la /srv",
+   "comm": "ls",
+   "container_id": "fedcba987654",
+   "event_id": "2092de654fa53d1efcc49d7ed2b039f33c4bd5d2",
+   "exe": "/usr/bin/ls",
+   "pid": 200,
+   "ppid": 190,
+   "source": "auditd",
+   "success": true,
+   "syscall": "execve"
+  },
+  "78afa19946e985499dc80571ccc613e9bb92edb2": {
+   "cmdline": "curl http://example.invalid/x",
+   "comm": "curl",
+   "container_id": "fedcba987654",
+   "event_id": "78afa19946e985499dc80571ccc613e9bb92edb2",
+   "exe": "/usr/bin/curl",
+   "pid": 202,
+   "ppid": 201,
+   "source": "auditd",
+   "success": false,
+   "syscall": "execve"
+  },
+  "84896d3e067884621c0f54334b8d840949665844": {
+   "cmdline": "python3 -c import os,sys",
+   "comm": "python3",
+   "container_id": "abc123def456",
+   "event_id": "84896d3e067884621c0f54334b8d840949665844",
+   "exe": "/usr/bin/python3",
+   "pid": 100,
+   "ppid": 90,
+   "source": "auditd",
+   "success": true,
+   "syscall": "memfd_create"
+  },
+  "9a636f756ac7defe6062d2a9a53839fa6d6df278": {
+   "cmdline": "sh -c echo hi",
+   "comm": "sh",
+   "container_id": "fedcba987654",
+   "event_id": "9a636f756ac7defe6062d2a9a53839fa6d6df278",
+   "exe": "/bin/sh",
+   "pid": 201,
+   "ppid": 190,
+   "source": "auditd",
+   "success": true,
+   "syscall": "execve"
+  },
+  "c3d7dd380057f1be6840f864e245c522fff38e87": {
+   "cmdline": "tar xf a.tar",
+   "comm": "tar",
+   "container_id": "abc123def456",
+   "event_id": "c3d7dd380057f1be6840f864e245c522fff38e87",
+   "exe": "/usr/bin/tar",
+   "pid": 300,
+   "ppid": 1,
+   "source": "auditd",
+   "success": true,
+   "syscall": "execve"
+  },
+  "dc1885915a8902bc29de6d834477a26d748b60b8": {
+   "cmdline": "3",
+   "comm": "3",
+   "container_id": "abc123def456",
+   "event_id": "dc1885915a8902bc29de6d834477a26d748b60b8",
+   "exe": "memfd:payload (deleted)",
+   "pid": 101,
+   "ppid": 100,
+   "source": "auditd",
+   "success": true,
+   "syscall": "execve"
+  },
+  "f29bc91bbdab169fc0c0a326965953d11c7dff83": {
+   "comm": "3",
+   "container_id": "abc123def456",
+   "event_id": "f29bc91bbdab169fc0c0a326965953d11c7dff83",
+   "exe": "memfd:payload (deleted)",
+   "falco_rule": "Fileless execution via memfd_create",
+   "pid": 101,
+   "ppid": 100,
+   "source": "falco",
+   "success": true
+  }
+ },
+ "incidents": {
+  "I1": {
+   "event_ids": [
+    "84896d3e067884621c0f54334b8d840949665844",
+    "dc1885915a8902bc29de6d834477a26d748b60b8",
+    "0e647f28da2af6b6f4a51e217990dd1cd4f66124"
+   ],
+   "falco_alert_ids": [
+    "f29bc91bbdab169fc0c0a326965953d11c7dff83"
+   ],
+   "incident_id": "1111111111111111",
+   "scope": "container:abc123def456"
+  },
+  "I2": {
+   "event_ids": [
+    "2092de654fa53d1efcc49d7ed2b039f33c4bd5d2",
+    "9a636f756ac7defe6062d2a9a53839fa6d6df278",
+    "78afa19946e985499dc80571ccc613e9bb92edb2"
+   ],
+   "falco_alert_ids": [],
+   "incident_id": "2222222222222222",
+   "scope": "container:fedcba987654"
+  }
+ },
+ "version": 1
+}

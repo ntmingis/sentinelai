@@ -1,0 +1,44 @@
+# file: interpreter_stdin_code.yml
+title: Shell/interpreter đọc mã từ stdin
+id: b6d4a2c9-8e5f-4c3b-a1d7-0f9e2c4b6a87
+status: experimental
+description: |
+  Phát hiện shell/interpreter được exec để đọc mã từ stdin thay vì từ file:
+  - "python3 -", "perl -", "node -";
+  - "bash -s", "sh -s -- args";
+  - interpreter kịch bản chạy trần không đối số, ví dụ vế phải của
+    "curl ... | python3".
+  Giả định:
+  - auditd không ghi loại fd của stdin. Rule suy ra từ đối số; interpreter trần không
+    đối số được coi là đọc stdin, nên phiên REPL tương tác cũng khớp.
+  - Shell trần ("sh", "bash") bị loại vì quá phổ biến; chỉ shell có "-s" mới tính.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1059.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_stdin:
+    cmdline|re:
+      - '^(\S*/)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*)(\s+-[A-Za-z]+)*\s+-(\s|$)'
+      - '^(\S*/)?(busybox\s+)?(ba|da|z|k|a|mk)?sh(\s+-[A-Za-z]+)*\s+-[A-Za-z]*s(\s|$)'
+      - '^(\S*/)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*)$'
+  condition: sel_exec and sel_stdin
+falsepositives:
+  - Phiên REPL tương tác qua "docker exec -it <c> python3"
+  - Công cụ cấu hình (ansible raw, ssh host 'bash -s' < script)
+level: medium

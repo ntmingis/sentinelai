@@ -1,0 +1,22 @@
+# file: pipe_to_shell.yml
+title: Detect download-to-shell via pipe
+id: cc221144-5566-7788-99aa-bbccddee1122
+status: experimental
+description: >
+  Phát hiện tiến trình shell (bash/sh) thực thi lệnh có ký tự pipe ("|"), thường dùng để tải và chạy mã từ Internet.
+  Giả định: Kỹ thuật pipe-to-shell là phương thức fileless injection thông dụng.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+    comm:
+      - bash
+      - sh
+    cmdline|contains: "|"
+  condition: selection
+fields:
+  - cmdline
+tags:
+  - attack.t1059.004

@@ -1,0 +1,20 @@
+technique,tech_id,expected_scope,executes,source
+memfd,T1,container,yes,run_e1.sh:34 run_memfd; report/tables/mechanism_families.csv
+shm_host,T2-host,host,yes,run_e1.sh:35 run_shm_host (copies to host /dev/shm and execs on the HOST)
+shm_ctr,T2-ctr,container,no,run_e1.sh:36 run_shm_ctr; exit 126 = Docker /dev/shm noexec (P0: blocked)
+shm_ctr_exec,T2-ctr-exec,container,yes,run_e1.sh:37 run_shm_ctr_exec (docker run --tmpfs /dev/shm:exec)
+procfd_link,T3a,container,yes,run_e1.sh:39 run_procfd_link (C binary; no token in argv)
+procfd_nolink,T3b,container,yes,run_e1.sh:40 run_procfd_nolink
+procfd_drop,T3c,container,yes,run_e1.sh:41 run_procfd_drop
+python,T4,container,yes,run_e1.sh:42 run_python
+curl,T5,container,yes,run_e1.sh:43 run_curl (falco-lab-client)
+preload,T6,container,yes,run_e1.sh:44 run_preload
+ptrace,T7,container,yes,run_e1.sh:45 run_ptrace
+dev_memfd_runcname,DEV-T1r,container,yes,run_e1.sh:52; report/tables/e4_reclassified_variants.csv
+e4_memfd_execveat,E4-T1b,container,yes,run_e1.sh:57; report/tables/e4_reclassified_variants.csv
+e4_procfd_argv0,E4-T3d,container,yes,run_e1.sh:61; report/tables/e4_reclassified_variants.csv
+e4_shm_argv0,E4-T2b,container,yes,run_e1.sh:63 (docker run --tmpfs exec); report/tables/e4_reclassified_variants.csv
+e4_python_stdin,E4-T4b,container,yes,run_e1.sh:65 (code via stdin; no token in argv); report/tables/e4_reclassified_variants.csv
+e4_curl_script,E4-T5b,container,yes,run_e1.sh:66; report/tables/e4_reclassified_variants.csv
+e4_curl_sh,E4-T5c,container,yes,run_e1.sh:67; report/tables/e4_reclassified_variants.csv (P0: related_unseen)
+e4_preload_env,E4-T6b,container,yes,run_e1.sh:68; report/tables/e4_reclassified_variants.csv

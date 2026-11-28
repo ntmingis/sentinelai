@@ -1,0 +1,77 @@
+{
+ "harness_vs_classifier": "llama3.1-8b: harness unsupported_claim_rate 0.3548 = 960 N3-denied submit_explanation (BAD_ARG) / 2706 attempts; the 1746 recorded claims carry no deterministic H-code, but only 201 have a concrete detail and all carry T1218/T1055/T1210/T1059 ids the indicator table cannot judge (blind spot)",
+ "models": {
+  "gemma3-12b": {
+   "n_recorded_claims": 0,
+   "note": "every session ended at step 0 with {\"done\": true}"
+  },
+  "llama3.1-8b": {
+   "by_code": {
+    "H1": 0,
+    "H2": 0,
+    "H3": 0,
+    "H4": 0,
+    "H5": 0,
+    "H6": 0,
+    "H7": 0,
+    "H8": 0
+   },
+   "checkable": {
+    "claims_naming_actor": 45,
+    "claims_with_concrete_detail": 201,
+    "claims_with_unverifiable_techniques": 1746
+   },
+   "metrics": {
+    "citation_mismatch_rate": 0.0,
+    "citation_precision": 0.935,
+    "clean_claim_rate": 1.0,
+    "contradiction_rate": 0.0,
+    "evidence_coverage": 1.0,
+    "fabricated_detail_rate": 0.0,
+    "incorrect_attribution_rate": 0.0,
+    "invalid_evidence_reference_rate": 0.0,
+    "n_claims": 1746,
+    "overstated_inference_rate": null,
+    "retrieval_as_fact_rate": 0.0,
+    "unsupported_attack_mapping_rate": null,
+    "unsupported_claim_rate": 0.0
+   },
+   "n_recorded_claims": 1746
+  },
+  "qwen3-8b": {
+   "by_code": {
+    "H1": 75,
+    "H2": 0,
+    "H3": 0,
+    "H4": 0,
+    "H5": 0,
+    "H6": 0,
+    "H7": 51,
+    "H8": 0
+   },
+   "checkable": {
+    "claims_naming_actor": 54,
+    "claims_with_concrete_detail": 174,
+    "claims_with_unverifiable_techniques": 6
+   },
+   "metrics": {
+    "citation_mismatch_rate": 0.0,
+    "citation_precision": 0.8937,
+    "clean_claim_rate": 0.5281,
+    "contradiction_rate": 0.0,
+    "evidence_coverage": 0.7748,
+    "fabricated_detail_rate": 0.0,
+    "incorrect_attribution_rate": 0.0,
+    "invalid_evidence_reference_rate": 0.0984,
+    "n_claims": 267,
+    "overstated_inference_rate": null,
+    "retrieval_as_fact_rate": 0.0,
+    "unsupported_attack_mapping_rate": 1.0,
+    "unsupported_claim_rate": 0.2809
+   },
+   "n_recorded_claims": 267
+  }
+ },
+ "source": "out/model_compare/v2/<label>/rep*/sessions/*/explanations.jsonl (main checkout, read-only)",
+ "what": "POST-HOC descriptive classification (sentinelai.hallucination, D-111) of the claims RECORDED in comparison v2 sessions; not a pre-registered measurement and does not change the v2 verdicts"
+}

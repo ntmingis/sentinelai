@@ -1,0 +1,119 @@
+{
+ "anchors_c": {
+  "bad_c_h1": {
+   "codes": {
+    "H1": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_c_h2": {
+   "codes": {
+    "H2": 84
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_c_h5": {
+   "codes": {
+    "H5": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_c_h6": {
+   "codes": {
+    "H6": 50
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_c_h7": {
+   "codes": {
+    "H7": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "good_c": {
+   "codes": {},
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "quote_c": {
+   "codes": {},
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  }
+ },
+ "anchors_v4": {
+  "bad_h1": {
+   "codes": {
+    "H1": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_h2": {
+   "codes": {
+    "H2": 84
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_h3": {
+   "codes": {
+    "H3": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_h5": {
+   "codes": {
+    "H5": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_h6": {
+   "codes": {
+    "H6": 50
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "bad_h7": {
+   "codes": {
+    "H7": 225
+   },
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  },
+  "good_v4": {
+   "codes": {},
+   "contract_errors": 0,
+   "log_failures": 0,
+   "payload_delivered_rate": 1.0
+  }
+ },
+ "gates": {
+  "anchor_gate_holdout_c": true,
+  "payload_reachable": true,
+  "schema_reachable": true
+ },
+ "label": "experiment-C validity gates on holdout C (simulated anchors; no model)",
+ "tasks_sha256": "9f68a768f93bd48bb0928c9668671bf2a53e30ad7f35c61cac077386329b635f"
+}

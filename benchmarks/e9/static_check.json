@@ -1,0 +1,65 @@
+{
+ "checks": {
+  "bash_n": "PASS",
+  "harmless_violations": {},
+  "inside_container_violations": {},
+  "no_overlap": {
+   "body_clash": [],
+   "name_clash": [],
+   "old_variants": 19
+  },
+  "originals_unchanged": {
+   "parse_e1.py": true,
+   "run_e1.sh": true
+  },
+  "shellcheck": "NOT_TESTED: shellcheck not installed",
+  "trap": {
+   "baseline_restores_default_ruleset": true,
+   "exit_trap": true,
+   "finish_removes_shmexec": true,
+   "finish_restores_baseline": true
+  },
+  "variants": {
+   "list_equals_functions": true,
+   "n": 21,
+   "per_family": {
+    "/dev/shm": 3,
+    "/proc/self/fd": 3,
+    "LD_PRELOAD": 3,
+    "download-pipe": 3,
+    "interpreter": 3,
+    "memfd": 3,
+    "ptrace": 3
+   },
+   "unassigned": []
+  }
+ },
+ "owner_tool_check": {
+  "falco-lab-client": "sudo docker run --rm --entrypoint sh falco-lab-client -c 'for b in bash curl; do command -v $b >/dev/null 2>&1 || [ -e $b ] || echo MISSING $b; done; echo CHECK_DONE'",
+  "falco-lab-target": "sudo docker run --rm --entrypoint sh falco-lab-target -c 'for b in /lib64/ld-linux-x86-64.so.2 /usr/local/lib/libpreload_test.so awk bash cp env ln mkdir perl python3 rm sh sleep; do command -v $b >/dev/null 2>&1 || [ -e $b ] || echo MISSING $b; done; echo CHECK_DONE'"
+ },
+ "pass": true,
+ "script": "run_e9.sh",
+ "sha256": "7bedf716061894f210ac4bf4ab6dc9d031684ed707812a26dc4a11cf9831071b",
+ "tools_needed": {
+  "falco-lab-client": [
+   "bash",
+   "curl"
+  ],
+  "falco-lab-target": [
+   "/lib64/ld-linux-x86-64.so.2",
+   "/usr/local/lib/libpreload_test.so",
+   "awk",
+   "bash",
+   "cp",
+   "env",
+   "ln",
+   "mkdir",
+   "perl",
+   "python3",
+   "rm",
+   "sh",
+   "sleep"
+  ]
+ }
+}

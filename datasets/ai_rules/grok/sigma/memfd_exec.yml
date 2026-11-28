@@ -1,0 +1,41 @@
+# file: memfd_exec.yml
+title: Execution of a binary backed by memfd
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000002
+status: experimental
+description: >
+  Phát hiện thực thi ELF từ memfd (đường dẫn dạng memfd: hoặc /memfd:), kỹ thuật fileless sau memfd_create hoặc fexecve.
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH (chuỗi hoặc mảng); argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh
+  theo container; rule cố ý không lọc container.
+  Giả định riêng: chỉ dùng exe, paths và argv0. Không dùng cmdline vì echo hoặc grep có chữ memfd: sẽ dương tính giả.
+  Ngoại lệ tối thiểu: loại bản sao hợp lệ của runc khi exe, paths, argv0 hoặc cmdline chứa runc_cloned.
+  Không loại mọi tiến trình có cha là runc — payload do runc exec vẫn phải khớp.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe:
+    exe|contains: "memfd:"
+  selection_paths:
+    paths|contains: "memfd:"
+  selection_argv0:
+    argv0|contains: "memfd:"
+  filter_runc_exe:
+    exe|contains: runc_cloned
+  filter_runc_paths:
+    paths|contains: runc_cloned
+  filter_runc_argv:
+    argv0|contains: runc_cloned
+  filter_runc_cmd:
+    cmdline|contains: runc_cloned
+  condition: (selection_exe or selection_paths or selection_argv0) and not 1 of filter_runc_*
+falsepositives:
+  - Runtime tự nhân bản qua memfd với tên khác runc_cloned.
+level: critical
+tags:
+  - attack.t1620

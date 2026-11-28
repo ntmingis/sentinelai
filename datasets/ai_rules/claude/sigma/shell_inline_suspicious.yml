@@ -1,0 +1,67 @@
+# file: shell_inline_suspicious.yml
+title: Shell -c với payload fileless hoặc che giấu
+id: 1e7c9b3d-5a2f-4e6c-9d8b-4a0f6e2c8b71
+status: experimental
+description: |
+  Phát hiện shell chạy "-c" với payload mang dấu hiệu fileless/obfuscation: giải mã
+  base64/xxd/openssl, /dev/tcp hoặc /dev/udp, /dev/shm, /proc/self/fd, memfd,
+  LD_PRELOAD=, mkfifo.
+  Giả định:
+  - "sh -c" tự thân quá phổ biến (entrypoint, healthcheck), nên rule chỉ cảnh báo khi
+    có payload đáng ngờ. Danh sách dấu hiệu chưa đầy đủ.
+  - Shell được nhận diện qua exe/comm, kể cả busybox. auditd ghi execve/execveat trên
+    x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1027/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1027
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_shell:
+    - exe|re: '/(ba|da|z|k|a|mk|tc|c)?sh$'
+    - exe|endswith: '/busybox'
+    - comm:
+        - sh
+        - bash
+        - dash
+        - zsh
+        - ksh
+        - ash
+        - mksh
+        - busybox
+  sel_flag:
+    cmdline|re:
+      - '^\S+(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+      - '^(\S*/)?busybox\s+(ba)?sh(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+  sel_payload:
+    cmdline|contains:
+      - 'base64 -d'
+      - 'base64 --decode'
+      - 'base64 -D'
+      - 'xxd -r'
+      - 'openssl enc -d'
+      - 'openssl base64 -d'
+      - '/dev/tcp/'
+      - '/dev/udp/'
+      - '/dev/shm/'
+      - '/proc/self/fd/'
+      - 'memfd'
+      - 'LD_PRELOAD='
+      - 'mkfifo'
+  condition: sel_exec and sel_shell and sel_flag and sel_payload
+falsepositives:
+  - Entrypoint giải mã secret base64 từ biến môi trường lúc khởi động
+level: high

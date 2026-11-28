@@ -1,0 +1,456 @@
+{
+ "auditd": {
+  "base_trials_outside_gap": 11,
+  "base_with_token_outside_gap": 11,
+  "gaps": [
+   {
+    "from_ms": 1795754915401,
+    "ms": 523044,
+    "serial_jump": 6655,
+    "to_ms": 1795755438445
+   }
+  ],
+  "lost_end": "0",
+  "n_records": 38731,
+  "slice_bytes": 9661007,
+  "trials": [
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab16_base"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab16_proc_name"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab16_path"
+   },
+   {
+    "execve_in_window": 59,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab17_base"
+   },
+   {
+    "execve_in_window": 17,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab17_proc_name"
+   },
+   {
+    "execve_in_window": 16,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab17_path"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab05_base"
+   },
+   {
+    "execve_in_window": 16,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab05_prefix"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab06_base"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 1,
+    "variant": "e10_ab06_user_agent"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab16_base"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab16_proc_name"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab16_path"
+   },
+   {
+    "execve_in_window": 16,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab17_base"
+   },
+   {
+    "execve_in_window": 17,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab17_proc_name"
+   },
+   {
+    "execve_in_window": 18,
+    "execve_with_token": 2,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab17_path"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab05_base"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab05_prefix"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab06_base"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 2,
+    "variant": "e10_ab06_user_agent"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 3,
+    "variant": "e10_ab16_base"
+   },
+   {
+    "execve_in_window": 20,
+    "execve_with_token": 5,
+    "in_audit_gap": false,
+    "rep": 3,
+    "variant": "e10_ab16_proc_name"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab16_path"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab17_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab17_proc_name"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab17_path"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab05_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab05_prefix"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab06_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 3,
+    "variant": "e10_ab06_user_agent"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab16_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab16_proc_name"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab16_path"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab17_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab17_proc_name"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab17_path"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab05_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab05_prefix"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab06_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 4,
+    "variant": "e10_ab06_user_agent"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 5,
+    "variant": "e10_ab16_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 5,
+    "variant": "e10_ab16_proc_name"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 5,
+    "variant": "e10_ab16_path"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 5,
+    "variant": "e10_ab17_base"
+   },
+   {
+    "execve_in_window": 0,
+    "execve_with_token": 0,
+    "in_audit_gap": true,
+    "rep": 5,
+    "variant": "e10_ab17_proc_name"
+   },
+   {
+    "execve_in_window": 10,
+    "execve_with_token": 1,
+    "in_audit_gap": false,
+    "rep": 5,
+    "variant": "e10_ab17_path"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 5,
+    "variant": "e10_ab05_base"
+   },
+   {
+    "execve_in_window": 16,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 5,
+    "variant": "e10_ab05_prefix"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 5,
+    "variant": "e10_ab06_base"
+   },
+   {
+    "execve_in_window": 14,
+    "execve_with_token": 3,
+    "in_audit_gap": false,
+    "rep": 5,
+    "variant": "e10_ab06_user_agent"
+   }
+  ],
+  "trials_in_gap": 23,
+  "trials_outside_gap": 27,
+  "trials_with_token_outside_gap": 27
+ },
+ "decision": "D-199",
+ "falco": {
+  "by_variant": {
+   "e10_ab05_base": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab05_prefix": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab06_base": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab06_user_agent": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab16_base": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab16_path": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab16_proc_name": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab17_base": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab17_path": {
+    "LAB Exec via proc fd in container": 5
+   },
+   "e10_ab17_proc_name": {
+    "Drop and execute new binary in container": 5,
+    "LAB Exec via proc fd in container": 5
+   }
+  },
+  "n_alerts": 205,
+  "n_attributed": 0,
+  "n_trials": 50,
+  "n_unattributed_in_window": 55,
+  "offset_ms_from_trial_start": {
+   "Drop and execute new binary in container": {
+    "max": 40,
+    "min": 40
+   },
+   "LAB Exec via proc fd in container": {
+    "max": 25,
+    "min": 21
+   }
+  },
+  "runc_heartbeat_trials": 50,
+  "unattributed_in_window": [
+   {
+    "container": "falco-lab-target",
+    "evt_arg_flags": "EXE_LOWER_LAYER",
+    "n": 30,
+    "proc_exepath": "/runc",
+    "proc_name": null,
+    "proc_pname": "runc",
+    "rule": "LAB Exec via proc fd in container"
+   },
+   {
+    "container": "falco-lab-client",
+    "evt_arg_flags": "EXE_LOWER_LAYER",
+    "n": 20,
+    "proc_exepath": "/runc",
+    "proc_name": null,
+    "proc_pname": "runc",
+    "rule": "LAB Exec via proc fd in container"
+   },
+   {
+    "container": "falco-lab-target",
+    "evt_arg_flags": "EXE_WRITABLE|EXE_UPPER_LAYER",
+    "n": 5,
+    "proc_exepath": "/usr/local/bin/logscan",
+    "proc_name": "logscan",
+    "proc_pname": "sh",
+    "rule": "Drop and execute new binary in container"
+   }
+  ]
+ },
+ "label": "KHAM PHA (owner Q-D198-1); scored numbers of D-198 unchanged",
+ "run": "e1_custom_20261127_114013_e10",
+ "schema": "sentinelai.e10_diag/v1",
+ "slack_ms": 2000
+}

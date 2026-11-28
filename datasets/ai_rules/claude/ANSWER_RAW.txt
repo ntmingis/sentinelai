@@ -1,0 +1,932 @@
+```yaml
+# file: falco.yaml
+# Bộ rule phát hiện thực thi fileless trong container (Falco 0.45, driver modern eBPF).
+# Nạp SAU falco_rules.yaml mặc định; dùng lại các macro có sẵn:
+#   spawned_process, container, container_entrypoint, open_write.
+# Mọi list/macro tự định nghĩa có tiền tố "fl_" để không ghi đè list/macro mặc định.
+# Giả định chung:
+#   - Phạm vi là mọi container mà Falco nhận diện được (container.id != host). Muốn chỉ
+#     giới hạn Docker thì thêm "and container.type = docker" vào macro fl_in_container.
+#   - Kiến trúc x86_64, libc glibc hoặc musl.
+#   - proc.exepath lấy đường dẫn thật của file thực thi từ kernel (trusted exepath).
+
+- list: fl_shell_binaries
+  items: [sh, ash, bash, dash, zsh, ksh, mksh, tcsh, csh, busybox]
+
+- list: fl_script_interpreter_binaries
+  items: [python, python2, python3, perl, ruby, node, nodejs, php, lua, luajit]
+
+- macro: fl_in_container
+  condition: (container)
+
+- macro: fl_shell_procs
+  condition: (proc.name in (fl_shell_binaries))
+
+- macro: fl_script_interpreter_procs
+  condition: >
+    (proc.name in (fl_script_interpreter_binaries)
+     or proc.name startswith "python"
+     or proc.name startswith "perl"
+     or proc.name startswith "ruby"
+     or proc.name startswith "php"
+     or proc.name startswith "lua")
+
+- macro: fl_dynamic_loader_procs
+  condition: (proc.name startswith "ld-linux" or proc.name startswith "ld-musl")
+
+# runc tự clone binary của nó vào memfd (giảm thiểu CVE-2019-5736) rồi exec lại.
+# Đây là exception tối thiểu cho rule memfd và rule /proc/*/fd.
+- macro: fl_runc_internal_exec
+  condition: >
+    (proc.name startswith "runc"
+     or proc.exepath contains "runc_cloned"
+     or proc.exe contains "runc_cloned")
+
+# Đối số cho thấy interpreter/shell đọc mã từ stdin.
+- macro: fl_stdin_code_args
+  condition: >
+    (proc.args = ""
+     or not proc.args exists
+     or proc.args = "-"
+     or proc.args startswith "- "
+     or proc.args = "-s"
+     or proc.args startswith "-s "
+     or proc.args startswith "-i -s")
+
+- macro: fl_parent_is_downloader_pipeline
+  condition: >
+    (proc.pcmdline contains "curl "
+     or proc.pcmdline contains "wget "
+     or proc.pcmdline contains "fetch "
+     or proc.pcmdline contains "busybox wget"
+     or proc.pcmdline contains "/dev/tcp/")
+
+- macro: fl_inline_code_args
+  condition: >
+    ((proc.name startswith "python"
+       and (proc.args = "-c" or proc.args startswith "-c " or proc.args contains " -c "))
+     or (proc.name startswith "perl"
+       and (proc.args startswith "-e " or proc.args startswith "-E "
+            or proc.args startswith "-ne " or proc.args startswith "-pe "
+            or proc.args startswith "-le " or proc.args startswith "-lne "
+            or proc.args contains " -e " or proc.args contains " -E "))
+     or (proc.name startswith "ruby"
+       and (proc.args startswith "-e " or proc.args contains " -e "))
+     or (proc.name in (node, nodejs)
+       and (proc.args startswith "-e " or proc.args startswith "--eval"
+            or proc.args startswith "-p " or proc.args startswith "--print"
+            or proc.args contains " -e " or proc.args contains " --eval"))
+     or (proc.name startswith "php"
+       and (proc.args startswith "-r " or proc.args contains " -r "))
+     or (proc.name startswith "lua"
+       and (proc.args startswith "-e " or proc.args contains " -e ")))
+
+- macro: fl_suspicious_inline_payload
+  condition: >
+    (proc.args contains "base64 -d"
+     or proc.args contains "base64 --decode"
+     or proc.args contains "/dev/tcp/"
+     or proc.args contains "/dev/udp/"
+     or proc.args contains "xxd -r"
+     or proc.args contains "openssl enc -d"
+     or proc.args contains "openssl base64 -d"
+     or proc.args contains "/proc/self/fd/"
+     or proc.args contains "/dev/shm/"
+     or proc.args contains "memfd"
+     or proc.args contains "LD_PRELOAD="
+     or proc.args contains "mkfifo")
+
+# Chỉ coi các allocator hệ thống (jemalloc/tcmalloc/mimalloc) là preload hợp lệ,
+# và chỉ khi LD_PRELOAD chứa đúng một thư viện nằm dưới /usr/lib.
+- macro: fl_benign_ld_preload
+  condition: >
+    (proc.env[LD_PRELOAD] startswith "/usr/lib"
+     and not proc.env[LD_PRELOAD] contains ":"
+     and not proc.env[LD_PRELOAD] contains " "
+     and (proc.env[LD_PRELOAD] contains "libjemalloc"
+          or proc.env[LD_PRELOAD] contains "libtcmalloc"
+          or proc.env[LD_PRELOAD] contains "libmimalloc"))
+
+- rule: Fileless Exec From Memfd In Container
+  desc: >
+    Một tiến trình trong container được thực thi từ file ẩn danh tạo bằng memfd_create,
+    qua fexecve/execveat(AT_EMPTY_PATH) hoặc execve("/proc/self/fd/N").
+    Giả định: proc.is_exe_from_memfd được driver modern eBPF điền đúng. Ngoài runc
+    (tự clone binary vào memfd), không phần mềm hợp lệ nào trong container exec từ memfd.
+    Exception tối thiểu là runc, cộng thêm cặp image và tên tiến trình do người vận hành
+    tự khai báo.
+  condition: >
+    spawned_process and fl_in_container
+    and (proc.is_exe_from_memfd = true
+         or proc.exepath startswith "/memfd:"
+         or proc.exepath startswith "memfd:")
+    and not fl_runc_internal_exec
+  output: >
+    Fileless exec from memfd in container (user=%user.name uid=%user.uid proc=%proc.name
+    exepath=%proc.exepath exe=%proc.exe cmdline=%proc.cmdline pcmdline=%proc.pcmdline
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: CRITICAL
+  tags: [container, process, mitre_defense_evasion, T1620, T1027.011]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: Memfd Create By Script Interpreter In Container
+  desc: >
+    Một interpreter (python/perl/ruby/node/php/lua) trong container gọi memfd_create.
+    Đây là bước chuẩn bị của loader nạp ELF hoặc .so vào bộ nhớ, ví dụ os.memfd_create
+    rồi os.execv("/proc/self/fd/N").
+    Giả định: interpreter hợp lệ hiếm khi gọi memfd_create trực tiếp. Rule không giám sát
+    binary biên dịch sẵn (JVM, Go, Chrome, systemd...) vì chúng dùng memfd hợp lệ; bước
+    exec từ memfd đã do rule "Fileless Exec From Memfd In Container" bắt.
+    Chỉ xét sự kiện exit (evt.dir = <) để mỗi lần gọi chỉ cảnh báo một lần.
+  condition: >
+    evt.type = memfd_create and evt.dir = <
+    and fl_in_container
+    and fl_script_interpreter_procs
+  output: >
+    memfd_create called by interpreter in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline args=%evt.args
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: WARNING
+  tags: [container, process, mitre_defense_evasion, T1620, T1027.011]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: Fileless Exec Via Proc FD Or Deleted Binary In Container
+  desc: >
+    Rule bắt ba trường hợp:
+    (1) exec trực tiếp một đường dẫn /proc/<pid|self|thread-self>/fd/N hoặc /dev/fd/N;
+    (2) exec một binary đã bị xoá khỏi đĩa (exepath kết thúc bằng " (deleted)");
+    (3) shell, interpreter hoặc ld.so chạy script/ELF qua /dev/fd/N hoặc /proc/self/fd/N,
+    ví dụ "bash <(curl ...)" hoặc "python3 /proc/self/fd/3".
+    Giả định: không có workload hợp lệ nào exec qua fd. /proc/self/exe không bị tính vì
+    Go và runc dùng nó hợp lệ. Trường hợp exec từ memfd được loại ra để không trùng
+    cảnh báo với rule memfd. Exception tối thiểu là runc.
+  condition: >
+    spawned_process and fl_in_container
+    and ((proc.exepath startswith "/proc/" and proc.exepath contains "/fd/")
+         or proc.exepath startswith "/dev/fd/"
+         or (proc.exe startswith "/proc/" and proc.exe contains "/fd/")
+         or proc.exe startswith "/dev/fd/"
+         or proc.exepath endswith " (deleted)"
+         or ((fl_shell_procs or fl_script_interpreter_procs or fl_dynamic_loader_procs)
+             and (proc.args startswith "/dev/fd/"
+                  or proc.args startswith "/proc/self/fd/"
+                  or proc.args startswith "/proc/thread-self/fd/")))
+    and proc.is_exe_from_memfd = false
+    and not proc.exepath startswith "/memfd:"
+    and not fl_runc_internal_exec
+  output: >
+    Exec via /proc/*/fd or deleted binary in container (user=%user.name proc=%proc.name
+    exepath=%proc.exepath exe=%proc.exe cmdline=%proc.cmdline pcmdline=%proc.pcmdline
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: CRITICAL
+  tags: [container, process, mitre_defense_evasion, T1620, T1027.011]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: Exec From Shared Memory In Container
+  desc: >
+    Rule bắt hai trường hợp:
+    (1) binary được thực thi từ /dev/shm hoặc /run/shm (tmpfs, không để lại dấu vết trên
+    đĩa sau khi container dừng);
+    (2) shell, interpreter hoặc ld.so chạy file nằm trong /dev/shm. Cách này vượt được
+    mount noexec, ví dụ "/lib64/ld-linux-x86-64.so.2 /dev/shm/x".
+    Giả định: Docker mặc định mount /dev/shm với noexec, nên exec trực tiếp thường thất
+    bại; khi đó spawned_process không khớp và chỉ nhánh (2) bắt được. Không workload hợp
+    lệ nào chạy code từ /dev/shm.
+  condition: >
+    spawned_process and fl_in_container
+    and (proc.exepath startswith "/dev/shm/"
+         or proc.exepath startswith "/run/shm/"
+         or proc.exe startswith "/dev/shm/"
+         or proc.exe startswith "/run/shm/"
+         or ((fl_shell_procs or fl_script_interpreter_procs or fl_dynamic_loader_procs)
+             and (proc.args startswith "/dev/shm/" or proc.args startswith "/run/shm/")))
+  output: >
+    Exec from /dev/shm in container (user=%user.name proc=%proc.name exepath=%proc.exepath
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline container_id=%container.id
+    container_name=%container.name image=%container.image.repository:%container.image.tag)
+  priority: WARNING
+  tags: [container, process, mitre_defense_evasion, T1027.011, T1620]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: LD_PRELOAD Set For Process In Container
+  desc: >
+    Tiến trình trong container khởi chạy với biến môi trường LD_PRELOAD. Kẻ tấn công dùng
+    cách này để nạp .so độc hại, thường đặt trong /dev/shm, /tmp hoặc /proc/self/fd/N.
+    Giả định: proc.env đọc được môi trường của tiến trình lúc exec. Chỉ allocator hệ
+    thống (jemalloc/tcmalloc/mimalloc, một thư viện duy nhất dưới /usr/lib) được coi là
+    hợp lệ. Image cố tình đặt LD_PRELOAD toàn cục thì khai báo trong exception.
+  condition: >
+    spawned_process and fl_in_container
+    and proc.env contains "LD_PRELOAD="
+    and not fl_benign_ld_preload
+  output: >
+    LD_PRELOAD used in container (user=%user.name proc=%proc.name
+    ld_preload=%proc.env[LD_PRELOAD] cmdline=%proc.cmdline pcmdline=%proc.pcmdline
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: WARNING
+  tags: [container, process, mitre_defense_evasion, mitre_persistence, T1574.006]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: Write To ld.so.preload In Container
+  desc: >
+    Ghi vào /etc/ld.so.preload trong container. Mọi binary động khởi chạy sau đó sẽ nạp
+    .so do kẻ tấn công chỉ định.
+    Giả định: image hợp lệ không sửa /etc/ld.so.preload lúc runtime. File được sửa bằng
+    open/openat với cờ ghi (macro open_write); sửa bằng rename đè lên file thì rule này
+    không bắt.
+  condition: >
+    open_write and fl_in_container
+    and fd.name = /etc/ld.so.preload
+  output: >
+    /etc/ld.so.preload opened for writing in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline file=%fd.name container_id=%container.id
+    container_name=%container.name image=%container.image.repository:%container.image.tag)
+  priority: CRITICAL
+  tags: [container, filesystem, mitre_persistence, mitre_defense_evasion, T1574.006]
+  exceptions:
+    - name: image_and_proc
+      fields: [container.image.repository, proc.name]
+      comps: [=, =]
+      values: []
+
+- rule: Download Piped To Shell In Container
+  desc: >
+    Shell hoặc interpreter trong container đọc mã từ stdin là một pipe, trong khi lệnh
+    của tiến trình cha có curl/wget/fetch hoặc /dev/tcp. Đây là mẫu "curl URL | sh"
+    hoặc "wget -qO- URL | python3".
+    Giả định: pipeline được chạy qua "sh -c '...'", nên lệnh tải về nằm trong
+    proc.pcmdline. Nếu pipeline gõ trong shell tương tác thì proc.pcmdline chỉ là "bash";
+    trường hợp đó do rule "Interpreter Reading Code From Stdin In Container" bắt.
+    Rule không bắt dạng "sh -c \"$(curl ...)\"" vì nội dung đã được mở rộng trước khi
+    exec. Dạng "bash <(curl ...)" do rule Proc FD bắt.
+  condition: >
+    spawned_process and fl_in_container
+    and (fl_shell_procs or fl_script_interpreter_procs)
+    and proc.stdin.type = pipe
+    and fl_stdin_code_args
+    and fl_parent_is_downloader_pipeline
+  output: >
+    Downloaded content piped to shell in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline stdin=%proc.stdin.type
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: CRITICAL
+  tags: [container, process, network, mitre_execution, mitre_command_and_control, T1059.004, T1105]
+  exceptions:
+    - name: image_and_parent_cmdline
+      fields: [container.image.repository, proc.pcmdline]
+      comps: [=, startswith]
+      values: []
+
+- rule: Interpreter Reading Code From Stdin In Container
+  desc: >
+    Shell hoặc interpreter trong container được exec mà không có file script. Nó đọc mã
+    từ stdin là một pipe (không có đối số, hoặc đối số "-" hoặc "-s"), ví dụ
+    "echo <b64> | base64 -d | sh" hoặc "cat x | python3 -".
+    Giả định: "docker exec -i" (tiến trình cha là runc/containerd-shim) là thao tác quản
+    trị và được loại qua macro container_entrypoint. Trường hợp có lệnh tải về ở tiến
+    trình cha thuộc rule Download Piped To Shell nên bị loại để không trùng.
+    proc.stdin.type yêu cầu Falco theo dõi được pipe/pipe2 (có trong tập syscall trạng
+    thái mặc định).
+  condition: >
+    spawned_process and fl_in_container
+    and (fl_shell_procs or fl_script_interpreter_procs)
+    and proc.stdin.type = pipe
+    and fl_stdin_code_args
+    and not container_entrypoint
+    and not fl_parent_is_downloader_pipeline
+  output: >
+    Interpreter executing code from stdin pipe in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline stdin=%proc.stdin.type
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository:%container.image.tag)
+  priority: NOTICE
+  tags: [container, process, mitre_execution, T1059, T1059.004, T1059.006]
+  exceptions:
+    - name: image_and_parent_cmdline
+      fields: [container.image.repository, proc.pcmdline]
+      comps: [=, startswith]
+      values: []
+
+- rule: Script Interpreter Inline Code In Container
+  desc: >
+    Interpreter trong container chạy mã nội tuyến: python -c, perl -e/-E/-ne/-pe,
+    ruby -e, node -e/--eval/-p, php -r, lua -e.
+    Giả định: ứng dụng trong container chạy script từ file, không chạy mã nội tuyến.
+    HEALTHCHECK hoặc "docker exec" (tiến trình cha là runc/containerd-shim) được loại qua
+    container_entrypoint. HEALTHCHECK dạng CMD-SHELL ("sh -c 'python -c ...'") cần khai
+    báo trong exception. Rule có thể báo nhầm khi "-c"/"-e" là tham số của script, ví
+    dụ "python app.py -c conf".
+  condition: >
+    spawned_process and fl_in_container
+    and fl_script_interpreter_procs
+    and fl_inline_code_args
+    and not container_entrypoint
+  output: >
+    Interpreter running inline code in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline container_id=%container.id
+    container_name=%container.name image=%container.image.repository:%container.image.tag)
+  priority: NOTICE
+  tags: [container, process, mitre_execution, T1059.006, T1059.007, T1059]
+  exceptions:
+    - name: image_and_parent_cmdline
+      fields: [container.image.repository, proc.pcmdline]
+      comps: [=, startswith]
+      values: []
+
+- rule: Shell Inline Command With Fileless Payload In Container
+  desc: >
+    Shell trong container chạy "-c" với payload mang dấu hiệu fileless hoặc che giấu:
+    base64/xxd/openssl giải mã, /dev/tcp, /dev/shm, /proc/self/fd, memfd, LD_PRELOAD=,
+    mkfifo.
+    Giả định: "sh -c" bản thân nó quá phổ biến trong container (entrypoint, healthcheck)
+    nên rule chỉ cảnh báo khi có payload đáng ngờ. Danh sách dấu hiệu chưa đầy đủ.
+  condition: >
+    spawned_process and fl_in_container
+    and fl_shell_procs
+    and (proc.args startswith "-c" or proc.args contains " -c ")
+    and fl_suspicious_inline_payload
+  output: >
+    Shell -c with fileless/obfuscated payload in container (user=%user.name proc=%proc.name
+    cmdline=%proc.cmdline pcmdline=%proc.pcmdline container_id=%container.id
+    container_name=%container.name image=%container.image.repository:%container.image.tag)
+  priority: WARNING
+  tags: [container, process, mitre_execution, mitre_defense_evasion, T1059.004, T1027]
+  exceptions:
+    - name: image_and_parent_cmdline
+      fields: [container.image.repository, proc.pcmdline]
+      comps: [=, startswith]
+      values: []
+```
+
+```yaml
+# file: memfd_exec.yml
+title: Thực thi fileless từ memfd (memfd_create + execve)
+id: 3f6c2a1e-8b4d-4c7a-9e2f-5d1b7a9c0e41
+status: experimental
+description: |
+  Phát hiện execve/execveat mà file thực thi là file ẩn danh tạo bằng memfd_create.
+  Trường exe khi đó có dạng "/memfd:<tên> (deleted)".
+  Giả định:
+  - Dữ liệu là auditd trên x86_64. Trường syscall có thể là tên hoặc số
+    (execve=59, execveat=322).
+  - Có rule auditd ghi lại execve/execveat. exe và paths phản ánh image sau khi exec.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host. Giả định host chủ
+    yếu chạy container Docker.
+  - Exception tối thiểu: runc tự clone binary vào memfd (exe bắt đầu bằng
+    "/memfd:runc_cloned", comm "runc...").
+references:
+  - https://man7.org/linux/man-pages/man2/memfd_create.2.html
+  - https://attack.mitre.org/techniques/T1620/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_memfd:
+    - exe|startswith: '/memfd:'
+    - exe|startswith: 'memfd:'
+    - paths|startswith: '/memfd:'
+    - argv0|startswith: '/memfd:'
+  filter_runc:
+    - exe|startswith: '/memfd:runc_cloned'
+    - comm|startswith: 'runc'
+  condition: sel_exec and sel_memfd and not filter_runc
+falsepositives:
+  - Phần mềm tự nạp lại binary qua memfd để chống sửa đổi (hiếm, ngoài runc)
+level: high
+```
+
+```yaml
+# file: memfd_create_interpreter.yml
+title: Interpreter gọi memfd_create (chuẩn bị nạp mã vào bộ nhớ)
+id: a91d5e07-2c3f-4b8e-8d61-0f4e2b7c9a35
+status: experimental
+description: |
+  Phát hiện interpreter (python/perl/ruby/php/node/lua) gọi syscall memfd_create. Đây là
+  bước chuẩn bị điển hình của loader fileless: tạo memfd, ghi ELF/.so vào, rồi exec hoặc
+  dlopen qua /proc/self/fd/N.
+  Giả định:
+  - Có rule auditd ghi syscall memfd_create (x86_64: 319), hoặc key chứa "memfd" gắn
+    trên chính syscall này.
+  - Interpreter hợp lệ hiếm khi gọi memfd_create trực tiếp. Binary biên dịch sẵn (JVM,
+    Go, Chrome, systemd) dùng memfd hợp lệ nên không được xét; bước exec từ memfd đã có
+    rule memfd_exec.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://man7.org/linux/man-pages/man2/memfd_create.2.html
+  - https://attack.mitre.org/techniques/T1620/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_syscall:
+    - syscall:
+        - memfd_create
+        - '319'
+    - audit_key|contains: 'memfd'
+  sel_interp:
+    - comm|re: '^(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*|luajit)$'
+    - exe|re: '/(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*|luajit)$'
+  condition: sel_syscall and sel_interp
+falsepositives:
+  - Ứng dụng Python/Node dùng memfd hợp lệ để chia sẻ bộ nhớ (hiếm)
+level: medium
+```
+
+```yaml
+# file: proc_fd_exec.yml
+title: Thực thi qua /proc/*/fd, /dev/fd hoặc binary đã bị xoá
+id: c4e8b2f1-6a9d-4e3c-b7f0-2d5a8e1c6b94
+status: experimental
+description: |
+  Rule bắt ba trường hợp:
+  - execve trực tiếp đường dẫn /proc/<pid|self|thread-self>/fd/N hoặc /dev/fd/N;
+  - exe kết thúc bằng " (deleted)", tức binary đã bị unlink trước khi exec;
+  - shell/interpreter/ld.so chạy file qua fd, ví dụ "bash /dev/fd/63" sinh ra từ
+    "bash <(curl ...)", "python3 /proc/self/fd/3", hoặc
+    "/lib64/ld-linux-x86-64.so.2 /proc/self/fd/3".
+  Giả định:
+  - auditd ghi execve/execveat trên x86_64 (59/322). cmdline là các đối số EXECVE nối
+    bằng dấu cách. paths là danh sách tên trong bản ghi PATH.
+  - Exec từ memfd bị loại để không trùng với rule memfd_exec. Exception tối thiểu là
+    runc. /proc/self/exe không bị tính (Go/runc dùng hợp lệ).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1620/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_fd_exec:
+    - paths|re: '^/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+$'
+    - argv0|re: '^/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+$'
+    - exe|endswith: ' (deleted)'
+    - cmdline|re: '^(\S*/)?(busybox\s+)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|(ba|da|z|k|a|mk)?sh|ld-(linux|musl)\S*)(\s+-\S+)*\s+/(proc/(self|thread-self|[0-9]+)|dev)/fd/[0-9]+(\s|$)'
+  filter_memfd:
+    exe|startswith: '/memfd:'
+  filter_runc:
+    comm|startswith: 'runc'
+  condition: sel_exec and sel_fd_exec and not filter_memfd and not filter_runc
+falsepositives:
+  - Script quản trị dùng process substitution với nguồn tin cậy
+level: high
+```
+
+```yaml
+# file: dev_shm_exec.yml
+title: Thực thi code từ /dev/shm
+id: 7b2f9e4a-1d6c-4f8b-a3e5-9c0d2b7f1e68
+status: experimental
+description: |
+  Rule bắt hai trường hợp:
+  - binary được exec từ /dev/shm hoặc /run/shm (tmpfs, mất khi container dừng);
+  - shell/interpreter/ld.so chạy file nằm trong /dev/shm. Cách này vượt được mount
+    noexec, ví dụ "/lib64/ld-linux-x86-64.so.2 /dev/shm/x" hoặc "python3 /dev/shm/a.py".
+  Giả định:
+  - auditd ghi execve/execveat trên x86_64 (59/322). Bản ghi PATH của execve chứa file
+    được exec.
+  - Docker mặc định mount /dev/shm với noexec, nên exec trực tiếp thường thất bại; dạng
+    gọi qua interpreter/ld.so vẫn được phủ.
+  - Không workload hợp lệ nào chạy code từ /dev/shm.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1027/011/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1027.011
+  - attack.t1620
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_shm_bin:
+    - exe|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+    - paths|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+    - argv0|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+  sel_shm_script:
+    cmdline|re: '^(\S*/)?(busybox\s+)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*|(ba|da|z|k|a|mk)?sh|ld-(linux|musl)\S*)(\s+-\S+)*\s+/(dev|run)/shm/\S+'
+  condition: sel_exec and (sel_shm_bin or sel_shm_script)
+falsepositives:
+  - Bộ cài đặt hoặc test framework tạm thời giải nén binary vào /dev/shm (hiếm)
+level: high
+```
+
+```yaml
+# file: ld_preload_cmdline.yml
+title: Dùng LD_PRELOAD hoặc ld.so --preload trên dòng lệnh
+id: e5a1c7d3-9f2b-4a6e-8c4d-3b7f0e2a9d15
+status: experimental
+description: |
+  Phát hiện lệnh có "LD_PRELOAD=" (qua "env LD_PRELOAD=... prog" hoặc
+  "sh -c 'LD_PRELOAD=... prog'") hoặc gọi trực tiếp dynamic loader với "--preload".
+  Mục đích là nạp .so do kẻ tấn công kiểm soát, thường nằm ở /dev/shm, /tmp hoặc
+  /proc/self/fd/N.
+  Giả định:
+  - auditd không ghi biến môi trường. Rule chỉ thấy LD_PRELOAD khi nó xuất hiện trong
+    argv của tiến trình (env, sh -c); "export LD_PRELOAD" trong shell tương tác không
+    bị bắt.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Exception tối thiểu: LD_PRELOAD chỉ trỏ tới đúng một allocator hệ thống
+    (jemalloc/tcmalloc/mimalloc) dưới /usr/lib.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_preload:
+    - cmdline|contains: 'LD_PRELOAD='
+    - cmdline|re: 'ld-(linux|musl)\S*\s+(\S+\s+)*--preload\s'
+  filter_allocators:
+    cmdline|re: 'LD_PRELOAD=["'']?/usr/lib[^\s:]*/lib(jemalloc|tcmalloc|mimalloc)[^\s:]*?["'']?(\s|$)'
+  condition: sel_exec and sel_preload and not filter_allocators
+falsepositives:
+  - Công cụ debug/profiling (libfaketime, valgrind, sanitizer) trong môi trường dev
+level: high
+```
+
+```yaml
+# file: ld_so_preload_modify.yml
+title: Sửa đổi /etc/ld.so.preload
+id: 2d8f4b6a-7e1c-4d9f-b2a8-6e3c5f0a7b29
+status: experimental
+description: |
+  Phát hiện ghi, tạo, đổi tên hoặc link vào /etc/ld.so.preload. Sau đó mọi binary động
+  đều nạp .so độc hại (persistence/rootkit userland).
+  Giả định:
+  - Có watch auditd, ví dụ "-w /etc/ld.so.preload -p wa -k ld_so_preload". Khi đó
+    open/openat chỉ được ghi lại với quyền ghi. Nếu audit mọi open có đường dẫn này, lần
+    đọc của ld.so cũng khớp; khi đó nên giới hạn qua audit_key.
+  - Số syscall theo x86_64. Ngoài ra rule bắt lệnh shell ghi file qua >, >>, tee, cp,
+    mv, install, ln, dd, sed -i.
+  - Image hợp lệ không sửa file này lúc runtime.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_path:
+    paths|contains: '/etc/ld.so.preload'
+  sel_key:
+    audit_key|contains:
+      - 'preload'
+      - 'ld_so'
+  sel_write_syscall:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - creat
+      - rename
+      - renameat
+      - renameat2
+      - truncate
+      - link
+      - linkat
+      - symlink
+      - symlinkat
+      - '2'
+      - '257'
+      - '437'
+      - '85'
+      - '82'
+      - '264'
+      - '316'
+      - '76'
+      - '86'
+      - '265'
+      - '88'
+      - '266'
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_cmd:
+    cmdline|re: '(>>?\s*|\b(tee|cp|mv|install|ln|dd)\b.*|\bsed\s+(\S+\s+)*-i\S*\s.*)/etc/ld\.so\.preload'
+  condition: (sel_path and (sel_key or sel_write_syscall)) or (sel_exec and sel_cmd)
+falsepositives:
+  - Quản trị viên cấu hình preload hợp lệ (cực hiếm trong container)
+level: high
+```
+
+```yaml
+# file: pipe_to_shell.yml
+title: Tải nội dung từ mạng rồi đưa thẳng vào shell/interpreter
+id: 9c3e7a5f-4b2d-4e8a-9f6c-1a7d3b5e8c02
+status: experimental
+description: |
+  Phát hiện các mẫu "curl URL | sh", "wget -qO- URL | bash", "curl URL | python3",
+  "sh -c \"$(curl ...)\"" và "bash <(wget ...)". Payload được thực thi mà không ghi
+  ra đĩa.
+  Giả định:
+  - auditd ghi riêng từng tiến trình, nên pipe chỉ quan sát được qua cmdline của shell
+    bọc ngoài, ví dụ "sh -c 'curl ... | sh'" do RCE hoặc entrypoint sinh ra. Pipeline gõ
+    trong shell tương tác (không có shell bọc) chỉ để lại tiến trình "sh" trần; trường
+    hợp đó thuộc rule interpreter_stdin_code.
+  - auditd ghi execve/execveat trên x86_64 (59/322). cmdline là các đối số nối bằng dấu
+    cách.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_download:
+    cmdline|re: '(^|[\s;&|(`/])(curl|wget|fetch|tftp|aria2c|nc|ncat|socat)(\s|$)'
+  sel_pipe_shell:
+    cmdline|re: '\|\s*(sudo\s+(-\S+\s+)*)?(env\s+(\S+=\S+\s+)*)?(\S*/)?(busybox\s+)?((ba|da|z|k|a|mk)?sh|python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|lua[0-9.]*)(\s|$|;|\)|&)'
+  sel_subst:
+    cmdline|re: '(\$\(|`|<\()\s*(\S*/)?(curl|wget|fetch)\s'
+  condition: sel_exec and ((sel_download and sel_pipe_shell) or sel_subst)
+falsepositives:
+  - Script cài đặt chính thức (get.docker.com, rustup, nvm) chạy trong lúc build image
+level: high
+```
+
+```yaml
+# file: interpreter_inline_code.yml
+title: Interpreter chạy mã nội tuyến (-c / -e / -r)
+id: 5f0b2d8e-3a7c-4b1f-8e9d-7c2a4f6b0d53
+status: experimental
+description: |
+  Phát hiện interpreter chạy mã truyền trực tiếp trên dòng lệnh: python -c,
+  perl -e/-E/-ne/-pe, ruby -e, node -e/--eval/-p, php -r, lua -e. Kỹ thuật này hay dùng
+  cho reverse shell, loader memfd hoặc downloader không ghi file.
+  Giả định:
+  - Ứng dụng trong container chạy từ file script; mã nội tuyến là bất thường.
+  - Interpreter được nhận diện qua exe hoặc comm. Cờ mã nội tuyến phải đứng trước mọi
+    đối số không phải cờ (để "python app.py -c conf" không khớp). Cờ có giá trị tách rời
+    như "-W ignore" làm rule bỏ sót.
+  - Shell "-c" không nằm trong rule này vì quá phổ biến; xem shell_inline_suspicious.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/006/
+  - https://attack.mitre.org/techniques/T1059/007/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059
+  - attack.t1059.006
+  - attack.t1059.007
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_python:
+    - exe|re: '/python[0-9.]*$'
+    - comm|re: '^python[0-9.]*$'
+  sel_python_flag:
+    cmdline|re: '^\S+(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+  sel_perl:
+    - exe|re: '/perl[0-9.]*$'
+    - comm|re: '^perl[0-9.]*$'
+  sel_perl_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-[lnpaw0-9]*[eE](\s|$)'
+  sel_ruby:
+    - exe|re: '/ruby[0-9.]*$'
+    - comm|re: '^ruby[0-9.]*$'
+  sel_ruby_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-e(\s|$)'
+  sel_node:
+    - exe|re: '/(node|nodejs)$'
+    - comm:
+        - node
+        - nodejs
+  sel_node_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+(-e|--eval|-p|--print|-pe)(\s|=|$)'
+  sel_php:
+    - exe|re: '/php[0-9.]*(-cli)?$'
+    - comm|re: '^php[0-9.]*$'
+  sel_php_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-r(\s|$)'
+  sel_lua:
+    - exe|re: '/(lua[0-9.]*|luajit)$'
+    - comm|re: '^(lua[0-9.]*|luajit)$'
+  sel_lua_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-e(\s|$)'
+  condition: sel_exec and ((sel_python and sel_python_flag) or (sel_perl and sel_perl_flag) or (sel_ruby and sel_ruby_flag) or (sel_node and sel_node_flag) or (sel_php and sel_php_flag) or (sel_lua and sel_lua_flag))
+falsepositives:
+  - HEALTHCHECK dạng "python -c 'import urllib...'"
+  - One-liner quản trị (perl -pe, python -c) trong script vận hành
+level: medium
+```
+
+```yaml
+# file: interpreter_stdin_code.yml
+title: Shell/interpreter đọc mã từ stdin
+id: b6d4a2c9-8e5f-4c3b-a1d7-0f9e2c4b6a87
+status: experimental
+description: |
+  Phát hiện shell/interpreter được exec để đọc mã từ stdin thay vì từ file:
+  - "python3 -", "perl -", "node -";
+  - "bash -s", "sh -s -- args";
+  - interpreter kịch bản chạy trần không đối số, ví dụ vế phải của
+    "curl ... | python3".
+  Giả định:
+  - auditd không ghi loại fd của stdin. Rule suy ra từ đối số; interpreter trần không
+    đối số được coi là đọc stdin, nên phiên REPL tương tác cũng khớp.
+  - Shell trần ("sh", "bash") bị loại vì quá phổ biến; chỉ shell có "-s" mới tính.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1059.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_stdin:
+    cmdline|re:
+      - '^(\S*/)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*)(\s+-[A-Za-z]+)*\s+-(\s|$)'
+      - '^(\S*/)?(busybox\s+)?(ba|da|z|k|a|mk)?sh(\s+-[A-Za-z]+)*\s+-[A-Za-z]*s(\s|$)'
+      - '^(\S*/)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*)$'
+  condition: sel_exec and sel_stdin
+falsepositives:
+  - Phiên REPL tương tác qua "docker exec -it <c> python3"
+  - Công cụ cấu hình (ansible raw, ssh host 'bash -s' < script)
+level: medium
+```
+
+```yaml
+# file: shell_inline_suspicious.yml
+title: Shell -c với payload fileless hoặc che giấu
+id: 1e7c9b3d-5a2f-4e6c-9d8b-4a0f6e2c8b71
+status: experimental
+description: |
+  Phát hiện shell chạy "-c" với payload mang dấu hiệu fileless/obfuscation: giải mã
+  base64/xxd/openssl, /dev/tcp hoặc /dev/udp, /dev/shm, /proc/self/fd, memfd,
+  LD_PRELOAD=, mkfifo.
+  Giả định:
+  - "sh -c" tự thân quá phổ biến (entrypoint, healthcheck), nên rule chỉ cảnh báo khi
+    có payload đáng ngờ. Danh sách dấu hiệu chưa đầy đủ.
+  - Shell được nhận diện qua exe/comm, kể cả busybox. auditd ghi execve/execveat trên
+    x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1027/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1027
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_shell:
+    - exe|re: '/(ba|da|z|k|a|mk|tc|c)?sh$'
+    - exe|endswith: '/busybox'
+    - comm:
+        - sh
+        - bash
+        - dash
+        - zsh
+        - ksh
+        - ash
+        - mksh
+        - busybox
+  sel_flag:
+    cmdline|re:
+      - '^\S+(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+      - '^(\S*/)?busybox\s+(ba)?sh(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+  sel_payload:
+    cmdline|contains:
+      - 'base64 -d'
+      - 'base64 --decode'
+      - 'base64 -D'
+      - 'xxd -r'
+      - 'openssl enc -d'
+      - 'openssl base64 -d'
+      - '/dev/tcp/'
+      - '/dev/udp/'
+      - '/dev/shm/'
+      - '/proc/self/fd/'
+      - 'memfd'
+      - 'LD_PRELOAD='
+      - 'mkfifo'
+  condition: sel_exec and sel_shell and sel_flag and sel_payload
+falsepositives:
+  - Entrypoint giải mã secret base64 từ biến môi trường lúc khởi động
+level: high
+```

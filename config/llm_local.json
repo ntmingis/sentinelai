@@ -1,0 +1,12 @@
+{
+  "decision": "D-072 (local Ollama allowed, external APIs LOCKED) + D-077 (host-only endpoint, owner sets up the network)",
+  "endpoint": "http://192.168.56.1:11434",
+  "model": "qwen3:8b",
+  "expected_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "expected_quantization": "Q4_K_M",
+  "options": {"temperature": 0, "seed": 20261115, "num_ctx": 16384, "num_predict": 512},
+  "think": false,
+  "timeout_s": 180,
+  "max_response_bytes": 1000000,
+  "note": "model tag 'qwen3:8b' and digest are as given by the owner (NEEDS_VERIFICATION: `python -m sentinelai.llm_local check` after the D-077 set-up). num_ctx 16384 is a starting value below the model's 40960 to fit 12 GB VRAM; to be measured in the pilot, not tuned on test."
+}

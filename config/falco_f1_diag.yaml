@@ -1,0 +1,11 @@
+# D-171 F1 diagnostic rules: async events in the capture, exec events whose thread cgroups name docker.
+- rule: F1 async event
+  desc: diag
+  condition: evt.is_async = true
+  output: "ASYNC type=%evt.asynctype plugin=%evt.pluginname"
+  priority: DEBUG
+- rule: F1 thread cgroups
+  desc: diag
+  condition: evt.type in (execve, execveat) and thread.cgroups contains docker
+  output: "CG %container.id"
+  priority: DEBUG

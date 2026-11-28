@@ -1,0 +1,380 @@
+YAML
+# file: falco.yaml
+- list: fileless_shells
+  items: [sh, bash, dash, ash, zsh, ksh]
+
+- list: fileless_downloaders
+  items: [curl, wget, fetch, busybox]
+
+- list: fileless_interpreters
+  items: [python, python2, python3, perl, ruby, php, node, nodejs, lua]
+
+- list: fileless_memfd_exceptions
+  items: [runc, containerd-shim, java, dotnet, qemu-system-x86_64]
+
+- macro: fileless_pipe_to_shell_cmd
+  condition: >
+    (proc.cmdline contains "curl " or proc.cmdline contains "wget " or proc.cmdline contains "fetch ") and
+    (proc.cmdline contains "| sh" or proc.cmdline contains "| bash" or proc.cmdline contains "| ash" or
+     proc.cmdline contains "| dash" or proc.cmdline contains "|/bin/sh" or proc.cmdline contains "|/bin/bash")
+
+- macro: fileless_inline_interpreter_args
+  condition: >
+    (proc.args startswith "-c " or proc.args contains " -c " or
+     proc.args startswith "-e " or proc.args contains " -e " or
+     proc.args startswith "-r " or proc.args contains " -r " or
+     proc.args contains "--eval")
+
+- rule: Container Fileless Execution via memfd_create
+  desc: >
+    Phát hiện tạo vùng nhớ ẩn danh qua memfd_create hoặc thực thi binary từ /memfd: trong container.
+    Giả định: Docker container được giám sát qua macro container (container.id != host) và không chạy các JIT/VM runtime ngoài danh sách ngoại lệ.
+  condition: >
+    container and
+    ((evt.type = memfd_create and evt.dir = <) or
+     (spawned_process and proc.exepath startswith "/memfd:"))
+  output: >
+    Fileless memfd activity in container (container=%container.name id=%container.id proc=%proc.name exe=%proc.exepath cmdline=%proc.cmdline user=%user.name)
+  priority: CRITICAL
+  tags: [container, execution, T1620]
+  exceptions:
+    - name: known_memfd_runtimes
+      fields: [proc.name]
+      comps: [in]
+      values:
+        - [runc, containerd-shim, java, dotnet]
+
+- rule: Container Fileless Execution via /proc/self/fd
+  desc: >
+    Phát hiện tiến trình trong container thực thi trực tiếp từ file descriptor trong /proc/self/fd hoặc /proc/<pid>/fd.
+    Giả định: Docker container dùng chung namespace hệ thống được phân tách bởi macro container; loại trừ tiến trình khởi tạo runtime runc.
+  condition: >
+    spawned_process and container and
+    (proc.exepath startswith "/proc/self/fd/" or
+     proc.exepath glob "/proc/[0-9]*/fd/*" or
+     proc.args contains "/proc/self/fd/")
+  output: >
+    Execution from /proc/self/fd in container (container=%container.name id=%container.id proc=%proc.name parent=%proc.pname exe=%proc.exepath cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, defense-evasion, T1620]
+  exceptions:
+    - name: container_runtime_init
+      fields: [proc.pname]
+      comps: [in]
+      values:
+        - [runc, containerd-shim]
+
+- rule: Container Fileless Execution from /dev/shm
+  desc: >
+    Phát hiện thực thi mã nhị phân hoặc script nằm trên tmpfs /dev/shm bên trong container.
+    Giả định: Ứng dụng hợp lệ trong container chỉ dùng /dev/shm để chia sẻ dữ liệu IPC, không thực thi trực tiếp tệp từ thư mục này.
+  condition: >
+    spawned_process and container and
+    (proc.exepath startswith "/dev/shm/" or
+     proc.cwd startswith "/dev/shm/" or
+     proc.args contains "/dev/shm/")
+  output: >
+    Execution from /dev/shm in container (container=%container.name id=%container.id proc=%proc.name exe=%proc.exepath cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, execution, T1059]
+
+- rule: Container Shared Library Injection via LD_PRELOAD
+  desc: >
+    Phát hiện tiến trình mới trong container được khởi chạy với biến môi trường LD_PRELOAD.
+    Giả định: Các image Docker chuẩn không cấu hình LD_PRELOAD ở runtime trừ thư viện cấp phát bộ nhớ được liệt kê ngoại lệ.
+  condition: >
+    spawned_process and container and
+    proc.env contains "LD_PRELOAD="
+  output: >
+    LD_PRELOAD set on container process (container=%container.name id=%container.id proc=%proc.name env=%proc.env cmdline=%proc.cmdline)
+  priority: HIGH
+  tags: [container, privilege-escalation, T1574]
+  exceptions:
+    - name: benign_allocators
+      fields: [proc.env]
+      comps: [contains]
+      values:
+        - ["libjemalloc"]
+        - ["libtcmalloc"]
+
+- rule: Container Pipe-to-Shell Execution
+  desc: >
+    Phát hiện tải payload từ mạng qua curl/wget và đưa trực tiếp vào shell qua pipe trong container.
+    Giả định: Container production không tự động tải và thực thi script từ Internet qua pipe lúc runtime.
+  condition: >
+    spawned_process and container and
+    (fileless_pipe_to_shell_cmd or
+     (proc.name in (fileless_shells) and proc.pname in (fileless_downloaders)) or
+     (proc.name in (fileless_shells) and fd.num = 0 and fd.type = pipe and not proc.pname in (runc, containerd-shim, dockerd)))
+  output: >
+    Pipe-to-shell execution in container (container=%container.name id=%container.id proc=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, T1059, T1105]
+
+- rule: Container Interpreter Inline or Stdin Code Execution
+  desc: >
+    Phát hiện interpreter (Python, Perl, Ruby, PHP, Node, Lua) chạy mã nội tuyến qua cờ dòng lệnh (-c, -e, -r) hoặc stdin pipe trong container.
+    Giả định: Ứng dụng container thực thi từ tệp mã nguồn đóng gói sẵn, không chạy mã inline/stdin tùy ý.
+  condition: >
+    spawned_process and container and
+    proc.name in (fileless_interpreters) and
+    (fileless_inline_interpreter_args or (fd.num = 0 and fd.type = pipe))
+  output: >
+    Interpreter inline/stdin execution in container (container=%container.name id=%container.id proc=%proc.name cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, execution, T1059]
+  exceptions:
+    - name: benign_python_tools
+      fields: [proc.cmdline]
+      comps: [contains]
+      values:
+        - ["pip "]
+        - ["pytest"]
+YAML
+# file: sigma_memfd_create.yml
+title: Linux Fileless Execution via memfd_create
+id: 4a8e2c10-7b3d-4f19-9a21-8c6d5e01b201
+status: experimental
+description: >
+  Phát hiện lời gọi hệ thống memfd_create hoặc thực thi tệp từ /memfd: trong dữ liệu auditd.
+  Giả định: Nguồn log auditd được thu thập từ host/namespace chạy container Docker và đã bật giám sát syscall memfd_create, execve, execveat.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: memfd_create
+  selection_exec:
+    syscall:
+      - execve
+      - execveat
+    paths|startswith: '/memfd:'
+  selection_exe:
+    syscall:
+      - execve
+      - execveat
+    exe|startswith: '/memfd:'
+  filter_main_runtimes:
+    comm:
+      - runc
+      - java
+      - dotnet
+  condition: (selection_syscall or selection_exec or selection_exe) and not filter_main_runtimes
+falsepositives:
+  - Một số runtime JIT hoặc tiến trình container runtime đặc thù tạo bộ nhớ ẩn danh
+level: high
+tags:
+  - attack.execution
+  - attack.t1620
+YAML
+# file: sigma_proc_self_fd_exec.yml
+title: Linux Fileless Execution via /proc/self/fd
+id: 7f19d4b2-3e8a-4c61-b502-9d4e7a12c302
+status: experimental
+description: >
+  Phát hiện thực thi chương trình trực tiếp thông qua đường dẫn /proc/self/fd/ trong log auditd.
+  Giả định: Dữ liệu auditd phản ánh tiến trình bên trong container Docker và loại trừ tiến trình khởi tạo runc.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_exe:
+    exe|startswith: '/proc/self/fd/'
+  selection_paths:
+    paths|startswith: '/proc/self/fd/'
+  selection_cmdline:
+    cmdline|contains: '/proc/self/fd/'
+  filter_main_runtime:
+    comm:
+      - runc
+      - containerd-shim
+  condition: selection_syscall and (selection_exe or selection_paths or selection_cmdline) and not filter_main_runtime
+falsepositives:
+  - Thao tác re-exec nội bộ của container runtime
+level: high
+tags:
+  - attack.defense-evasion
+  - attack.t1620
+YAML
+# file: sigma_dev_shm_exec.yml
+title: Linux Execution from /dev/shm Shared Memory
+id: 9c34e6a1-5d2f-4b88-8e14-2a7b9c34d403
+status: experimental
+description: >
+  Phát hiện thực thi tệp nhị phân hoặc script từ phân vùng tmpfs /dev/shm qua syscall execve/execveat.
+  Giả định: Log auditd được lọc từ môi trường container Docker, nơi /dev/shm chỉ dùng cho IPC chứ không chứa tệp thực thi.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_exe:
+    exe|startswith: '/dev/shm/'
+  selection_paths:
+    paths|startswith: '/dev/shm/'
+  selection_cmdline:
+    cmdline|contains: '/dev/shm/'
+  condition: selection_syscall and (selection_exe or selection_paths or selection_cmdline)
+falsepositives:
+  - Kịch bản cài đặt tạm thời đặt trên /dev/shm
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+YAML
+# file: sigma_ld_preload.yml
+title: Linux Shared Library Hijacking via LD_PRELOAD
+id: 2e61b8d4-9a0c-4e73-a156-5f8c2d45e504
+status: experimental
+description: >
+  Phát hiện thiết lập biến LD_PRELOAD trên dòng lệnh thực thi hoặc ghi đè tệp /etc/ld.so.preload.
+  Giả định: Do auditd không ghi nhận toàn bộ biến môi trường tiến trình, rule giả định kẻ tấn công truyền LD_PRELOAD= qua cmdline hoặc sửa /etc/ld.so.preload trong container.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_cmdline:
+    syscall:
+      - execve
+      - execveat
+    cmdline|contains: 'LD_PRELOAD='
+  selection_preload_file:
+    syscall:
+      - open
+      - openat
+      - creat
+      - rename
+      - renameat
+    paths: '/etc/ld.so.preload'
+  filter_main_allocators:
+    cmdline|contains:
+      - 'libjemalloc'
+      - 'libtcmalloc'
+  condition: (selection_cmdline or selection_preload_file) and not filter_main_allocators
+falsepositives:
+  - Gỡ lỗi ứng dụng hoặc tối ưu bộ nhớ bằng jemalloc/tcmalloc
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.t1574
+YAML
+# file: sigma_pipe_to_shell.yml
+title: Linux Remote Payload Pipe-to-Shell Execution
+id: 6d82f0c5-1b4e-4a92-9c37-7e1a4b56f605
+status: experimental
+description: >
+  Phát hiện lệnh tải dữ liệu từ curl/wget và chuyển trực tiếp qua pipe vào trình thông dịch shell.
+  Giả định: Chuỗi pipe được gọi thông qua một tiến trình shell bao ngoài có đầy đủ tham số trong trường cmdline của auditd trên môi trường container.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_downloader:
+    cmdline|contains:
+      - 'curl '
+      - 'wget '
+      - 'fetch '
+  selection_shell_pipe:
+    cmdline|contains:
+      - '| sh'
+      - '| bash'
+      - '| ash'
+      - '| dash'
+      - '| zsh'
+      - '| /bin/sh'
+      - '| /bin/bash'
+      - '|/bin/sh'
+      - '|/bin/bash'
+  filter_main_pkg:
+    comm:
+      - apt-get
+      - apk
+      - yum
+      - dnf
+  condition: selection_syscall and selection_downloader and selection_shell_pipe and not filter_main_pkg
+falsepositives:
+  - Tác vụ cài đặt gói hoặc khởi tạo thủ công của quản trị viên
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.t1105
+YAML
+# file: sigma_interpreter_inline_exec.yml
+title: Linux Interpreter Inline or Stdin Code Execution
+id: 8b47a3e9-6c1d-4d05-b849-3c9e6d78a706
+status: experimental
+description: >
+  Phát hiện các trình thông dịch phổ biến thực thi mã nội tuyến qua cờ (-c, -e, -r, --eval) hoặc gọi không tham số để đọc từ stdin.
+  Giả định: Container production chạy ứng dụng từ tệp mã nguồn cố định; các lệnh interpreter chạy mã trực tiếp qua cmdline hoặc stdin bị coi là bất thường.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_interpreter:
+    comm:
+      - python
+      - python2
+      - python3
+      - perl
+      - ruby
+      - php
+      - node
+      - nodejs
+      - lua
+  selection_inline_flag:
+    cmdline|contains:
+      - ' -c '
+      - ' -e '
+      - ' -r '
+      - ' --eval '
+      - ' -c"'
+      - " -c'"
+      - ' -e"'
+      - " -e'"
+  selection_stdin:
+    cmdline:
+      - python
+      - python2
+      - python3
+      - perl
+      - ruby
+      - php
+      - node
+      - nodejs
+      - lua
+      - /usr/bin/python
+      - /usr/bin/python3
+      - /usr/local/bin/python
+      - /usr/local/bin/python3
+      - /usr/bin/perl
+      - /usr/bin/ruby
+      - /usr/bin/php
+      - /usr/bin/node
+  filter_main_tools:
+    cmdline|contains:
+      - 'pip '
+      - 'pytest'
+      - 'manage.py'
+  condition: selection_syscall and selection_interpreter and (selection_inline_flag or selection_stdin) and not filter_main_tools
+falsepositives:
+  - Lệnh healthcheck hoặc entrypoint một dòng trong Dockerfile
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059

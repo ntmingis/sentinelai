@@ -1,0 +1,32 @@
+# file: sigma_proc_self_fd_exec.yml
+title: Linux Fileless Execution via /proc/self/fd
+id: 7f19d4b2-3e8a-4c61-b502-9d4e7a12c302
+status: experimental
+description: >
+  Phát hiện thực thi chương trình trực tiếp thông qua đường dẫn /proc/self/fd/ trong log auditd.
+  Giả định: Dữ liệu auditd phản ánh tiến trình bên trong container Docker và loại trừ tiến trình khởi tạo runc.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_exe:
+    exe|startswith: '/proc/self/fd/'
+  selection_paths:
+    paths|startswith: '/proc/self/fd/'
+  selection_cmdline:
+    cmdline|contains: '/proc/self/fd/'
+  filter_main_runtime:
+    comm:
+      - runc
+      - containerd-shim
+  condition: selection_syscall and (selection_exe or selection_paths or selection_cmdline) and not filter_main_runtime
+falsepositives:
+  - Thao tác re-exec nội bộ của container runtime
+level: high
+tags:
+  - attack.defense-evasion
+  - attack.t1620

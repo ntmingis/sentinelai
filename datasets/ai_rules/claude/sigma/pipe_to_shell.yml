@@ -1,0 +1,44 @@
+# file: pipe_to_shell.yml
+title: Tải nội dung từ mạng rồi đưa thẳng vào shell/interpreter
+id: 9c3e7a5f-4b2d-4e8a-9f6c-1a7d3b5e8c02
+status: experimental
+description: |
+  Phát hiện các mẫu "curl URL | sh", "wget -qO- URL | bash", "curl URL | python3",
+  "sh -c \"$(curl ...)\"" và "bash <(wget ...)". Payload được thực thi mà không ghi
+  ra đĩa.
+  Giả định:
+  - auditd ghi riêng từng tiến trình, nên pipe chỉ quan sát được qua cmdline của shell
+    bọc ngoài, ví dụ "sh -c 'curl ... | sh'" do RCE hoặc entrypoint sinh ra. Pipeline gõ
+    trong shell tương tác (không có shell bọc) chỉ để lại tiến trình "sh" trần; trường
+    hợp đó thuộc rule interpreter_stdin_code.
+  - auditd ghi execve/execveat trên x86_64 (59/322). cmdline là các đối số nối bằng dấu
+    cách.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1105/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059.004
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_download:
+    cmdline|re: '(^|[\s;&|(`/])(curl|wget|fetch|tftp|aria2c|nc|ncat|socat)(\s|$)'
+  sel_pipe_shell:
+    cmdline|re: '\|\s*(sudo\s+(-\S+\s+)*)?(env\s+(\S+=\S+\s+)*)?(\S*/)?(busybox\s+)?((ba|da|z|k|a|mk)?sh|python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|lua[0-9.]*)(\s|$|;|\)|&)'
+  sel_subst:
+    cmdline|re: '(\$\(|`|<\()\s*(\S*/)?(curl|wget|fetch)\s'
+  condition: sel_exec and ((sel_download and sel_pipe_shell) or sel_subst)
+falsepositives:
+  - Script cài đặt chính thức (get.docker.com, rustup, nvm) chạy trong lúc build image
+level: high

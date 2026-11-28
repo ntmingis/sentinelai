@@ -1,0 +1,8 @@
+{
+  "_note": "dev recall floors = values of the first clean run (2026-11-12, D-043); a drop fails make sigma-ci. Raise only with a DECISIONS entry.",
+  "min_recall": {
+    "download_pipe_shell": 0.1562,
+    "ld_preload_cmdline": 0.0491,
+    "memfd_exec": 0.1071
+  }
+}

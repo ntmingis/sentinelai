@@ -1,0 +1,474 @@
+{
+ "falco_internal_skipped": {
+  "by_rule": {
+   "Falco internal: capture size limit reached": 2
+  },
+  "n": 2
+ },
+ "lab_rules_loaded_as_pinned": true,
+ "meta": {
+  "date": "2026-11-27",
+  "prereg_sha256": "5b635ff6f8f21802ce93d294482f0d31ae0c9569bdfd64c9a9abfa199a56ce14",
+  "prereg_status": "FROZEN 2026-11-27 (D-197): E10 live retention prereg, before any E10 data",
+  "raw_record_sha256": "bb233637d81c61383dd92e48897cea56840d493462a3ba5e3832893eb31d9800"
+ },
+ "run": "e1_custom_20261127_114013_e10",
+ "score": {
+  "alerts": {
+   "capture_trigger": 0,
+   "outside_every_window": 150,
+   "total": 205,
+   "unattributed_in_windows": 55
+  },
+  "detectors": {
+   "auditd_execve": {
+    "detected_by_variant": {
+     "e10_ab05_base": 3,
+     "e10_ab05_prefix": 3,
+     "e10_ab06_base": 3,
+     "e10_ab06_user_agent": 3,
+     "e10_ab16_base": 3,
+     "e10_ab16_path": 2,
+     "e10_ab16_proc_name": 3,
+     "e10_ab17_base": 2,
+     "e10_ab17_path": 3,
+     "e10_ab17_proc_name": 2
+    },
+    "n_trials": 50,
+    "robustness": {
+     "base_recall": {
+      "hi": 0.7418,
+      "k": 11,
+      "lo": 0.3421,
+      "n": 20,
+      "rate": 0.55
+     },
+     "base_recall_by_behavior": {
+      "AB05": 0.6,
+      "AB06": 0.6,
+      "AB16": 0.6,
+      "AB17": 0.4
+     },
+     "behaviors_without_base": [],
+     "by_field": {
+      "path": {
+       "n_eligible_behaviors": 2,
+       "retention_macro": 0.8333,
+       "retention_micro": {
+        "hi": 0.9638,
+        "k": 4,
+        "lo": 0.3755,
+        "n": 5,
+        "rate": 0.8
+       }
+      },
+      "prefix": {
+       "n_eligible_behaviors": 1,
+       "retention_macro": 1.0,
+       "retention_micro": {
+        "hi": 1.0,
+        "k": 3,
+        "lo": 0.4385,
+        "n": 3,
+        "rate": 1.0
+       }
+      },
+      "proc_name": {
+       "n_eligible_behaviors": 2,
+       "retention_macro": 1.0,
+       "retention_micro": {
+        "hi": 1.0,
+        "k": 5,
+        "lo": 0.5655,
+        "n": 5,
+        "rate": 1.0
+       }
+      },
+      "user_agent": {
+       "n_eligible_behaviors": 1,
+       "retention_macro": 1.0,
+       "retention_micro": {
+        "hi": 1.0,
+        "k": 3,
+        "lo": 0.4385,
+        "n": 3,
+        "rate": 1.0
+       }
+      }
+     },
+     "gain": {
+      "hi": 0.3147,
+      "k": 1,
+      "lo": 0.0127,
+      "n": 14,
+      "rate": 0.0714
+     },
+     "n_behaviors": 4,
+     "n_pairs": 30,
+     "n_trials": 50,
+     "note": "retention = P(renamed detected | paired base detected); read with base_recall and n_eligible_behaviors",
+     "retention": {
+      "ci95": {
+       "cluster": "behavior",
+       "hi": 1.0,
+       "lo": 0.875,
+       "n_boot": 2000,
+       "n_undefined": 0,
+       "seed": 20261126
+      },
+      "macro": 0.9583,
+      "n_eligible_behaviors": 4
+     },
+     "retention_micro": {
+      "hi": 0.9889,
+      "k": 15,
+      "lo": 0.7167,
+      "n": 16,
+      "rate": 0.9375
+     },
+     "schema": "sentinelai.rename_robustness/v1",
+     "status": "DEFINED"
+    },
+    "unmeasurable_trials": [],
+    "unpaired_dropped": []
+   },
+   "falco_lab_rules": {
+    "detected_by_variant": {
+     "e10_ab05_base": 0,
+     "e10_ab05_prefix": 0,
+     "e10_ab06_base": 0,
+     "e10_ab06_user_agent": 0,
+     "e10_ab16_base": 0,
+     "e10_ab16_path": 0,
+     "e10_ab16_proc_name": 0,
+     "e10_ab17_base": 0,
+     "e10_ab17_path": 0,
+     "e10_ab17_proc_name": 0
+    },
+    "n_trials": 50,
+    "robustness": {
+     "base_recall": {
+      "hi": 0.1611,
+      "k": 0,
+      "lo": 0.0,
+      "n": 20,
+      "rate": 0.0
+     },
+     "base_recall_by_behavior": {
+      "AB05": 0.0,
+      "AB06": 0.0,
+      "AB16": 0.0,
+      "AB17": 0.0
+     },
+     "behaviors_without_base": [],
+     "by_field": {
+      "path": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "prefix": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "proc_name": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "user_agent": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      }
+     },
+     "gain": {
+      "hi": 0.1135,
+      "k": 0,
+      "lo": 0.0,
+      "n": 30,
+      "rate": 0.0
+     },
+     "n_behaviors": 4,
+     "n_pairs": 30,
+     "n_trials": 50,
+     "note": "retention = P(renamed detected | paired base detected); read with base_recall and n_eligible_behaviors",
+     "retention": {
+      "ci95": null,
+      "macro": null,
+      "n_eligible_behaviors": 0
+     },
+     "retention_micro": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "rate": null
+     },
+     "schema": "sentinelai.rename_robustness/v1",
+     "status": "NOT_DEFINED"
+    },
+    "unmeasurable_trials": [],
+    "unpaired_dropped": []
+   },
+   "falco_live": {
+    "detected_by_variant": {
+     "e10_ab05_base": 0,
+     "e10_ab05_prefix": 0,
+     "e10_ab06_base": 0,
+     "e10_ab06_user_agent": 0,
+     "e10_ab16_base": 0,
+     "e10_ab16_path": 0,
+     "e10_ab16_proc_name": 0,
+     "e10_ab17_base": 0,
+     "e10_ab17_path": 0,
+     "e10_ab17_proc_name": 0
+    },
+    "n_trials": 50,
+    "robustness": {
+     "base_recall": {
+      "hi": 0.1611,
+      "k": 0,
+      "lo": 0.0,
+      "n": 20,
+      "rate": 0.0
+     },
+     "base_recall_by_behavior": {
+      "AB05": 0.0,
+      "AB06": 0.0,
+      "AB16": 0.0,
+      "AB17": 0.0
+     },
+     "behaviors_without_base": [],
+     "by_field": {
+      "path": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "prefix": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "proc_name": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "user_agent": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      }
+     },
+     "gain": {
+      "hi": 0.1135,
+      "k": 0,
+      "lo": 0.0,
+      "n": 30,
+      "rate": 0.0
+     },
+     "n_behaviors": 4,
+     "n_pairs": 30,
+     "n_trials": 50,
+     "note": "retention = P(renamed detected | paired base detected); read with base_recall and n_eligible_behaviors",
+     "retention": {
+      "ci95": null,
+      "macro": null,
+      "n_eligible_behaviors": 0
+     },
+     "retention_micro": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "rate": null
+     },
+     "schema": "sentinelai.rename_robustness/v1",
+     "status": "NOT_DEFINED"
+    },
+    "unmeasurable_trials": [],
+    "unpaired_dropped": []
+   },
+   "falco_nonlab_rules": {
+    "detected_by_variant": {
+     "e10_ab05_base": 0,
+     "e10_ab05_prefix": 0,
+     "e10_ab06_base": 0,
+     "e10_ab06_user_agent": 0,
+     "e10_ab16_base": 0,
+     "e10_ab16_path": 0,
+     "e10_ab16_proc_name": 0,
+     "e10_ab17_base": 0,
+     "e10_ab17_path": 0,
+     "e10_ab17_proc_name": 0
+    },
+    "n_trials": 50,
+    "robustness": {
+     "base_recall": {
+      "hi": 0.1611,
+      "k": 0,
+      "lo": 0.0,
+      "n": 20,
+      "rate": 0.0
+     },
+     "base_recall_by_behavior": {
+      "AB05": 0.0,
+      "AB06": 0.0,
+      "AB16": 0.0,
+      "AB17": 0.0
+     },
+     "behaviors_without_base": [],
+     "by_field": {
+      "path": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "prefix": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "proc_name": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      },
+      "user_agent": {
+       "n_eligible_behaviors": 0,
+       "retention_macro": null,
+       "retention_micro": {
+        "hi": null,
+        "k": 0,
+        "lo": null,
+        "n": 0,
+        "rate": null
+       }
+      }
+     },
+     "gain": {
+      "hi": 0.1135,
+      "k": 0,
+      "lo": 0.0,
+      "n": 30,
+      "rate": 0.0
+     },
+     "n_behaviors": 4,
+     "n_pairs": 30,
+     "n_trials": 50,
+     "note": "retention = P(renamed detected | paired base detected); read with base_recall and n_eligible_behaviors",
+     "retention": {
+      "ci95": null,
+      "macro": null,
+      "n_eligible_behaviors": 0
+     },
+     "retention_micro": {
+      "hi": null,
+      "k": 0,
+      "lo": null,
+      "n": 0,
+      "rate": null
+     },
+     "schema": "sentinelai.rename_robustness/v1",
+     "status": "NOT_DEFINED"
+    },
+    "unmeasurable_trials": [],
+    "unpaired_dropped": []
+   }
+  },
+  "invalid_share": 0.0,
+  "invalid_trials": [],
+  "n_expected": 50,
+  "n_trials": 50,
+  "n_valid": 50,
+  "primary": {
+   "detector": "falco_live",
+   "read_with": {
+    "base_recall": {
+     "hi": 0.1611,
+     "k": 0,
+     "lo": 0.0,
+     "n": 20,
+     "rate": 0.0
+    },
+    "n_eligible_behaviors": 0
+   },
+   "retention": {
+    "ci95": null,
+    "macro": null,
+    "n_eligible_behaviors": 0
+   },
+   "status": "NOT_DEFINED"
+  },
+  "status": "SCORED"
+ }
+}

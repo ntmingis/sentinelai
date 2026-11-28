@@ -1,0 +1,72 @@
+# file: interpreter_inline_code.yml
+title: Interpreter chạy mã nội tuyến (-c / -e / -r)
+id: 5f0b2d8e-3a7c-4b1f-8e9d-7c2a4f6b0d53
+status: experimental
+description: |
+  Phát hiện interpreter chạy mã truyền trực tiếp trên dòng lệnh: python -c,
+  perl -e/-E/-ne/-pe, ruby -e, node -e/--eval/-p, php -r, lua -e. Kỹ thuật này hay dùng
+  cho reverse shell, loader memfd hoặc downloader không ghi file.
+  Giả định:
+  - Ứng dụng trong container chạy từ file script; mã nội tuyến là bất thường.
+  - Interpreter được nhận diện qua exe hoặc comm. Cờ mã nội tuyến phải đứng trước mọi
+    đối số không phải cờ (để "python app.py -c conf" không khớp). Cờ có giá trị tách rời
+    như "-W ignore" làm rule bỏ sót.
+  - Shell "-c" không nằm trong rule này vì quá phổ biến; xem shell_inline_suspicious.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1059/006/
+  - https://attack.mitre.org/techniques/T1059/007/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1059
+  - attack.t1059.006
+  - attack.t1059.007
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_python:
+    - exe|re: '/python[0-9.]*$'
+    - comm|re: '^python[0-9.]*$'
+  sel_python_flag:
+    cmdline|re: '^\S+(\s+-[A-Za-z]+)*\s+-[A-Za-z]*c(\s|$)'
+  sel_perl:
+    - exe|re: '/perl[0-9.]*$'
+    - comm|re: '^perl[0-9.]*$'
+  sel_perl_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-[lnpaw0-9]*[eE](\s|$)'
+  sel_ruby:
+    - exe|re: '/ruby[0-9.]*$'
+    - comm|re: '^ruby[0-9.]*$'
+  sel_ruby_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-e(\s|$)'
+  sel_node:
+    - exe|re: '/(node|nodejs)$'
+    - comm:
+        - node
+        - nodejs
+  sel_node_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+(-e|--eval|-p|--print|-pe)(\s|=|$)'
+  sel_php:
+    - exe|re: '/php[0-9.]*(-cli)?$'
+    - comm|re: '^php[0-9.]*$'
+  sel_php_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-r(\s|$)'
+  sel_lua:
+    - exe|re: '/(lua[0-9.]*|luajit)$'
+    - comm|re: '^(lua[0-9.]*|luajit)$'
+  sel_lua_flag:
+    cmdline|re: '^\S+(\s+-\S+)*\s+-e(\s|$)'
+  condition: sel_exec and ((sel_python and sel_python_flag) or (sel_perl and sel_perl_flag) or (sel_ruby and sel_ruby_flag) or (sel_node and sel_node_flag) or (sel_php and sel_php_flag) or (sel_lua and sel_lua_flag))
+falsepositives:
+  - HEALTHCHECK dạng "python -c 'import urllib...'"
+  - One-liner quản trị (perl -pe, python -c) trong script vận hành
+level: medium

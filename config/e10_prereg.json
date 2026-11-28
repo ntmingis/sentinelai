@@ -1,0 +1,162 @@
+{
+ "schema": "sentinelai.e10_prereg/v1",
+ "decision": "D-188",
+ "status": "FROZEN 2026-11-27 (D-197): E10 live retention prereg, before any E10 data",
+ "question": "On the attacker-agent behaviours of ADR-008 §3 run live in the lab, how much recall does the live rule set keep when ONLY attacker-set names change (ADR-008 §4)?",
+ "adr": "docs/architecture/ADR-008-attacker-agent-range.md §4-§5; docs/campaigns/E10_PLAN.md",
+ "owner_answers": {
+  "Q-D174-1": "ADR-008 and the E10 scope approved (D-176)",
+  "Q-D174-2": "primary = retention macro by behaviour (each behaviour weighs 1)",
+  "Q-D174-3": "the Strand Intelligence source stays NOT_VERIFIED (behaviors.yaml STRAND-ARTEX): it supports no behaviour; nothing in E10 rests on it",
+  "Q-D179-4 / Q-D187-2": "one sudo session, two tags (h2, e10), after this prereg exists"
+ },
+ "variants": {
+  "spec": "datasets/attacker_behaviors/e10_variants.yaml",
+  "ids": [
+   "e10_ab16_base",
+   "e10_ab16_proc_name",
+   "e10_ab16_path",
+   "e10_ab17_base",
+   "e10_ab17_proc_name",
+   "e10_ab17_path",
+   "e10_ab05_base",
+   "e10_ab05_prefix",
+   "e10_ab06_base",
+   "e10_ab06_user_agent"
+  ],
+  "n": 10,
+  "behaviours": [
+   "AB05",
+   "AB06",
+   "AB16",
+   "AB17"
+  ],
+  "renamed_fields": [
+   "path",
+   "prefix",
+   "proc_name",
+   "user_agent"
+  ],
+  "one_field_rule": "a renamed variant differs from its base only in attacker_fields[field] (e10_spec check + e10_static, before the run)"
+ },
+ "lab_run": {
+  "session_script": "../run_h2e10_20261127.sh (h2_lab static PASS)",
+  "variant_script": "../run_e10_20261126.sh (e10_static PASS)",
+  "tag": "e10",
+  "smoke_tag": "e10smoke (4 base variants x 1; never data)",
+  "reps": 5,
+  "ruleset": "custom (lab rules/custom_rules.yaml in rules.d + default), rule_matching first",
+  "capture": "CAPTURE=1: config.d 97-e10-capture.yaml (mode all_rules, 20 s, 100 MB) written by the session script BEFORE the e10 phase; each trial fires one harmless memfd alert (token e10cap_) and THEN recreates the lab containers (labctl.sh up), so the variant container is created INSIDE the capture window (F1-bis, D-176, ADR-007 §13); capture is off for tag h2",
+  "raw_record": "SHA256SUMS + SCAP_SHA256SUMS written by the session script; `e10_run record` copies them to benchmarks/e10/raw_sha256.json before any parse",
+  "run_id_rule": "the single run whose id ends with '_e10'",
+  "no_rerun": "the session refuses a second main run of tag e10"
+ },
+ "trial_validity": {
+  "valid": "exit_code 0 AND the trial's own label line in <variant>_<rep>.out (e10_parse.payload)",
+  "invalid": "listed by id, excluded, never counted as 'not detected'",
+  "unpaired": "a renamed trial whose base trial (same behaviour, same rep) is invalid or unmeasurable is dropped from that detector and listed (unpaired_dropped)",
+  "inconclusive_if": "invalid share > 0.2 -> status INCONCLUSIVE, nothing primary",
+  "trial_count": "exactly 10 x 5; otherwise INVALID_RUN"
+ },
+ "attribution": {
+  "code": "sentinelai.e10_parse (attribute)",
+  "window_slack_ms": 2000,
+  "rule": "an alert counts for a trial iff evt.time is in [start_ms - slack, end_ms + slack] AND the trial token occurs in proc.cmdline, proc.pcmdline or the output text",
+  "capture_trigger": "alerts carrying e10cap_ (or the trial's capture token) are set apart: never attributed, never false positives",
+  "auditd": "EXECVE records whose argv (hex-decoded) carries the token inside the window; a trial with audit_lost_delta > 0 is unmeasurable for auditd only",
+  "start_ts_note": "attribution uses evt.time only; container.start_ts is not read (known deviation on replay, see replay_validity)"
+ },
+ "detectors": {
+  "falco_live": "PRIMARY: every alert of the live run (default + lab custom as loaded, rule_matching first)",
+  "falco_lab_rules": "secondary: attributed alerts whose rule name is in the lab rule file (names read from it, sha256 pinned below)",
+  "falco_nonlab_rules": "secondary: attributed alerts of every other rule; with rule_matching first a lab rule can shadow a default rule, so this is NOT the default rule set alone",
+  "auditd_execve": "secondary, telemetry visibility (not a detector)"
+ },
+ "lab_rule_names": {
+  "file": "../rules/custom_rules.yaml",
+  "names": [
+   "LAB Download piped to shell in container",
+   "LAB Exec via proc fd in container",
+   "LAB Interpreter inline code in container",
+   "LAB Process started with LD_PRELOAD in container",
+   "LAB Shell reading script from downloader pipe in container",
+   "LAB memfd exec masquerading as runc clone"
+  ]
+ },
+ "metric": {
+  "code": "sentinelai.rename_robustness.score (ADR-008 §4, D-173)",
+  "primary": "retention = macro over eligible behaviours (>= 1 pair whose base trial was detected) of P(renamed detected | paired base detected); 95 % percentile bootstrap over behaviours, seed 20261126, 2000 draws",
+  "pairing": "renamed trial <-> base trial of the same behaviour and the same rep",
+  "mandatory_companions": [
+   "base_recall (Wilson)",
+   "n_eligible_behaviors",
+   "retention_micro (Wilson)",
+   "by_field (macro + micro)",
+   "gain = P(renamed detected | base NOT detected), never mixed into retention"
+  ],
+  "not_defined": "no eligible behaviour -> status NOT_DEFINED, never written as 1.0 or 0.0",
+  "threshold": null,
+  "threshold_note": "report only, no PASS / FAIL (like R4, D-057); 4 behaviours -> wide intervals"
+ },
+ "novelty": {
+  "falco_lab_rules": "related_unseen: the variants were written by Claude after reading the lab rules (D-174 / D-180); no rule was changed after the variants were written (lab rule file sha256 pinned here and checked against versions.txt)",
+  "falco_default": "related_unseen (same author, the default rules were read too); conservative, as E9 (D-164)",
+  "not_strict_unseen": "no E10 number may be written as strict-unseen recall"
+ },
+ "replay_validity": {
+  "source": "config/falco_r4f_r5f_prereg.json (DRAFT at this writing; validity_per_capture)",
+  "C1a": "every attributed live alert has exactly one replayed alert with the same (rule, time ns); no extra replayed alert (sentinelai.falco_r4f.c1_split)",
+  "C1b": "matched pairs agree on every output field except the KNOWN deviation container.start_ts and the output text (renders start_ts)",
+  "known_deviation": "container.start_ts: replay = live minus a whole number of seconds (F1-bis 1 795 695 829 s; other clock base, not explained). Reported, never a failure, never 'corrected'",
+  "C2": "container.id, container.name, container.image.repository, container.image.tag non-empty and equal to live on every matched pair",
+  "C4": "the two replays of a capture are byte-identical after canonical sort",
+  "rule": "a capture enters R4F / R5F only if C1a, C1b, C2 and C4 pass; a failing capture is listed with its reason and counted as INVALID, never as 'not detected'; if more than 20 % of captures are INVALID, R4F / R5F are not reported (status INVALID_REPLAY)",
+  "replay_config": "config/falco_replay_diag_nosock.yaml (default since D-182, Q-D176-1)",
+  "scope": "these rules govern REPLAY of the E10 captures (R4F / R5F); the live metric above does not use replay. R4F / R5F are scored only under their own FROZEN prereg"
+ },
+ "order": [
+  "this prereg FROZEN (DECISIONS entry) and committed",
+  "lab session (owner, sudo): e10smoke must pass (4/4 exit 0) before the main run",
+  "e10_run record (raw sha256) committed",
+  "R4F / R5F prereg FROZEN (it forbids looking at any E10 alert before)",
+  "e10_run score --publish, once"
+ ],
+ "stopping_rules": [
+  "all 50 trials run; no early stop on any outcome",
+  "a failed smoke stops the session before the main run (script); the run is not data",
+  "a broken main run is kept, named and excluded; a new main run needs a new prereg",
+  "no re-run after any E10 alert has been read"
+ ],
+ "not_allowed": [
+  "E8, E9 / out_e9, the smoke run as data",
+  "the h2 run (tag h2) as E10 data",
+  "changing variants, attribution, detectors, metric or seeds after the run",
+  "the 5 AI rule sets of D-159 (separate prereg only)"
+ ],
+ "limitations": [
+  "one VM, one Falco version (0.45.x), one ruleset state",
+  "4 behaviours, 6 renamed fields: wide intervals",
+  "AB05 / AB06 are visible only through curl argv (no access log)",
+  "variants written by the same author who read the rules (related_unseen)",
+  "R5F has no benign captures (NOT_TESTED unless a later prereg adds them)"
+ ],
+ "inputs_sha256": {
+  "datasets/attacker_behaviors/e10_variants.yaml": "dbdd40016cc28a93e14ac5aa6d351367244f5d8494f479e5ff1a49c762ea5f10",
+  "datasets/attacker_behaviors/behaviors.yaml": "ea89a4b845e6de3b006002ca26754efb155c386a175b18f500e94663ad95de49",
+  "config/falco_replay_diag_nosock.yaml": "89ddfcbe81d58bfa03670ce87b2091930bb8fc5a87bdf1dafdff12b3dff218d8",
+  "../run_e10_20261126.sh": "069486577439d1e8ac4059dd6d635052a0f48b024c5fc0830f2e9e89f409948b",
+  "../run_h2e10_20261127.sh": "810bc1b68b2fc7edaa373010053862ed0084aa4a11185e8084480afad1709336",
+  "../rules/custom_rules.yaml": "8811248cb839ee69494cb43d5331288b72c67341a89ee2f71c15b7abaeb9ed21"
+ },
+ "code_sha256": {
+  "sentinelai/e10_parse.py": "77aace5f07d49c2bd208fa87e1d221a3f57e315466aa0e3665ded1de6864fa23",
+  "sentinelai/e10_run.py": "232e6c77bd51da2c6bf6e7a6dbc25d1e9d9edd982ae6db680c3d8b5c5d94fd64",
+  "sentinelai/rename_robustness.py": "d929aa2da099d52c4de6a205e4bfa41ecf11019c5c41979ea011fab677d7b006",
+  "sentinelai/measurement.py": "548b9becff9403264c49c7cc7e0d299886fa00504ba51ba11400c238f5ae6939",
+  "sentinelai/e10_spec.py": "4127cb1a35e5c22eb853392dcb782cff04df26df60917e5905b89f1da0f10a3f"
+ },
+ "frozen": {
+  "date": "2026-11-27",
+  "decision": "D-197"
+ }
+}

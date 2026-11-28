@@ -1,0 +1,46 @@
+# D-171 DIAGNOSTIC ONLY (F1 spike): identical to config/falco_replay.yaml except the docker engine is ON with a socket path
+# that cannot exist without root (/nonexistent), so the plugin classifies docker cgroups but can never reach a daemon.
+# Not the ADR-007 replay config; a change of the default needs an owner decision.
+# ADR-007 (D-169): Falco config for REPLAY ONLY, used as `falco -c config/falco_replay.yaml` by sentinelai/falco_replay.py.
+# Runs as the normal (non-root) user. Verified on Falco 0.45.2 with --dry-run (schema ok, no container engine enabled).
+# - config_files: [] -> /etc/falco/config.d is NOT merged (it would re-enable file_output to a root-only file and the
+#   container engines).
+# - container plugin loaded (rules use container.* fields) with EVERY engine disabled: container metadata can only come
+#   from the capture file, and docker.sock is never contacted (the VM user is in the docker group; ADR-007 V6/V7).
+# - append_output suggested_output: same as the live sensor, so live and replayed output_fields can be compared (V8).
+# - outputs: JSON alerts on stdout only; logs on stderr.
+config_files: []
+engine:
+  kind: replay
+  replay:
+    capture_file: ""   # always set on the command line: -o engine.replay.capture_file=<file.scap>
+load_plugins: [container]
+plugins:
+  - name: container
+    library_path: libcontainer.so
+    init_config:
+      label_max_len: 100
+      with_size: false
+      engines:
+        docker: {enabled: true, sockets: ["/nonexistent/sentinel-f1-diag/docker.sock"]}
+        podman: {enabled: false}
+        containerd: {enabled: false}
+        cri: {enabled: false}
+        lxc: {enabled: false}
+        libvirt_lxc: {enabled: false}
+        bpm: {enabled: false}
+append_output:
+  - suggested_output: true
+rule_matching: first
+priority: debug
+json_output: true
+json_include_output_property: true
+stdout_output:
+  enabled: true
+file_output:
+  enabled: false
+syslog_output:
+  enabled: false
+log_stderr: true
+log_syslog: false
+log_level: info

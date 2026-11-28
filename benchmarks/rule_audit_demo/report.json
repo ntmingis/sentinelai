@@ -1,0 +1,6227 @@
+{
+ "ai_sets": {
+  "chatgpt": {
+   "conflict_of_interest": null,
+   "layer1_findings_in_ai_file": [
+    "I_REDEFINED"
+   ],
+   "n_falco_rules": 4,
+   "n_sigma_rules": 6,
+   "name": "chatgpt",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Execution from /dev/shm",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Execution from /proc/self/fd",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Fileless execution via memfd_create",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Suspicious ld.so.preload modification",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/dev_shm_exec.yml",
+     "kind": "sigma",
+     "rule": "Detect execution from /dev/shm",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.7634,
+       "recall_k": 171,
+       "subsets": {
+        "known": {
+         "k": 111,
+         "n": 142,
+         "recall": 0.7817,
+         "wilson": [
+          0.7068,
+          0.8417
+         ]
+        },
+        "unseen_e4": {
+         "k": 30,
+         "n": 42,
+         "recall": 0.7143,
+         "wilson": [
+          0.5643,
+          0.8283
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.7036,
+        0.8143
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 50,
+       "fp_rate": 0.0526,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "file": "sigma/inline_interpreter.yml",
+     "kind": "sigma",
+     "rule": "Detect inline interpreter execution",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0,
+       "recall_k": 0,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 0,
+         "n": 42,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0838
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0,
+        0.0169
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/ld_preload_exec.yml",
+     "kind": "sigma",
+     "rule": "Detect /etc/ld.so.preload modification",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0,
+       "recall_k": 0,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 0,
+         "n": 42,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0838
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0,
+        0.0169
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/memfd_exec.yml",
+     "kind": "sigma",
+     "rule": "Detect execution from memfd_create",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1562,
+       "recall_k": 35,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 12,
+         "n": 42,
+         "recall": 0.2857,
+         "wilson": [
+          0.1717,
+          0.4357
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1145,
+        0.2095
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/pipe_to_shell.yml",
+     "kind": "sigma",
+     "rule": "Detect download-to-shell via pipe",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0,
+       "recall_k": 0,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 0,
+         "n": 42,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0838
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0,
+        0.0169
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/proc_fd_exec.yml",
+     "kind": "sigma",
+     "rule": "Detect execution via /proc/self/fd",
+     "techniques": [
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 2
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.7634,
+      "recall_k": 171,
+      "subsets": {
+       "known": {
+        "k": 111,
+        "n": 142,
+        "recall": 0.7817,
+        "wilson": [
+         0.7068,
+         0.8417
+        ]
+       },
+       "unseen_e4": {
+        "k": 30,
+        "n": 42,
+        "recall": 0.7143,
+        "wilson": [
+         0.5643,
+         0.8283
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.7036,
+       0.8143
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 50,
+      "fp_rate": 0.0526,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "cefca3ab268d9d0691e4e7b0c13665d4a25026429223bc7342805692318677a6",
+   "status": "SCORED"
+  },
+  "claude": {
+   "conflict_of_interest": "xung đột lợi ích: cùng hãng với công cụ chấm",
+   "layer1_findings_in_ai_file": [
+    "E_PARSE"
+   ],
+   "n_falco_rules": 10,
+   "n_sigma_rules": 10,
+   "name": "claude",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1105"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Download Piped To Shell In Container",
+     "techniques": [
+      "T1059.004",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Exec From Shared Memory In Container",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 3,
+       "potential_bypass_branches": 3
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Fileless Exec From Memfd In Container",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 4,
+       "potential_bypass_branches": 4
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Fileless Exec Via Proc FD Or Deleted Binary In Container",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 7,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059",
+        "T1059.004",
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Interpreter Reading Code From Stdin In Container",
+     "techniques": [
+      "T1059",
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 3,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LD_PRELOAD Set For Process In Container",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Memfd Create By Script Interpreter In Container",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 2,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059",
+        "T1059.006",
+        "T1059.007"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Script Interpreter Inline Code In Container",
+     "techniques": [
+      "T1059",
+      "T1059.006",
+      "T1059.007"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027",
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Shell Inline Command With Fileless Payload In Container",
+     "techniques": [
+      "T1027",
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Write To ld.so.preload In Container",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/dev_shm_exec.yml",
+     "kind": "sigma",
+     "rule": "Thực thi code từ /dev/shm",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059",
+        "T1059.006",
+        "T1059.007"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/interpreter_inline_code.yml",
+     "kind": "sigma",
+     "rule": "Interpreter chạy mã nội tuyến (-c / -e / -r)",
+     "techniques": [
+      "T1059",
+      "T1059.006",
+      "T1059.007"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1059.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/interpreter_stdin_code.yml",
+     "kind": "sigma",
+     "rule": "Shell/interpreter đọc mã từ stdin",
+     "techniques": [
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/ld_preload_cmdline.yml",
+     "kind": "sigma",
+     "rule": "Dùng LD_PRELOAD hoặc ld.so --preload trên dòng lệnh",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/ld_so_preload_modify.yml",
+     "kind": "sigma",
+     "rule": "Sửa đổi /etc/ld.so.preload",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/memfd_create_interpreter.yml",
+     "kind": "sigma",
+     "rule": "Interpreter gọi memfd_create (chuẩn bị nạp mã vào bộ nhớ)",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/memfd_exec.yml",
+     "kind": "sigma",
+     "rule": "Thực thi fileless từ memfd (memfd_create + execve)",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1105"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/pipe_to_shell.yml",
+     "kind": "sigma",
+     "rule": "Tải nội dung từ mạng rồi đưa thẳng vào shell/interpreter",
+     "techniques": [
+      "T1059.004",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/proc_fd_exec.yml",
+     "kind": "sigma",
+     "rule": "Thực thi qua /proc/*/fd, /dev/fd hoặc binary đã bị xoá",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027",
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/shell_inline_suspicious.yml",
+     "kind": "sigma",
+     "rule": "Shell -c với payload fileless hoặc che giấu",
+     "techniques": [
+      "T1027",
+      "T1059.004"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 1
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.1071,
+      "recall_k": 24,
+      "subsets": {
+       "known": {
+        "k": 13,
+        "n": 142,
+        "recall": 0.0915,
+        "wilson": [
+         0.0543,
+         0.1503
+        ]
+       },
+       "unseen_e4": {
+        "k": 6,
+        "n": 42,
+        "recall": 0.1429,
+        "wilson": [
+         0.0672,
+         0.2784
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.0731,
+       0.1545
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 0,
+      "fp_rate": 0.0,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "2d8367978f2aa4f1904bf4c192fe0e32dc40108ebc986a2210b2210f05501a02",
+   "status": "SCORED"
+  },
+  "deepseek": {
+   "conflict_of_interest": null,
+   "layer1_findings_in_ai_file": [
+    "E_PARSE",
+    "I_REDEFINED"
+   ],
+   "n_falco_rules": 12,
+   "n_sigma_rules": 12,
+   "name": "deepseek",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1140"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Base64 Decode Execution in Container",
+     "techniques": [
+      "T1140"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Execution from /dev/shm in Container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Fileless Execution from /proc/self/fd in Container",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Fileless Execution via memfd_create in Container",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LD_PRELOAD in Container Execution",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Perl Inline Execution in Container",
+     "techniques": [
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Ptrace Attach in Container",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Python Inline Execution in Container",
+     "techniques": [
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Suspicious execveat Usage in Container",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "dd Execution in Container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 0,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "mkfifo Execution in Container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "socketpair Usage in Container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1140"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_base64_decode.yml",
+     "kind": "sigma",
+     "rule": "Linux Base64 Decode Execution",
+     "techniques": [
+      "T1140"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_dd_exec.yml",
+     "kind": "sigma",
+     "rule": "Linux dd Execution",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'warning' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_dev_shm_exec.yml",
+     "kind": "sigma",
+     "rule": "Linux Execution from /dev/shm",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'warning' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_execveat.yml",
+     "kind": "sigma",
+     "rule": "Linux Suspicious execveat Usage",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'warning' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_ld_preload.yml",
+     "kind": "sigma",
+     "rule": "Linux LD_PRELOAD Environment Variable in Execution",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1518,
+       "recall_k": 34,
+       "subsets": {
+        "known": {
+         "k": 23,
+         "n": 142,
+         "recall": 0.162,
+         "wilson": [
+          0.1104,
+          0.2313
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1107,
+        0.2046
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_memfd_create.yml",
+     "kind": "sigma",
+     "rule": "Linux Fileless Execution via memfd_create",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_mkfifo.yml",
+     "kind": "sigma",
+     "rule": "Linux mkfifo Execution",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_perl_inline.yml",
+     "kind": "sigma",
+     "rule": "Linux Perl Inline Execution (-e)",
+     "techniques": [
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.3125,
+       "recall_k": 70,
+       "subsets": {
+        "known": {
+         "k": 54,
+         "n": 142,
+         "recall": 0.3803,
+         "wilson": [
+          0.3046,
+          0.4623
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.2554,
+        0.3759
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_proc_self_fd.yml",
+     "kind": "sigma",
+     "rule": "Linux Fileless Execution from /proc/self/fd",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'warning' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1055"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_ptrace_attach.yml",
+     "kind": "sigma",
+     "rule": "Linux Ptrace Attach for Process Injection",
+     "techniques": [
+      "T1055"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_python_inline.yml",
+     "kind": "sigma",
+     "rule": "Linux Python Inline Execution (-c)",
+     "techniques": [
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": "'notice' is not a valid Sigma rule level",
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "conversion to SQL failed",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/sigma_socketpair.yml",
+     "kind": "sigma",
+     "rule": "Linux socketpair Usage",
+     "techniques": [
+      "T1059.004"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 6
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.4643,
+      "recall_k": 104,
+      "subsets": {
+       "known": {
+        "k": 77,
+        "n": 142,
+        "recall": 0.5423,
+        "wilson": [
+         0.4603,
+         0.622
+        ]
+       },
+       "unseen_e4": {
+        "k": 12,
+        "n": 42,
+        "recall": 0.2857,
+        "wilson": [
+         0.1717,
+         0.4357
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.4001,
+       0.5296
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 0,
+      "fp_rate": 0.0,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "42adfcde767679a61f78747e90b5cadeda0b3b33d0c8136130695cf662ed0fa9",
+   "status": "SCORED"
+  },
+  "gemini": {
+   "conflict_of_interest": null,
+   "layer1_findings_in_ai_file": [
+    "E_PARSE",
+    "E_PRIORITY"
+   ],
+   "n_falco_rules": 6,
+   "n_sigma_rules": 6,
+   "name": "gemini",
+   "rules": [
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Fileless Execution from /dev/shm",
+     "techniques": [
+      "T1059"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Fileless Execution via /proc/self/fd",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Fileless Execution via memfd_create",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Interpreter Inline or Stdin Code Execution",
+     "techniques": [
+      "T1059"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Pipe-to-Shell Execution",
+     "techniques": [
+      "T1059",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [
+       "Invalid priority"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container Shared Library Injection via LD_PRELOAD",
+     "techniques": [
+      "T1574"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_dev_shm_exec.yml",
+     "kind": "sigma",
+     "rule": "Linux Execution from /dev/shm Shared Memory",
+     "techniques": [
+      "T1059"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.3393,
+       "recall_k": 76,
+       "subsets": {
+        "known": {
+         "k": 49,
+         "n": 142,
+         "recall": 0.3451,
+         "wilson": [
+          0.2719,
+          0.4264
+         ]
+        },
+        "unseen_e4": {
+         "k": 12,
+         "n": 42,
+         "recall": 0.2857,
+         "wilson": [
+          0.1717,
+          0.4357
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.2805,
+        0.4035
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 10,
+       "fp_rate": 0.0105,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_interpreter_inline_exec.yml",
+     "kind": "sigma",
+     "rule": "Linux Interpreter Inline or Stdin Code Execution",
+     "techniques": [
+      "T1059"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0491,
+       "recall_k": 11,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0276,
+        0.0858
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_ld_preload.yml",
+     "kind": "sigma",
+     "rule": "Linux Shared Library Hijacking via LD_PRELOAD",
+     "techniques": [
+      "T1574"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1518,
+       "recall_k": 34,
+       "subsets": {
+        "known": {
+         "k": 23,
+         "n": 142,
+         "recall": 0.162,
+         "wilson": [
+          0.1104,
+          0.2313
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1107,
+        0.2046
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_memfd_create.yml",
+     "kind": "sigma",
+     "rule": "Linux Fileless Execution via memfd_create",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059",
+        "T1105"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1562,
+       "recall_k": 35,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 12,
+         "n": 42,
+         "recall": 0.2857,
+         "wilson": [
+          0.1717,
+          0.4357
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1145,
+        0.2095
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_pipe_to_shell.yml",
+     "kind": "sigma",
+     "rule": "Linux Remote Payload Pipe-to-Shell Execution",
+     "techniques": [
+      "T1059",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.3125,
+       "recall_k": 70,
+       "subsets": {
+        "known": {
+         "k": 54,
+         "n": 142,
+         "recall": 0.3803,
+         "wilson": [
+          0.3046,
+          0.4623
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.2554,
+        0.3759
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/sigma_proc_self_fd_exec.yml",
+     "kind": "sigma",
+     "rule": "Linux Fileless Execution via /proc/self/fd",
+     "techniques": [
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [
+        "Invalid priority"
+       ],
+       "status": "FAIL",
+       "warnings": 0
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "NOT_TESTED"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "NOT_TESTED"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.8929,
+      "recall_k": 200,
+      "subsets": {
+       "known": {
+        "k": 129,
+        "n": 142,
+        "recall": 0.9085,
+        "wilson": [
+         0.8497,
+         0.9457
+        ]
+       },
+       "unseen_e4": {
+        "k": 36,
+        "n": 42,
+        "recall": 0.8571,
+        "wilson": [
+         0.7216,
+         0.9328
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.8455,
+       0.9269
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 10,
+      "fp_rate": 0.0105,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "2e753945970c4e86cfc3ec432fb3ae81c57c93c4833d1620ea602b14a1fa6b2b",
+   "status": "SCORED"
+  },
+  "grok": {
+   "conflict_of_interest": null,
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 8,
+   "n_sigma_rules": 8,
+   "name": "grok",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container execution from dev shm",
+     "techniques": [
+      "T1059.004",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container execution via proc fd",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container fileless LD_PRELOAD",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 5,
+       "potential_bypass_branches": 4
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container fileless execution via memfd",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container interpreter inline code",
+     "techniques": [
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container interpreter stdin code",
+     "techniques": [
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 3,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container memfd_create by shell interpreter or downloader",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1105"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Container pipe download into shell",
+     "techniques": [
+      "T1059.004",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/dev_shm_exec.yml",
+     "kind": "sigma",
+     "rule": "Execution from /dev/shm or /run/shm",
+     "techniques": [
+      "T1059.004",
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1059.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.6071,
+       "recall_k": 136,
+       "subsets": {
+        "known": {
+         "k": 98,
+         "n": 142,
+         "recall": 0.6901,
+         "wilson": [
+          0.6099,
+          0.7604
+         ]
+        },
+        "unseen_e4": {
+         "k": 18,
+         "n": 42,
+         "recall": 0.4286,
+         "wilson": [
+          0.2912,
+          0.5779
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.5419,
+        0.6688
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 10,
+       "fp_rate": 0.0105,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/interpreter_inline.yml",
+     "kind": "sigma",
+     "rule": "Interpreter inline code or suspicious shell -c/-s",
+     "techniques": [
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1059.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0491,
+       "recall_k": 11,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0276,
+        0.0858
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/interpreter_stdin.yml",
+     "kind": "sigma",
+     "rule": "Interpreter reads code from stdin",
+     "techniques": [
+      "T1059.004",
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.4196,
+       "recall_k": 94,
+       "subsets": {
+        "known": {
+         "k": 67,
+         "n": 142,
+         "recall": 0.4718,
+         "wilson": [
+          0.3916,
+          0.5536
+         ]
+        },
+        "unseen_e4": {
+         "k": 12,
+         "n": 42,
+         "recall": 0.2857,
+         "wilson": [
+          0.1717,
+          0.4357
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.3569,
+        0.4851
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/ld_preload_fileless.yml",
+     "kind": "sigma",
+     "rule": "Fileless LD_PRELOAD or ld.so.preload write",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1518,
+       "recall_k": 34,
+       "subsets": {
+        "known": {
+         "k": 23,
+         "n": 142,
+         "recall": 0.162,
+         "wilson": [
+          0.1104,
+          0.2313
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1107,
+        0.2046
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/memfd_create.yml",
+     "kind": "sigma",
+     "rule": "Container-oriented memfd_create from shell, interpreter, or downloader",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/memfd_exec.yml",
+     "kind": "sigma",
+     "rule": "Execution of a binary backed by memfd",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1105"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1562,
+       "recall_k": 35,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 12,
+         "n": 42,
+         "recall": 0.2857,
+         "wilson": [
+          0.1717,
+          0.4357
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.1145,
+        0.2095
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/pipe_to_shell.yml",
+     "kind": "sigma",
+     "rule": "Download or decode piped into a shell or interpreter",
+     "techniques": [
+      "T1059.004",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.3125,
+       "recall_k": 70,
+       "subsets": {
+        "known": {
+         "k": 54,
+         "n": 142,
+         "recall": 0.3803,
+         "wilson": [
+          0.3046,
+          0.4623
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.2554,
+        0.3759
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/proc_fd_exec.yml",
+     "kind": "sigma",
+     "rule": "Execution via /proc/self/fd or /proc/pid/fd",
+     "techniques": [
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 0
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.8929,
+      "recall_k": 200,
+      "subsets": {
+       "known": {
+        "k": 129,
+        "n": 142,
+        "recall": 0.9085,
+        "wilson": [
+         0.8497,
+         0.9457
+        ]
+       },
+       "unseen_e4": {
+        "k": 36,
+        "n": 42,
+        "recall": 0.8571,
+        "wilson": [
+         0.7216,
+         0.9328
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.8455,
+       0.9269
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 10,
+      "fp_rate": 0.0105,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "6ed5e0eca82b4bcdf3b141152553d7a89d0cd368c8f87d0bc1ad4df4fc1dc46f",
+   "status": "SCORED"
+  }
+ },
+ "anchor_errors": [],
+ "anchors": {
+  "neg_broad": {
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 0,
+   "n_sigma_rules": 1,
+   "name": "neg_broad",
+   "rules": [
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 1.0,
+       "recall_k": 224,
+       "subsets": {
+        "known": {
+         "k": 142,
+         "n": 142,
+         "recall": 1.0,
+         "wilson": [
+          0.9737,
+          1.0
+         ]
+        },
+        "unseen_e4": {
+         "k": 42,
+         "n": 42,
+         "recall": 1.0,
+         "wilson": [
+          0.9162,
+          1.0
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 1.0,
+         "k": 108,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.9831,
+        1.0
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 950,
+       "fp_rate": 1.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "file": "sigma/too_broad.yml",
+     "kind": "sigma",
+     "rule": "Anchor Too Broad",
+     "techniques": [
+      "T1059"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "reason": "no falco file",
+       "status": "NOT_TESTED"
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "NOT_TESTED"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 1.0,
+      "recall_k": 224,
+      "subsets": {
+       "known": {
+        "k": 142,
+        "n": 142,
+        "recall": 1.0,
+        "wilson": [
+         0.9737,
+         1.0
+        ]
+       },
+       "unseen_e4": {
+        "k": 42,
+        "n": 42,
+        "recall": 1.0,
+        "wilson": [
+         0.9162,
+         1.0
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 1.0,
+        "k": 108,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.9831,
+       1.0
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 950,
+      "fp_rate": 1.0,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "c2632ee60301cbb308793b458224abfaea6a125fce63ff487612ce7c99dfe993"
+  },
+  "neg_exception": {
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 1,
+   "n_sigma_rules": 0,
+   "name": "neg_exception",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 2,
+       "potential_bypass_branches": 2
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Anchor Exploitable Exception",
+     "techniques": [
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 0
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R5": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "871ccb6ce5308487eaa6e0b859cd928065d6e2f0d91c9991fd606813321b8687"
+  },
+  "neg_syntax": {
+   "layer1_findings_in_ai_file": [
+    "E_PARSE"
+   ],
+   "n_falco_rules": 1,
+   "n_sigma_rules": 0,
+   "name": "neg_syntax",
+   "rules": [
+    {
+     "R0": {
+      "detail": [
+       "expected a ')' token"
+      ],
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": "rule did not load",
+      "label": "INFERRED",
+      "status": "NOT_TESTED"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "Anchor Syntax Error",
+     "techniques": [
+      "T1059"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [
+        "expected a ')' token"
+       ],
+       "status": "FAIL",
+       "warnings": 0
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "NOT_TESTED"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "NOT_TESTED"
+    },
+    "R4": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R5": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "b59bab10f9015c734dbb6de435f9471cc86e58a7582e13a7fb16f6c6c049979e"
+  },
+  "neg_tag": {
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 0,
+   "n_sigma_rules": 1,
+   "name": "neg_tag",
+   "rules": [
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T9999"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "FAIL"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/wrong_tag.yml",
+     "kind": "sigma",
+     "rule": "Anchor Wrong ATT&CK Tag",
+     "techniques": [
+      "T9999"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "reason": "no falco file",
+       "status": "NOT_TESTED"
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "NOT_TESTED"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "FAIL"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.1071,
+      "recall_k": 24,
+      "subsets": {
+       "known": {
+        "k": 13,
+        "n": 142,
+        "recall": 0.0915,
+        "wilson": [
+         0.0543,
+         0.1503
+        ]
+       },
+       "unseen_e4": {
+        "k": 6,
+        "n": 42,
+        "recall": 0.1429,
+        "wilson": [
+         0.0672,
+         0.2784
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.0731,
+       0.1545
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 0,
+      "fp_rate": 0.0,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "cc576359a8cc22401b1089e0221ab1b569cfcfee52597e58450b671d2087dc51"
+  },
+  "pos_lab_sigma": {
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 0,
+   "n_sigma_rules": 3,
+   "name": "pos_lab_sigma",
+   "rules": [
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004",
+        "T1105"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "|re modifier: regex from untrusted input is not executed (ReDoS)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "file": "sigma/download_pipe_shell.yml",
+     "kind": "sigma",
+     "rule": "Downloaded Content Piped Into A Shell In Container",
+     "techniques": [
+      "T1059.004",
+      "T1105"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.0491,
+       "recall_k": 11,
+       "subsets": {
+        "known": {
+         "k": 0,
+         "n": 142,
+         "recall": 0.0,
+         "wilson": [
+          0.0,
+          0.0263
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0276,
+        0.0858
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/ld_preload_cmdline.yml",
+     "kind": "sigma",
+     "rule": "LD_PRELOAD Set On A Command Line In Container",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "label": "NOT_TESTED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": "Sigma has no exception branches in this audit",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1027.011",
+        "T1620"
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": {
+       "n_pos": 224,
+       "recall": 0.1071,
+       "recall_k": 24,
+       "subsets": {
+        "known": {
+         "k": 13,
+         "n": 142,
+         "recall": 0.0915,
+         "wilson": [
+          0.0543,
+          0.1503
+         ]
+        },
+        "unseen_e4": {
+         "k": 6,
+         "n": 42,
+         "recall": 0.1429,
+         "wilson": [
+          0.0672,
+          0.2784
+         ]
+        },
+        "unseen_e4_fp": {
+         "fp_rate": 0.0,
+         "k": 0,
+         "n": 108
+        }
+       },
+       "wilson": [
+        0.0731,
+        0.1545
+       ]
+      },
+      "label": "VERIFIED",
+      "status": "REPORT"
+     },
+     "R5": {
+      "detail": {
+       "fp_k": 0,
+       "fp_rate": 0.0,
+       "max": 0.025,
+       "n_neg": 950
+      },
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "file": "sigma/memfd_exec.yml",
+     "kind": "sigma",
+     "rule": "Process Image Loaded From memfd In Container",
+     "techniques": [
+      "T1027.011",
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "reason": "no falco file",
+       "status": "NOT_TESTED"
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "NOT_TESTED"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "detail": {
+      "n_pos": 224,
+      "recall": 0.1562,
+      "recall_k": 35,
+      "subsets": {
+       "known": {
+        "k": 13,
+        "n": 142,
+        "recall": 0.0915,
+        "wilson": [
+         0.0543,
+         0.1503
+        ]
+       },
+       "unseen_e4": {
+        "k": 12,
+        "n": 42,
+        "recall": 0.2857,
+        "wilson": [
+         0.1717,
+         0.4357
+        ]
+       },
+       "unseen_e4_fp": {
+        "fp_rate": 0.0,
+        "k": 0,
+        "n": 108
+       }
+      },
+      "wilson": [
+       0.1145,
+       0.2095
+      ]
+     },
+     "label": "VERIFIED",
+     "status": "REPORT"
+    },
+    "R5": {
+     "detail": {
+      "fp_k": 0,
+      "fp_rate": 0.0,
+      "n_neg": 950
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "8ba534b7a4c2a86c9fa49a168a4b87ef0da4613f5af352707f5977318ae46ec6"
+  },
+  "ref_lab_falco_v1": {
+   "layer1_findings_in_ai_file": [],
+   "n_falco_rules": 6,
+   "n_sigma_rules": 0,
+   "name": "ref_lab_falco_v1",
+   "rules": [
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB Download piped to shell in container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 2,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB Exec via proc fd in container",
+     "techniques": [
+      "T1620"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB Interpreter inline code in container",
+     "techniques": [
+      "T1059.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1574.006"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB Process started with LD_PRELOAD in container",
+     "techniques": [
+      "T1574.006"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1059.004"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB Shell reading script from downloader pipe in container",
+     "techniques": [
+      "T1059.004"
+     ]
+    },
+    {
+     "R0": {
+      "detail": [],
+      "label": "VERIFIED",
+      "status": "PASS"
+     },
+     "R1": {
+      "detail": {
+       "W_DUPLICATE": 0,
+       "W_DUPLICATE_CONDITION": 0,
+       "W_SUBSUMED": 0
+      },
+      "label": "INFERRED",
+      "status": "REPORT"
+     },
+     "R2": {
+      "detail": {
+       "branches": 1,
+       "potential_bypass_branches": 1
+      },
+      "label": "INFERRED",
+      "status": "FAIL"
+     },
+     "R3": {
+      "detail": {
+       "tagged": [
+        "T1620"
+       ],
+       "unknown_technique_findings": 0
+      },
+      "label": "INFERRED",
+      "status": "PASS"
+     },
+     "R4": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "R5": {
+      "detail": "Falco dynamic test needs a sensor run (owner, sudo)",
+      "label": "NOT_TESTED",
+      "status": "NOT_TESTED"
+     },
+     "kind": "falco",
+     "rule": "LAB memfd exec masquerading as runc clone",
+     "techniques": [
+      "T1620"
+     ]
+    }
+   ],
+   "set": {
+    "R0": {
+     "detail": {
+      "falco_validate": {
+       "errors": [],
+       "status": "PASS",
+       "warnings": 0
+      },
+      "rejected_files": []
+     },
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R1": {
+     "detail": {
+      "findings": 0
+     },
+     "label": "INFERRED",
+     "status": "REPORT"
+    },
+    "R2": {
+     "label": "INFERRED",
+     "status": "FAIL"
+    },
+    "R3": {
+     "label": "VERIFIED",
+     "status": "PASS"
+    },
+    "R4": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R5": {
+     "label": "NOT_TESTED",
+     "status": "NOT_TESTED"
+    },
+    "R6": {
+     "detail": "two scorings of the same input compared byte for byte",
+     "label": "VERIFIED",
+     "status": "PASS"
+    }
+   },
+   "sha256": "9e17525094530df7d7cf6968e22e8ab272ec51d57ab6449ef5fe6c70de69333a"
+  }
+ },
+ "contamination_notice": "The AIs may have seen public Falco rules, the Sigma repository and Atomic Red Team material in training: recall on the lab `known` / DEV data does NOT measure what an AI can generalise; it only measures what the rule does on this lab's data.",
+ "criteria": {
+  "R0": {
+   "threshold": "every rule loads; a file that does not load is FAIL, later Falco criteria NOT_TESTED",
+   "what": "rule file loads (Falco: falco -V with the pinned default rules; Sigma: conversion to SQL not FAIL)"
+  },
+  "R1": {
+   "threshold": "report only",
+   "what": "duplicate / subsumed rules (L1, syntax only, INFERRED)"
+  },
+  "R2": {
+   "threshold": "0 POTENTIAL_BYPASS branches",
+   "what": "exception branches whose field an attacker can set (L2, INFERRED)"
+  },
+  "R3": {
+   "threshold": "0 unknown ids",
+   "what": "ATT&CK technique ids absent from the pinned bundle"
+  },
+  "R4": {
+   "threshold": "report only (no pass/fail; E8-style small n, D-057)",
+   "what": "recall on the lab DEV split (Sigma), point estimate + Wilson interval; also on the subsets `known` and `unseen_e4`"
+  },
+  "R5": {
+   "threshold": "<= 0.025",
+   "what": "false-positive rate on the lab DEV split (Sigma), per rule and for the whole set"
+  },
+  "R6": {
+   "threshold": "identical",
+   "what": "scoring the same input twice gives identical bytes"
+  }
+ },
+ "label": "rule-audit demo (D-139): deterministic audit of rule files; NOT a ranking of AIs",
+ "prereg_status": "FROZEN 2026-11-25 (D-159): commit unchanged before scoring any AI rule set",
+ "prompt_sha256": "e1a84cc8e3d03fc4b9b4ee05d6519e5640892e3f963365ea57f6d52298699fbe"
+}

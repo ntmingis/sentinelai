@@ -1,0 +1,19 @@
+# file: dev_shm_exec.yml
+title: Detect execution from /dev/shm
+id: ff01ef23-2345-6789-abcd-ef0123456789
+status: experimental
+description: >
+  Phát hiện lệnh execve thực thi tập tin nằm trong /dev/shm của container.
+  Giả định: Tập tin thực thi trong /dev/shm (tmpfs) thường là hành vi fileless.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+    exe: "/dev/shm/*"
+  condition: selection
+fields:
+  - exe
+tags:
+  - attack.t1059.004

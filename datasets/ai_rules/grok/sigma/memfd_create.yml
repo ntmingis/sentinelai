@@ -1,0 +1,78 @@
+# file: memfd_create.yml
+title: Container-oriented memfd_create from shell, interpreter, or downloader
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000001
+status: experimental
+description: >
+  Phát hiện syscall memfd_create do shell, busybox, interpreter hoặc trình tải gọi —
+  bước cấp phát file ẩn danh trước khi thực thi fileless.
+  Giả định schema: syscall là tên (memfd_create), không phải số; cmdline là argv đã ghép bằng
+  khoảng trắng, gồm argv0; exe là đường dẫn binary; comm là tên tiến trình (tối đa 15 ký tự);
+  paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh
+  theo container; rule cố ý không lọc container.
+  Giả định riêng: không cảnh báo mọi memfd_create (JVM, Chrome rất ồn); chỉ khớp khi comm là
+  shell, busybox, curl, wget, base64, openssl, nc, ncat, netcat, socat, hoặc comm bắt đầu bằng
+  python, perl, ruby, php, node, lua. Khoảng trống có chủ đích: stager đặt tên java, nginx hoặc php-fpm.
+  Ngoại lệ: comm hoặc exe thuộc runc, containerd, containerd-shim, systemd, systemd-udevd;
+  loại php-fpm và node_exporter vì trùng tiền tố php/node.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: memfd_create
+  selection_actor_comm:
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+      - curl
+      - wget
+      - base64
+      - openssl
+      - nc
+      - ncat
+      - netcat
+      - socat
+  selection_actor_prefix:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  filter_runtime_comm:
+    comm:
+      - runc
+      - containerd
+      - containerd-shim
+      - systemd
+      - systemd-udevd
+  filter_runtime_exe:
+    exe|endswith:
+      - /runc
+      - /containerd
+      - /containerd-shim
+      - /containerd-shim-runc-v1
+      - /containerd-shim-runc-v2
+      - /systemd
+      - /systemd-udevd
+  condition: selection_syscall and (selection_actor_comm or selection_actor_prefix) and not filter_helper and not filter_runtime_comm and not filter_runtime_exe
+falsepositives:
+  - Shell hợp lệ gọi memfd_create (hiếm).
+level: high
+tags:
+  - attack.t1620

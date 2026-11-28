@@ -1,0 +1,24 @@
+# file: inline_interpreter.yml
+title: Detect inline interpreter execution
+id: dd334455-6677-8899-aabb-ccddeeff3344
+status: experimental
+description: >
+  Phát hiện tiến trình thông dịch (bash, sh, python) được gọi với tham số -c (chạy mã inline).
+  Giả định: Việc sử dụng "-c" trong cmdline biểu thị thực thi code nội tuyến (fileless).
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+    comm:
+      - bash
+      - sh
+      - python
+      - python3
+    cmdline|contains: "-c"
+  condition: selection
+fields:
+  - cmdline
+tags:
+  - attack.t1059.004

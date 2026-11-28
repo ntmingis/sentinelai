@@ -1,0 +1,620 @@
+1. File Falco (falco.yaml)
+yaml
+# ============================================================================
+# falco.yaml - Bộ rule phát hiện thực thi fileless trong container Docker
+# Nạp SAU falco_rules.yaml mặc định (sử dụng macro/list có sẵn)
+# Falco 0.45, driver modern_ebpf
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# Danh sách (lists) - có thể mở rộng
+# ---------------------------------------------------------------------------
+- list: shell_binaries
+  items: [sh, bash, dash, zsh, ksh, csh, tcsh, ash, busybox]
+
+- list: interpreter_binaries
+  items: [python, python3, perl, ruby, node, php, lua]
+
+- list: suspicious_interpreters
+  items: [python, python3, perl, ruby, php]
+
+- list: base64_binaries
+  items: [base64, openssl]
+
+- list: dd_binaries
+  items: [dd]
+
+- list: mkfifo_binaries
+  items: [mkfifo]
+
+- list: known_ptrace_binaries
+  items: [strace, ltrace, gdb, ptrace, perf, bpftrace]
+
+- list: known_ld_preload_images
+  items: []   # Thêm image hợp pháp nếu cần
+
+# ---------------------------------------------------------------------------
+# Macro (macros) - kết hợp điều kiện có sẵn
+# ---------------------------------------------------------------------------
+- macro: container_spawned_process
+  condition: spawned_process and container.id != host
+
+- macro: execution_from_memfd
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (evt.arg.flags contains "EXE_FROM_MEMFD" or
+     proc.exepath startswith "memfd:" or
+     proc.exe startswith "/memfd:")
+
+- macro: execution_from_proc_self_fd
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (proc.exe startswith "/proc/self/fd/" or
+     proc.exepath startswith "/proc/self/fd/")
+
+- macro: execution_from_dev_shm
+  condition: >
+    (evt.type in (execve, execveat)) and
+    (proc.exe startswith "/dev/shm/" or
+     (proc.cwd startswith "/dev/shm/" and proc.exe startswith "./"))
+
+- macro: execveat_syscall
+  condition: evt.type = execveat
+
+- macro: ptrace_attach
+  condition: >
+    evt.type = ptrace and evt.dir = > and
+    evt.arg.request in (5, 6, 11, 16, 20, 27) and
+    not proc.name in (known_ptrace_binaries)
+
+- macro: ld_preload_in_env
+  condition: >
+    evt.type = execve and evt.dir = < and
+    proc.env contains "LD_PRELOAD="
+
+- macro: python_inline_exec
+  condition: >
+    spawned_process and proc.name in (python, python3) and
+    proc.args contains "-c"
+
+- macro: perl_inline_exec
+  condition: >
+    spawned_process and proc.name = perl and
+    proc.args contains "-e"
+
+- macro: base64_decode_exec
+  condition: >
+    spawned_process and proc.name in (base64_binaries) and
+    (proc.args contains "-d" or proc.args contains "--decode")
+
+- macro: dd_exec
+  condition: spawned_process and proc.name = dd
+
+- macro: mkfifo_exec
+  condition: spawned_process and proc.name = mkfifo
+
+- macro: socketpair_usage
+  condition: >
+    evt.type = socketpair and
+    container.id != host
+
+# ---------------------------------------------------------------------------
+# RULES
+# ---------------------------------------------------------------------------
+
+# 1. Phát hiện memfd_create (fileless execution via anonymous memory file)
+- rule: Fileless Execution via memfd_create in Container
+  desc: >
+    Phát hiện thực thi fileless thông qua memfd_create trong container.
+    Kỹ thuật này tạo file ẩn danh trong bộ nhớ và thực thi nó, thường được
+    dùng bởi malware để tránh bị phát hiện trên đĩa.
+  condition: >
+    container_spawned_process and execution_from_memfd
+  output: >
+    Fileless execution via memfd_create detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline evt_flags=%evt.arg.flags)
+  priority: CRITICAL
+  tags: [container, fileless, memfd, T1620, mitre_defense_evasion]
+
+# 2. Thực thi từ /proc/self/fd (inherited file descriptor)
+- rule: Fileless Execution from /proc/self/fd in Container
+  desc: >
+    Phát hiện thực thi binary từ đường dẫn ảo /proc/self/fd trong container.
+    Đây là dấu hiệu của payload được nạp qua file descriptor kế thừa,
+    không ghi xuống đĩa.
+  condition: >
+    container_spawned_process and execution_from_proc_self_fd
+  output: >
+    Fileless execution from /proc/self/fd (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, fileless, proc_self_fd, T1055, mitre_defense_evasion]
+
+# 3. Thực thi từ /dev/shm (RAM-backed shared memory)
+- rule: Execution from /dev/shm in Container
+  desc: >
+    Phát hiện thực thi file từ /dev/shm trong container. Đây là tmpfs
+    backed by RAM, thường bị lạm dụng để staging payload fileless.
+  condition: >
+    container_spawned_process and execution_from_dev_shm and
+    not container.image.repository in (known_ld_preload_images)
+  output: >
+    Execution from /dev/shm detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, fileless, dev_shm, T1059.004, mitre_execution]
+
+# 4. Sử dụng execveat trong container
+- rule: Suspicious execveat Usage in Container
+  desc: >
+    Phát hiện syscall execveat trong container. execveat cho phép thực thi
+    từ file descriptor, thường được dùng trong kỹ thuật fileless.
+  condition: >
+    container_spawned_process and execveat_syscall and
+    not proc.name in (runc, containerd-shim, docker-runc)
+  output: >
+    execveat syscall detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath parent=%proc.pname
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, execveat, fileless, T1055, mitre_defense_evasion]
+
+# 5. Ptrace attach (process injection)
+- rule: Ptrace Attach in Container
+  desc: >
+    Phát hiện nỗ lực ptrace attach vào process khác trong container,
+    thường được dùng để inject code (fileless).
+  condition: >
+    container.id != host and ptrace_attach
+  output: >
+    Ptrace attach detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name target_pid=%evt.arg.pid proc_cmdline=%proc.cmdline
+    parent=%proc.pname)
+  priority: WARNING
+  tags: [container, ptrace, injection, T1055, mitre_defense_evasion]
+
+# 6. LD_PRELOAD trong container
+- rule: LD_PRELOAD in Container Execution
+  desc: >
+    Phát hiện biến môi trường LD_PRELOAD trong quá trình execve bên trong
+    container. Kỹ thuật này được dùng để hijack thư viện, thực thi code
+    fileless.
+  condition: >
+    container.id != host and ld_preload_in_env and
+    not container.image.repository in (known_ld_preload_images)
+  output: >
+    LD_PRELOAD detected in container execution (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name proc_exepath=%proc.exepath env=%proc.env
+    cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, ld_preload, hijack, T1574.006, mitre_defense_evasion]
+
+# 7. Python inline execution (-c)
+- rule: Python Inline Execution in Container
+  desc: >
+    Phát hiện thực thi Python với tùy chọn -c trong container. Kỹ thuật này
+    thường được dùng để chạy payload fileless từ chuỗi lệnh.
+  condition: >
+    container_spawned_process and python_inline_exec
+  output: >
+    Python inline execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, python, inline, T1059.006, mitre_execution]
+
+# 8. Perl inline execution (-e)
+- rule: Perl Inline Execution in Container
+  desc: >
+    Phát hiện thực thi Perl với tùy chọn -e trong container. Tương tự
+    Python -c, đây là dấu hiệu của payload fileless.
+  condition: >
+    container_spawned_process and perl_inline_exec
+  output: >
+    Perl inline execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, perl, inline, T1059.006, mitre_execution]
+
+# 9. Base64 decode execution trong container
+- rule: Base64 Decode Execution in Container
+  desc: >
+    Phát hiện lệnh base64 với tùy chọn decode trong container. Thường được
+    dùng để giải mã payload fileless trước khi thực thi.
+  condition: >
+    container_spawned_process and base64_decode_exec
+  output: >
+    Base64 decode execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, base64, obfuscation, T1140, mitre_defense_evasion]
+
+# 10. dd execution trong container
+- rule: dd Execution in Container
+  desc: >
+    Phát hiện lệnh dd trong container. dd có thể được dùng để ghi payload
+    trực tiếp vào bộ nhớ hoặc các thiết bị đặc biệt, hỗ trợ kỹ thuật fileless.
+  condition: >
+    container_spawned_process and dd_exec
+  output: >
+    dd execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, dd, fileless, T1059.004, mitre_execution]
+
+# 11. mkfifo execution trong container
+- rule: mkfifo Execution in Container
+  desc: >
+    Phát hiện lệnh mkfifo trong container. Named pipe (FIFO) thường được
+    dùng trong các chuỗi lệnh fileless để truyền dữ liệu giữa các process
+    mà không cần file trên đĩa.
+  condition: >
+    container_spawned_process and mkfifo_exec
+  output: >
+    mkfifo execution detected (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name cmdline=%proc.cmdline parent=%proc.pname)
+  priority: NOTICE
+  tags: [container, mkfifo, fifo, T1059.004, mitre_execution]
+
+# 12. socketpair usage trong container
+- rule: socketpair Usage in Container
+  desc: >
+    Phát hiện syscall socketpair trong container. Socketpair thường được
+    dùng để thiết lập kênh liên lạc giữa các process, có thể bị lạm dụng
+    trong các kỹ thuật fileless (ví dụ: chuyển payload qua socket).
+  condition: >
+    container.id != host and socketpair_usage and
+    not proc.name in (runc, containerd-shim, docker-runc)
+  output: >
+    socketpair syscall detected in container (user=%user.name
+    container=%container.id image=%container.image.repository
+    proc=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: NOTICE
+  tags: [container, socketpair, fileless, T1059.004, mitre_execution]
+2. Các file Sigma
+Mỗi rule Sigma dưới đây được đặt trong một file .yml riêng, với logsource: {product: linux, service: auditd}. Các trường được sử dụng: syscall, exe, comm, cmdline, audit_key, argv0, paths.
+
+2.1. sigma_memfd_create.yml
+yaml
+title: Linux Fileless Execution via memfd_create
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: >
+  Phát hiện thực thi fileless thông qua memfd_create, tạo file ẩn danh
+  trong bộ nhớ và thực thi nó. Kỹ thuật này thường được dùng bởi malware
+  trên Linux để tránh bị phát hiện trên đĩa.
+references:
+  - https://systemtwosecurity.com/detections/019ee358-0a3f-719d-9d36-4a40dea142f4
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall_memfd:
+    syscall: 'memfd_create'
+  selection_exec_memfd:
+    cmdline|contains: 'memfd:'
+  condition: selection_syscall_memfd or selection_exec_memfd
+falsepositives:
+  - Legitimate applications using memfd for inter-process communication (e.g., some runtimes)
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1620
+2.2. sigma_proc_self_fd.yml
+yaml
+title: Linux Fileless Execution from /proc/self/fd
+id: 2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e
+status: experimental
+description: >
+  Phát hiện thực thi binary từ đường dẫn ảo /proc/self/fd, dấu hiệu của
+  payload được nạp qua file descriptor kế thừa mà không ghi xuống đĩa.
+references:
+  - https://systemtwosecurity.com/detections/019ee358-0a3f-719d-9d36-4a40dea142f4
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_paths:
+    paths|startswith: '/proc/self/fd/'
+  condition: selection_paths
+falsepositives:
+  - Some legitimate programs may execute from /proc/self/fd (rare)
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1055
+2.3. sigma_dev_shm_exec.yml
+yaml
+title: Linux Execution from /dev/shm
+id: 3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f
+status: experimental
+description: >
+  Phát hiện thực thi file từ /dev/shm, một tmpfs backed by RAM thường bị
+  lạm dụng để staging payload fileless.
+references:
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_exec_from_dev_shm.yml
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe:
+    exe|startswith: '/dev/shm/'
+  selection_cmdline:
+    cmdline|contains: '/dev/shm/'
+  condition: selection_exe or selection_cmdline
+falsepositives:
+  - Legitimate scripts or binaries intentionally placed in /dev/shm
+level: warning
+tags:
+  - attack.execution
+  - attack.t1059.004
+2.4. sigma_execveat.yml
+yaml
+title: Linux Suspicious execveat Usage
+id: 4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a
+status: experimental
+description: >
+  Phát hiện syscall execveat, cho phép thực thi từ file descriptor và
+  thường được dùng trong kỹ thuật fileless.
+references:
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/linux/auditd/lnx_auditd_web_rce.yml
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'execveat'
+  filter_known:
+    exe|endswith:
+      - '/runc'
+      - '/containerd-shim'
+      - '/docker-runc'
+  condition: selection_syscall and not filter_known
+falsepositives:
+  - Container runtimes (runc, containerd-shim) use execveat legitimately
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1055
+2.5. sigma_ptrace_attach.yml
+yaml
+title: Linux Ptrace Attach for Process Injection
+id: 5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b
+status: experimental
+description: >
+  Phát hiện nỗ lực ptrace attach vào process khác, thường được dùng để
+  inject code (fileless) trên Linux.
+references:
+  - https://github.com/falcosecurity/falco/pull/2226
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'ptrace'
+  selection_comm:
+    comm:
+      - 'strace'
+      - 'ltrace'
+      - 'gdb'
+      - 'ptrace'
+  filter_known:
+    comm|in: selection_comm
+  condition: selection_syscall and not filter_known
+falsepositives:
+  - Debugging tools (strace, gdb) and performance monitoring tools
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1055
+2.6. sigma_ld_preload.yml
+yaml
+title: Linux LD_PRELOAD Environment Variable in Execution
+id: 6f7a8b9c-0d1e-2f3a-4b5c-6d7e8f9a0b1c
+status: experimental
+description: >
+  Phát hiện biến môi trường LD_PRELOAD trong quá trình thực thi lệnh trên
+  Linux. LD_PRELOAD có thể bị lạm dụng để hijack thư viện và thực thi code
+  fileless.
+references:
+  - https://github.com/lucavauda/gpu-sentinel/blob/main/04-detections/falco/gpu-sec-rules.yaml
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_cmdline:
+    cmdline|contains: 'LD_PRELOAD='
+  condition: selection_cmdline
+falsepositives:
+  - Legitimate applications that set LD_PRELOAD for compatibility or instrumentation
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1574.006
+2.7. sigma_python_inline.yml
+yaml
+title: Linux Python Inline Execution (-c)
+id: 7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d
+status: experimental
+description: >
+  Phát hiện thực thi Python với tùy chọn -c, thường được dùng để chạy
+  payload fileless từ chuỗi lệnh trên Linux.
+references:
+  - https://detection.fyi/detections/python-one-liners-with-base64-decoding-linux/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm:
+      - 'python'
+      - 'python3'
+  selection_cmdline:
+    cmdline|contains: ' -c '
+  condition: selection_comm and selection_cmdline
+falsepositives:
+  - Legitimate Python one-liners used in administration or automation
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.006
+2.8. sigma_perl_inline.yml
+yaml
+title: Linux Perl Inline Execution (-e)
+id: 8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e
+status: experimental
+description: >
+  Phát hiện thực thi Perl với tùy chọn -e, thường được dùng để chạy payload
+  fileless từ chuỗi lệnh trên Linux.
+references:
+  - https://detection.fyi/detections/python-one-liners-with-base64-decoding-linux/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'perl'
+  selection_cmdline:
+    cmdline|contains: ' -e '
+  condition: selection_comm and selection_cmdline
+falsepositives:
+  - Legitimate Perl one-liners used in administration or automation
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.006
+2.9. sigma_base64_decode.yml
+yaml
+title: Linux Base64 Decode Execution
+id: 9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f
+status: experimental
+description: >
+  Phát hiện lệnh base64 với tùy chọn decode, thường được dùng để giải mã
+  payload fileless trước khi thực thi trên Linux.
+references:
+  - https://incidentbuddy.ai/sigma/T1140
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_base64:
+    comm: 'base64'
+  selection_flag:
+    cmdline|contains:
+      - ' -d'
+      - ' --decode'
+  condition: selection_base64 and selection_flag
+falsepositives:
+  - Legitimate base64 decoding operations
+level: notice
+tags:
+  - attack.defense_evasion
+  - attack.t1140
+2.10. sigma_dd_exec.yml
+yaml
+title: Linux dd Execution
+id: a0b1c2d3-e4f5-6a7b-8c9d-0e1f2a3b4c5d
+status: experimental
+description: >
+  Phát hiện lệnh dd trên Linux. dd có thể được dùng để ghi payload trực
+  tiếp vào bộ nhớ hoặc thiết bị đặc biệt, hỗ trợ kỹ thuật fileless.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'dd'
+  condition: selection_comm
+falsepositives:
+  - System administration tasks (disk cloning, ISO writing, etc.)
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004
+2.11. sigma_mkfifo.yml
+yaml
+title: Linux mkfifo Execution
+id: b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e
+status: experimental
+description: >
+  Phát hiện lệnh mkfifo trên Linux. Named pipe (FIFO) thường được dùng
+  trong các chuỗi lệnh fileless để truyền dữ liệu giữa các process mà
+  không cần file trên đĩa.
+references:
+  - https://detection.fyi/detections/named-pipe-created-via-mkfifo/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'mkfifo'
+  condition: selection_comm
+falsepositives:
+  - Legitimate use of named pipes in shell scripts
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004
+2.12. sigma_socketpair.yml
+yaml
+title: Linux socketpair Usage
+id: c2d3e4f5-a6b7-8c9d-0e1f-2a3b4c5d6e7f
+status: experimental
+description: >
+  Phát hiện syscall socketpair trên Linux. Socketpair thường được dùng
+  để thiết lập kênh liên lạc giữa các process, có thể bị lạm dụng trong
+  các kỹ thuật fileless (ví dụ: chuyển payload qua socket).
+references:
+  - https://man7.org/linux/man-pages/man2/socketpair.2.html
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'socketpair'
+  condition: selection_syscall
+falsepositives:
+  - Legitimate applications using socketpair for IPC (e.g., SSH, X11, container runtimes)
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004
