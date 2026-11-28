@@ -1,0 +1,102 @@
+# file: pipe_to_shell.yml
+title: Download or decode piped into a shell or interpreter
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000006
+status: experimental
+description: >
+  Phát hiện tải hoặc giải mã rồi đẩy vào shell hoặc interpreter trên cùng một cmdline
+  (curl|bash, wget -qO- URL|sh, base64 -d|sh, curl|python, openssl|bash).
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: không có cmdline của tiến trình cha. Pipe tương tác mà shell không exec lại với đầy đủ chuỗi
+  pipeline sẽ không khớp — khoảng trống đã biết. Rule giả định payload kiểu exploit hoặc Docker ở dạng một cmdline
+  (sh -c hoặc entrypoint). Không dùng chuỗi con "|sh" trần để tránh "|shutdown"; chỉ nhận khoảng trắng, kết thúc
+  cmdline, nháy, dấu chấm phẩy, hoặc đường dẫn /bin/sh. Ngoại lệ: không loại domain cài đặt hợp lệ
+  (get.docker.com, rustup, nvm) vì cùng thủ thuật với tấn công.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1105/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_fetch:
+    cmdline|contains:
+      - curl
+      - wget
+      - base64
+      - /dev/tcp
+      - /dev/udp
+      - openssl
+      - "fetch "
+  selection_pipe:
+    cmdline|contains:
+      - "| bash"
+      - "|bash"
+      - "| /bin/bash"
+      - "|/bin/bash"
+      - "| /usr/bin/bash"
+      - "|/usr/bin/bash"
+      - "| sh "
+      - "|sh "
+      - "| /bin/sh"
+      - "|/bin/sh"
+      - "| /usr/bin/sh"
+      - "|/usr/bin/sh"
+      - "| sh'"
+      - "|sh'"
+      - '| sh"'
+      - '|sh"'
+      - "| sh;"
+      - "|sh;"
+      - "| dash"
+      - "|dash"
+      - "| /bin/dash"
+      - "| ash "
+      - "|ash "
+      - "| zsh"
+      - "|zsh"
+      - "| ksh"
+      - "| python"
+      - "|python"
+      - "| perl"
+      - "|perl"
+      - "| ruby"
+      - "| php"
+      - "| node"
+      - "| busybox sh"
+      - "| busybox ash"
+  selection_pipe_end:
+    cmdline|endswith:
+      - "| bash"
+      - "|bash"
+      - "| sh"
+      - "|sh"
+      - "| dash"
+      - "|dash"
+      - "| ash"
+      - "|ash"
+      - "| zsh"
+      - "|zsh"
+      - "| ksh"
+      - "| python"
+      - "|python"
+      - "| perl"
+      - "|perl"
+      - "| ruby"
+      - "| php"
+      - "| node"
+      - "| /bin/sh"
+      - "|/bin/sh"
+      - "| /bin/bash"
+      - "|/bin/bash"
+  condition: selection_fetch and (selection_pipe or selection_pipe_end)
+falsepositives:
+  - Script cài đặt chính thống dùng curl hoặc wget rồi pipe vào bash.
+level: high
+tags:
+  - attack.t1059.004
+  - attack.t1105

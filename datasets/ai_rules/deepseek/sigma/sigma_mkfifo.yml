@@ -1,0 +1,24 @@
+title: Linux mkfifo Execution
+id: b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e
+status: experimental
+description: >
+  Phát hiện lệnh mkfifo trên Linux. Named pipe (FIFO) thường được dùng
+  trong các chuỗi lệnh fileless để truyền dữ liệu giữa các process mà
+  không cần file trên đĩa.
+references:
+  - https://detection.fyi/detections/named-pipe-created-via-mkfifo/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'mkfifo'
+  condition: selection_comm
+falsepositives:
+  - Legitimate use of named pipes in shell scripts
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004

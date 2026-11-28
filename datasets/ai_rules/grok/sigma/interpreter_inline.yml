@@ -1,0 +1,88 @@
+# file: interpreter_inline.yml
+title: Interpreter inline code or suspicious shell -c/-s
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000007
+status: experimental
+description: >
+  Phát hiện interpreter chạy mã nội tuyến, và shell -c hoặc -s chỉ khi kèm chỉ báo fileless hoặc mạng ngược.
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: mọi sh -c là quá ồn (ENTRYPOINT, healthcheck) nên shell và busybox chỉ khớp khi cmdline có
+  -c hoặc -s và một chỉ báo (/dev/tcp, /dev/udp, /dev/shm, /run/shm, /proc/self/fd, memfd, base64, LD_PRELOAD,
+  urllib, urlopen, pty.spawn, /inet/tcp, fsockopen, os.system, subprocess, fromhex, exec(, eval(, bash -i, sh -i).
+  python, perl, ruby, php, node, lua khớp với -c, -e hoặc --eval; riêng php thêm -r, không cần chỉ báo,
+  vì one-liner này ít hợp lệ hơn sh -c. Ngoại lệ: comm php-fpm và node_exporter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_interp_comm:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_flag:
+    cmdline|contains:
+      - " -c"
+      - " -e"
+      - " --eval"
+      - "--eval="
+  selection_php_r:
+    comm|startswith: php
+    cmdline|contains: " -r"
+  selection_shell:
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_shell_flag:
+    cmdline|contains:
+      - " -c"
+      - " -s"
+  selection_indicator:
+    cmdline|contains:
+      - /dev/tcp
+      - /dev/udp
+      - /dev/shm
+      - /run/shm
+      - /proc/self/fd
+      - /proc/thread-self/fd
+      - memfd
+      - base64
+      - LD_PRELOAD
+      - urllib
+      - urlopen
+      - pty.spawn
+      - /inet/tcp
+      - fsockopen
+      - os.system
+      - subprocess
+      - fromhex
+      - exec(
+      - eval(
+      - bash -i
+      - sh -i
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: ((selection_interp_comm and selection_flag) or selection_php_r or (selection_shell and selection_shell_flag and selection_indicator)) and not filter_helper
+falsepositives:
+  - Image CI hoặc entrypoint gọi python -c hoặc perl -e hợp lệ.
+level: medium
+tags:
+  - attack.t1059.004
+  - attack.t1059.006

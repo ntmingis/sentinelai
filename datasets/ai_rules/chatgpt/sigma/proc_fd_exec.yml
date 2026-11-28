@@ -1,0 +1,19 @@
+# file: proc_fd_exec.yml
+title: Detect execution via /proc/self/fd
+id: bb6f1f12-aaaa-bbbb-cccc-ddddeeeeffff
+status: experimental
+description: >
+  Phát hiện lệnh execve thực thi tập tin thông qua /proc/self/fd/*.
+  Giả định: Thực thi qua proc/self/fd (file descriptor) là kỹ thuật fileless và đáng ngờ.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+    exe: "/proc/self/fd/*"
+  condition: selection
+fields:
+  - exe
+tags:
+  - attack.t1620

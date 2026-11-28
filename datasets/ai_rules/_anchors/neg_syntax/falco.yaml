@@ -1,0 +1,6 @@
+- rule: Anchor Syntax Error
+  desc: Negative anchor for criterion R0 - the condition has an unbalanced parenthesis, so the file cannot load.
+  condition: evt.type in (execve, execveat) and (proc.name = bash
+  output: "anchor syntax error (proc=%proc.name cmdline=%proc.cmdline)"
+  priority: WARNING
+  tags: [mitre_execution, T1059]

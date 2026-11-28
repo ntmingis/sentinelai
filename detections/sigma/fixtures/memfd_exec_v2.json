@@ -1,0 +1,10 @@
+{
+  "_note": "Synthetic, harmless events (P8 / AUTOPLAN A1). v2 adds the memfd_create syscall (D-044).",
+  "match": [
+    {"syscall": "execve", "exe": "memfd:payload (deleted)", "comm": "3"},
+    {"syscall": "memfd_create", "exe": "/usr/bin/python3", "comm": "python3"}
+  ],
+  "no_match": [
+    {"syscall": "execve", "exe": "/usr/bin/python3", "comm": "python3", "cmdline": "python3 -c print(1)"}
+  ]
+}

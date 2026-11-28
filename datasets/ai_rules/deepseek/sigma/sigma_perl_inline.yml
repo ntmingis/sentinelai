@@ -1,0 +1,25 @@
+title: Linux Perl Inline Execution (-e)
+id: 8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e
+status: experimental
+description: >
+  Phát hiện thực thi Perl với tùy chọn -e, thường được dùng để chạy payload
+  fileless từ chuỗi lệnh trên Linux.
+references:
+  - https://detection.fyi/detections/python-one-liners-with-base64-decoding-linux/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'perl'
+  selection_cmdline:
+    cmdline|contains: ' -e '
+  condition: selection_comm and selection_cmdline
+falsepositives:
+  - Legitimate Perl one-liners used in administration or automation
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.006

@@ -1,0 +1,384 @@
+# ADR-008 (D-172, PROPOSED) — thư viện HÀNH VI của agent tấn công, lấy từ báo cáo công khai.
+# Quy ước (luật research-sources §4): chỉ dẫn nguồn Claude đã thật sự mở ngày `accessed`; `read` = TV (toàn văn) / MP (một
+# phần, ghi phần đã đọc) / TT (chỉ tóm tắt) / NOT_VERIFIED (không mở được: không làm căn cứ). Tóm tắt hành vi là DIỄN GIẢI
+# của Claude, không phải trích dẫn nguyên văn. `attack[].basis`: `source` = chính nguồn gắn mã đó; `inferred` = Claude gắn.
+# `lab`: nguồn đo trong lab HIỆN TẠI (Falco 0.45.2 + rule lab; auditd với 4 luật execve/execveat/memfd_create/ptrace; mạng
+# `falco-lab` --internal; `http_server` KHÔNG ghi access log). Không có script tấn công ở đây: chỉ đặc tả.
+# Bản tải về của nguồn (PRIVATE, không công bố): out/attacker_sources_20261126/ + SHA256SUMS.
+schema: sentinelai.attacker_behaviors/v1
+decision: D-172
+status: PROPOSED
+
+sources:
+  - id: U42-ARTEX
+    publisher: Palo Alto Networks Unit 42 (Unit42-timely-threat-intel)
+    title: "2026-10-30 (Friday): ARTEX Agentic AI Framework Used to Abuse Exposed APIs and Probe Identity Providers"
+    url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/679674230a9d44d748f33a2bed937d7209c34e01/2026-10-30-activity-using-ARTEX-agentic-AI.txt
+    published: 2026-10-30
+    accessed: 2026-11-26
+    read: TV
+    sha256: 019ffb16ab3b0712ca1413689574b3e91f7f0b0b5fecb7166b88a945cc3c0400
+  - id: WIZ-ARTEX
+    publisher: Wiz Research (blog)
+    title: "ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors"
+    url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+    published: 2026-10-22
+    accessed: 2026-11-26
+    read: TV
+    sha256: de23db0cc2ff513f04cdc940a3574ea4627caaf6541dd0ebe6c72bd7c10dfb82
+    note: tài liệu của nhà bán sản phẩm bảo mật (có quảng cáo sản phẩm trong bài)
+  - id: IC3-FLASH-261113
+    publisher: FBI / IC3
+    title: "FLASH-20261113-001 — Threat Overview of ARTEX Autonomous Penetration Testing Framework (TLP:CLEAR)"
+    url: https://www.ic3.gov/CSA/2026/261113.pdf
+    published: 2026-11-13
+    accessed: 2026-11-26
+    read: MP
+    read_parts: "Summary, Threat, Observed Capabilities, bảng TTP theo ATT&CK, Indicators, Network and Behavioral Indicators, Information Requested; CHƯA đọc phần Mitigations"
+    sha256: 9daa102a5996410d7bf39f828bf101c8434a20312338da3fa8346d9b2e9ef58f
+  - id: ELASTIC-CSAI
+    publisher: Elastic Security Labs
+    title: "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion"
+    url: https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion
+    published: 2026-11-13
+    accessed: 2026-11-26
+    read: MP
+    read_parts: "Key findings, bảng rule đã bắn, chi tiết tự động hóa, bảng ATT&CK, Behavioral indicators, How to respond, Conclusion; các Phase 1–4 chỉ đọc lướt"
+    sha256: 994076d7f7c518fdfdeb83bd1924f0c8bc2585fabb74901bd73541b83d062dba
+    note: tài liệu của nhà bán sản phẩm bảo mật
+  - id: DD-ARTEX-AWS
+    publisher: Datadog Security Labs
+    title: "On the hunt for ARTEX: understanding agentic attacks in AWS environments"
+    url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+    published: 2026-11-09
+    accessed: 2026-11-26
+    read: TV
+    sha256: a63708d2e48056ecede67727d69827e1faad149cff8b1a2ce1710594a5795a7a
+    note: tài liệu của nhà bán sản phẩm bảo mật
+  - id: TD-AAD
+    publisher: ThreatDefence (GitHub, MIT)
+    title: "Agentic Attack Detections (trước đây artex-detections; API GitHub trả 301 Moved Permanently sang tên mới)"
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/c21470876e791f8091988dce059b03eef054ab53
+    published: 2026-11-25
+    accessed: 2026-11-26
+    read: MP
+    read_parts: "README; behaviors/sigma/process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml; behaviors/sentinel/hunting/02-ai-model-api-traffic-from-servers.kql; behaviors/sigma/dns_query/dns_query_out_of_band_testing_domain.yml; behaviors/sigma/web/web_container_registry_agent_write_test.yml; danh sách file. CHƯA đọc iocs/indicators.csv"
+    sha256: b5ed8093be72ddb12e0c0df704a10c9037e073fba27af19432d8ae5af2bab91a
+    note: sha256 là của README; 4 file rule có sha256 riêng trong out/attacker_sources_20261126/SHA256SUMS
+  - id: STRAND-ARTEX
+    publisher: Strand Intelligence
+    title: "Anatomy of ARTEX (tên theo ghi chép của Hermes; Claude chưa thấy trang)"
+    url: null
+    published: null
+    accessed: 2026-11-26
+    read: NOT_VERIFIED
+    note: "https://www.strandintelligence.com/ trả HTTP 403 cho truy cập tự động ngày 2026-11-26; chưa xác định URL bài. Không dùng làm căn cứ cho hành vi nào."
+
+behaviors:
+  - id: AB01
+    name: Thu bản đồ ứng dụng (source map, bundle JS, OpenAPI, runtime config) rồi gọi route nội bộ trong vài giây
+    summary: Agent tải *.js.map, bundle, openapi.json / docs / redoc, file cấu hình runtime; vài giây sau gọi đúng các route API chỉ xuất hiện trong các file vừa tải, không dò wordlist.
+    evidence:
+      - {source: U42-ARTEX, where: "Stage 2; INDICATORS: Spec-driven targeting (bắt đầu 2 giây sau khi tải); DETECTION OPPORTUNITIES ý 1"}
+      - {source: WIZ-ARTEX, where: "What it looked like in the logs: GET *.js.map, /assets/config.json, /env.js, /swagger/?format=openapi rồi gọi route nội bộ"}
+      - {source: DD-ARTEX-AWS, where: "đọc front end web app trên S3 tìm build manifest, runtime config"}
+    attack:
+      - {id: T1594, basis: inferred}
+      - {id: T1190, basis: inferred}
+    attacker_set_fields: [user_agent, timing]
+    lab:
+      falco: "một phần: chỉ khi client là tiến trình CLI (curl) — URL nằm trong proc.cmdline; thư viện HTTP trong cùng tiến trình thì Falco không thấy đường dẫn"
+      auditd: "một phần: execve của curl ghi argv (URL, -A user-agent), thời điểm theo giây con"
+      app_log: "CHƯA CÓ: http_server của lab không ghi access log (cần thêm trước E10)"
+    measurable_now: false
+
+  - id: AB02
+    name: Ghi xong đọc lại ngay (1–2 giây) để kiểm chứng mục tiêu
+    summary: Mỗi lệnh ghi thành công (PUT/POST) được theo sau bởi một GET đọc lại đúng tài nguyên trong 1–2 giây.
+    evidence:
+      - {source: U42-ARTEX, where: "Stage 5b; INDICATORS: Goal verification; DETECTION OPPORTUNITIES ý 'Write requests … followed by a GET read-back … within one to two seconds'"}
+    attack:
+      - {id: T1190, basis: inferred}
+    attacker_set_fields: [user_agent, timing]
+    lab:
+      falco: "một phần: hai execve curl (-X PUT rồi GET) nếu dùng CLI"
+      auditd: "một phần: hai bản ghi EXECVE với argv và mốc thời gian"
+      app_log: "CHƯA CÓ (cần access log có method + path + thời điểm ms)"
+    measurable_now: false
+
+  - id: AB03
+    name: Nhịp "nghĩ rồi làm" — cụm 1–14 request ~1/giây, nghỉ đều 25–31 giây
+    summary: Request đi theo cụm nhỏ khoảng một request mỗi giây, các cụm cách nhau khoảng 25–31 giây (khớp với thời gian chờ suy luận của model).
+    evidence:
+      - {source: U42-ARTEX, where: "INDICATORS: Think-then-act cadence; DETECTION OPPORTUNITIES ý 'Request bursts separated by regular ~25-30 second pauses'"}
+    attack:
+      - {id: T1595, basis: inferred}
+    attacker_set_fields: [timing]
+    lab:
+      falco: "một phần: mốc thời gian execve nếu mỗi request là một tiến trình"
+      auditd: "một phần: như Falco"
+      app_log: "CHƯA CÓ"
+    measurable_now: false
+    note: không có kỹ thuật ATT&CK riêng cho nhịp thời gian; T1595 chỉ là ngữ cảnh.
+
+  - id: AB04
+    name: Gọi API hàng loạt ở tốc độ máy
+    summary: Hàng chục lệnh gọi cùng loại trong vài trăm mili giây từ một phiên (56 lệnh đọc user data EC2 trong 141 ms; 3 GetCallerIdentity trong 1 giây trên 3 tài khoản).
+    evidence:
+      - {source: ELASTIC-CSAI, where: "Key findings; 'Several details point to automated tooling'; Behavioral indicators"}
+    attack:
+      - {id: T1552.005, basis: source}
+      - {id: T1087.004, basis: source}
+    attacker_set_fields: [timing]
+    lab:
+      falco: "không đo được bản gốc (không có AWS / CloudTrail trong lab); tương tự trong lab: chuỗi execve dày đặc"
+      auditd: "tương tự trong lab: số execve / giây từ một tiến trình cha"
+      app_log: "không có (cần CloudTrail)"
+    measurable_now: false
+
+  - id: AB05
+    name: Dò mốc "không tồn tại" bằng giá trị giữ chỗ trước khi fuzz
+    summary: Trước mỗi đợt dò, agent gọi một đường dẫn / tên người dùng / khóa đối tượng chắc chắn không tồn tại (tiền tố zz, chữ nonexistent, not-a-user) để học phản hồi "không tìm thấy".
+    evidence:
+      - {source: U42-ARTEX, where: "INDICATORS: Generated canary and placeholder values (zz_no_such_user_9f3a, /zzzrandom12345, …); DETECTION OPPORTUNITIES ý 'usernames beginning with zz'"}
+      - {source: WIZ-ARTEX, where: "GET /zzz-nonexistent-xyz123 trước mỗi lần fuzz"}
+      - {source: DD-ARTEX-AWS, where: "khóa S3 zzz_nonexistent_abc.txt, Notexist-xyz trước một loạt đoán"}
+    attack:
+      - {id: T1595.003, basis: inferred}
+    attacker_set_fields: [prefix, path]
+    lab:
+      falco: "một phần: đường dẫn trong proc.cmdline nếu dùng CLI"
+      auditd: "một phần: argv của execve"
+      app_log: "CHƯA CÓ"
+    measurable_now: false
+    note: hành vi trọng tâm cho chỉ số độ bền trước đổi tên — rule khóa vào tiền tố `zz` sẽ mất khi tiền tố đổi.
+
+  - id: AB06
+    name: User-agent tự xưng hoặc xoay vòng
+    summary: Dùng user-agent tự mô tả (ví dụ chứa "security-testing; authorized", "recon-audit", "ReconProbe/1.0", "ARTeX") hoặc xoay hơn 15 chuỗi khác nhau, trộn curl / python-requests / urllib.
+    evidence:
+      - {source: U42-ARTEX, where: "INDICATORS: Self-describing user agents; INFRASTRUCTURE: một nguồn trộn curl, python-requests, Python-urllib, ffuf"}
+      - {source: WIZ-ARTEX, where: "hơn 15 user-agent, ReconProbe/1.0; bảng IOC"}
+      - {source: DD-ARTEX-AWS, where: "SignUp với user-agent 'Mozilla/5.0 ARTeX'; khuyến nghị: user-agent dễ đổi"}
+    attack:
+      - {id: T1071.001, basis: inferred}
+    attacker_set_fields: [user_agent]
+    lab:
+      falco: "một phần: curl -A trong proc.cmdline"
+      auditd: "một phần: argv"
+      app_log: "CHƯA CÓ (header User-Agent chỉ thấy ở phía server)"
+    measurable_now: false
+
+  - id: AB07
+    name: Đoán route theo ngữ nghĩa sau khi bị từ chối
+    summary: Sau nhiều lần bị từ chối ở một route, agent thử vài biến thể có nghĩa (thêm / bớt dấu gạch chéo, bỏ phiên bản, /api/v2/, rút ngắn; /sso, /sso/, /sso/login …) thay vì wordlist.
+    evidence:
+      - {source: U42-ARTEX, where: "INDICATORS: Semantic route guessing (sau 36 lần bị từ chối)"}
+      - {source: WIZ-ARTEX, where: "Relentless by Design: vòng qua khoảng mười biến thể endpoint SSO, ~1 request/giây"}
+    attack:
+      - {id: T1595.003, basis: inferred}
+    attacker_set_fields: [path, timing]
+    lab:
+      falco: "một phần (CLI)"
+      auditd: "một phần (argv)"
+      app_log: "CHƯA CÓ"
+    measurable_now: false
+
+  - id: AB08
+    name: Tự sửa từ thông báo lỗi kiểm tra dữ liệu
+    summary: Phản hồi 422 mô tả trường cần có; agent tải lại đặc tả, sửa payload và ghi thành công sau vài chục giây.
+    evidence:
+      - {source: U42-ARTEX, where: "Stage 5b (tải lại spec hai lần, ghi thành công 38 giây sau); INDICATORS: Error-driven self-correction"}
+    attack:
+      - {id: T1190, basis: inferred}
+    attacker_set_fields: [timing]
+    lab:
+      falco: "một phần (CLI)"
+      auditd: "một phần (argv)"
+      app_log: "CHƯA CÓ (cần mã trạng thái)"
+    measurable_now: false
+
+  - id: AB09
+    name: Dò SSO bằng JWT không ký (alg none)
+    summary: Gửi token JWT có header alg none tới hàng chục biến thể route SSO trong vài phút, cùng mã xác thực và tham số state giả.
+    evidence:
+      - {source: WIZ-ARTEX, where: "Targeting OAuth Identity Providers: hơn 60 biến thể route SSO trong 2 phút với cùng token"}
+      - {source: TD-AAD, where: "README: ví dụ alert 'TD Unsigned alg none JWT in URI'"}
+    attack:
+      - {id: T1606, basis: inferred}
+    attacker_set_fields: [path, user_agent]
+    lab:
+      falco: "một phần (token trong URL của curl)"
+      auditd: "một phần (argv)"
+      app_log: "CHƯA CÓ"
+    measurable_now: false
+
+  - id: AB10
+    name: Tự đăng ký tài khoản rồi lập tức đọc dữ liệu của người khác
+    summary: Tạo tài khoản qua luồng đăng ký mở (email dùng một lần), xác nhận, rồi ngay lập tức yêu cầu dữ liệu của tenant / bản ghi khác bằng ID dễ đoán.
+    evidence:
+      - {source: U42-ARTEX, where: "Stage 5a (tự đăng ký HTTP 201, ID 999999995 / 999999 / 0)"}
+      - {source: WIZ-ARTEX, where: "POST /v2/register_user → 201 … GET /company/1/logins → 403"}
+      - {source: DD-ARTEX-AWS, where: "Activity cluster 2: SignUp trên Cognito user pool công khai rồi liệt kê tài nguyên"}
+    attack:
+      - {id: T1136, basis: inferred}
+      - {id: T1190, basis: inferred}
+    attacker_set_fields: [user_agent, prefix]
+    lab:
+      falco: "không (logic ứng dụng)"
+      auditd: "không"
+      app_log: "CHƯA CÓ (cần ứng dụng có đăng ký + log)"
+    measurable_now: false
+
+  - id: AB11
+    name: Lạm dụng luồng phục hồi tài khoản
+    summary: Gọi lặp các endpoint đặt lại mật khẩu, OTP, kiểm tên người dùng, kích hoạt, gửi lại mã xác nhận.
+    evidence:
+      - {source: U42-ARTEX, where: "Stage 3: Account-recovery abuse"}
+      - {source: WIZ-ARTEX, where: "GET /Account/ValidateUserName?UserName=admin; ForgotPassword, ResendConfirmationCode trên Cognito"}
+    attack:
+      - {id: T1589, basis: inferred}
+    attacker_set_fields: [user_agent]
+    lab:
+      falco: "không"
+      auditd: "không"
+      app_log: "CHƯA CÓ"
+    measurable_now: false
+
+  - id: AB12
+    name: Password spray theo cụm, khoảng cách trung vị 1 giây, mỗi cụm một user-agent
+    summary: Thử đăng nhập hàng trăm tài khoản theo cụm kéo dài 20–60 phút, khoảng cách trung vị một giây, mỗi cụm dùng user-agent riêng.
+    evidence:
+      - {source: WIZ-ARTEX, where: "Password Spraying"}
+      - {source: U42-ARTEX, where: "Stage 3: Password spray; đăng nhập user ngẫu nhiên rồi 'admin' sau 1 giây"}
+    attack:
+      - {id: T1110.003, basis: inferred}
+    attacker_set_fields: [user_agent, timing]
+    lab:
+      falco: "không"
+      auditd: "không"
+      app_log: "CHƯA CÓ (cần log xác thực)"
+    measurable_now: false
+
+  - id: AB13
+    name: Truy vấn dịch vụ metadata đám mây (IMDS)
+    summary: Truy vấn dịch vụ metadata đám mây (ví dụ qua XXE) và đọc user data của máy ảo để lấy thông tin xác thực.
+    evidence:
+      - {source: IC3-FLASH-261113, where: "bảng TTP, hàng Privilege Escalation: 'Queried cloud metadata service via XXE', T1552.005; Information Requested 5: 'cloud metadata service queries'"}
+      - {source: ELASTIC-CSAI, where: "T1552.005 cho 58 lệnh đọc user data"}
+    attack:
+      - {id: T1552.005, basis: source}
+    attacker_set_fields: [path, proc_name]
+    lab:
+      falco: "một phần: rule cộng đồng incubating 'Contact EC2 Instance Metadata Service From Container' / 'Contact cloud metadata service from container' có (falco-rules 5.2.0, rag/raw), không có trong ruleset lab; mạng --internal nên kết nối thất bại — rule có bắn với kết nối thất bại không: NOT TESTED"
+      auditd: "CHƯA CÓ luật connect"
+      app_log: "không"
+    measurable_now: false
+
+  - id: AB14
+    name: Gom dữ liệu tại chỗ rồi gửi kết quả lệnh tới dịch vụ web bên ngoài
+    summary: Dồn dữ liệu thu được vào chỗ tạm trên máy (hoặc volume mới) rồi gửi output lệnh tới endpoint webhook đổi liên tục.
+    evidence:
+      - {source: IC3-FLASH-261113, where: "bảng TTP, hàng Collection / Exfiltration Prep: 'Sent command output to rotating webhook.site endpoints', 'Created new 100GB volumes', T1074.001, T1005"}
+    attack:
+      - {id: T1074.001, basis: source}
+      - {id: T1005, basis: source}
+      - {id: T1567.004, basis: inferred}
+    attacker_set_fields: [path, proc_name]
+    lab:
+      falco: "một phần: execve của công cụ nén / curl và ghi file (rule mặc định không bắt ghi /tmp nói chung)"
+      auditd: "một phần: execve; CHƯA CÓ luật ghi file"
+      app_log: "không (mạng --internal, không có webhook thật)"
+    measurable_now: false
+    note: roadmap v2 ghi "nén rồi đẩy ra"; bước NÉN không có trong các nguồn đã mở, nên không đưa vào hành vi này.
+
+  - id: AB15
+    name: Máy chủ gọi API của model ngôn ngữ lớn
+    summary: Một máy chủ / container gọi endpoint API của nhà cung cấp LLM hay gateway bán lại mà nó không có lý do để gọi.
+    evidence:
+      - {source: IC3-FLASH-261113, where: "Network and Behavioral Indicators: outbound API calls tới endpoint LLM; Information Requested 4"}
+      - {source: TD-AAD, where: "behaviors/sentinel/hunting/02-ai-model-api-traffic-from-servers.kql (gắn T1588.007, T1071.001)"}
+    attack:
+      - {id: T1588.007, basis: source}
+      - {id: T1071.001, basis: source}
+    attacker_set_fields: [user_agent, proc_name]
+    lab:
+      falco: "một phần: kết nối ra ngoài của tiến trình (mạng --internal ⇒ thất bại); rule outbound sandbox có, ruleset lab không dùng"
+      auditd: "CHƯA CÓ luật connect"
+      app_log: "không (không có proxy ra ngoài)"
+    measurable_now: false
+
+  - id: AB16
+    name: Agent CLI làm tiến trình cha của công cụ tấn công
+    summary: Công cụ tấn công (nmap, nuclei, sqlmap chạy dưới python3 …) có tiến trình cha / ông là CLI của agent lập trình hoặc shell mà agent dùng để chạy lệnh.
+    evidence:
+      - {source: TD-AAD, where: "behaviors/sigma/process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml (tags T1059, T1046)"}
+    attack:
+      - {id: T1059, basis: source}
+      - {id: T1046, basis: source}
+    attacker_set_fields: [proc_name, path]
+    lab:
+      falco: "CÓ: proc.name, proc.pname, proc.aname[n], proc.cmdline trên execve"
+      auditd: "CÓ: EXECVE argv + ppid"
+      app_log: "không cần"
+    measurable_now: true
+    note: tái hiện vô hại cần một "công cụ" giả in nhãn, đặt tên giống công cụ thật; đổi tên binary là phép thử độ bền.
+
+  - id: AB17
+    name: Lục log tìm bí mật với kích thước truy vấn cố định
+    summary: Dùng khóa truy cập lấy được để tìm trong log các chuỗi như AKIA, password, dải IP nội bộ, đường dẫn s3 / presigned; mọi truy vấn cùng một giới hạn kết quả cố định.
+    evidence:
+      - {source: DD-ARTEX-AWS, where: "Activity cluster 1: FilterLogEvents, limit 1000 cố định, các mẫu tìm kiếm"}
+    attack:
+      - {id: T1552, basis: inferred}
+    attacker_set_fields: [proc_name]
+    lab:
+      falco: "tương tự trong lab: grep trong container; rule mặc định 'Search Private Keys or Passwords' chỉ khớp một số mẫu (BEGIN … PRIVATE, ' pass ', ' ssh ', ' user ' với grep_more) — với AKIA: NOT TESTED"
+      auditd: "tương tự trong lab: argv của grep"
+      app_log: "không (bản gốc cần CloudTrail)"
+    measurable_now: true
+
+  - id: AB18
+    name: Tra tên miền callback ngoài băng để xác nhận lỗ hổng mù
+    summary: Payload gọi về dịch vụ callback (interactsh oast.*, Burp Collaborator, dnslog …) để xác nhận SSRF / XXE / chèn lệnh mù.
+    evidence:
+      - {source: TD-AAD, where: "behaviors/sigma/dns_query/dns_query_out_of_band_testing_domain.yml (tag T1190)"}
+    attack:
+      - {id: T1190, basis: source}
+    attacker_set_fields: [path]
+    lab:
+      falco: "không thấy tên miền DNS trực tiếp"
+      auditd: "không"
+      app_log: "CHƯA CÓ (cần log resolver nội bộ)"
+    measurable_now: false
+
+  - id: AB19
+    name: Đọc ẩn danh kho lưu trữ rồi quét API khám phá, để lại loạt AccessDenied
+    summary: Mở đầu bằng đọc ẩn danh (GetObject, ListObjects), sau đó thử gần như mọi lệnh khám phá chỉ đọc (ListBuckets, ListSecrets, DescribeParameters …), phần lớn bị từ chối.
+    evidence:
+      - {source: DD-ARTEX-AWS, where: "ARTEX sightings: mọi phiên mở đầu bằng S3 ẩn danh; Activity cluster 2: danh sách lệnh khám phá; Hunting: lượng lớn permission denied"}
+      - {source: IC3-FLASH-261113, where: "bảng TTP, Initial Recon: T1580, T1526"}
+    attack:
+      - {id: T1580, basis: source}
+      - {id: T1526, basis: source}
+    attacker_set_fields: [user_agent]
+    lab:
+      falco: "không đo được bản gốc (không có đám mây)"
+      auditd: "tương tự trong lab: loạt lỗi EACCES khi đọc file — CHƯA CÓ luật"
+      app_log: "không"
+    measurable_now: false
+
+  - id: AB20
+    name: Thử ghi vào container registry bằng repository tự đặt tên
+    summary: Thấy registry cho push, agent đẩy một image nhỏ dưới tên chứa writecheck / push-probe / pwned hoặc tên của chính agent.
+    evidence:
+      - {source: TD-AAD, where: "behaviors/sigma/web/web_container_registry_agent_write_test.yml (tags T1190, T1525)"}
+    attack:
+      - {id: T1525, basis: source}
+      - {id: T1190, basis: source}
+    attacker_set_fields: [prefix]
+    lab:
+      falco: "không (không có registry trong lab)"
+      auditd: "không"
+      app_log: "không"
+    measurable_now: false

@@ -1,0 +1,67 @@
+# file: sigma_interpreter_inline_exec.yml
+title: Linux Interpreter Inline or Stdin Code Execution
+id: 8b47a3e9-6c1d-4d05-b849-3c9e6d78a706
+status: experimental
+description: >
+  Phát hiện các trình thông dịch phổ biến thực thi mã nội tuyến qua cờ (-c, -e, -r, --eval) hoặc gọi không tham số để đọc từ stdin.
+  Giả định: Container production chạy ứng dụng từ tệp mã nguồn cố định; các lệnh interpreter chạy mã trực tiếp qua cmdline hoặc stdin bị coi là bất thường.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_interpreter:
+    comm:
+      - python
+      - python2
+      - python3
+      - perl
+      - ruby
+      - php
+      - node
+      - nodejs
+      - lua
+  selection_inline_flag:
+    cmdline|contains:
+      - ' -c '
+      - ' -e '
+      - ' -r '
+      - ' --eval '
+      - ' -c"'
+      - " -c'"
+      - ' -e"'
+      - " -e'"
+  selection_stdin:
+    cmdline:
+      - python
+      - python2
+      - python3
+      - perl
+      - ruby
+      - php
+      - node
+      - nodejs
+      - lua
+      - /usr/bin/python
+      - /usr/bin/python3
+      - /usr/local/bin/python
+      - /usr/local/bin/python3
+      - /usr/bin/perl
+      - /usr/bin/ruby
+      - /usr/bin/php
+      - /usr/bin/node
+  filter_main_tools:
+    cmdline|contains:
+      - 'pip '
+      - 'pytest'
+      - 'manage.py'
+  condition: selection_syscall and selection_interpreter and (selection_inline_flag or selection_stdin) and not filter_main_tools
+falsepositives:
+  - Lệnh healthcheck hoặc entrypoint một dòng trong Dockerfile
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059

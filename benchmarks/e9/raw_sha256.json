@@ -1,0 +1,17 @@
+{
+  "run": "e1_custom_20261125_213235_e9",
+  "recorded": "2026-11-25, before ingest (D-164)",
+  "sha256": {
+    "audit.log": "6f8cb381f6ed8314531f4d9219ffa787bf07947e9eacc3f6603789dee0cbb1a7",
+    "falco_events.json": "1f3f9f21da710d8fd3ecbe8a2d289f4aa54334bfb7249f285ae3a411428ea0e5",
+    "runs.csv": "21b4dc9ef7e03107b204cdaee3a0421863aae821a09d62961465c7de623bd2a0",
+    "e1_summary.csv": "e131bc4da496489b6756f85186897d7cee9ce8755c531bd19af67bd1fa4d4bcd"
+  },
+  "bytes": {
+    "audit.log": 8478096,
+    "falco_events.json": 95892,
+    "runs.csv": 3371,
+    "e1_summary.csv": 4149
+  },
+  "note": "raw evidence, read-only; ingest refuses if any of these differ"
+}

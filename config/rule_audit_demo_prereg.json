@@ -1,0 +1,79 @@
+{
+ "ais": [
+  "chatgpt",
+  "gemini",
+  "deepseek",
+  "grok",
+  "claude"
+ ],
+ "anchors": {
+  "neg_broad": "FAIL R5 only",
+  "neg_exception": "FAIL R2 only",
+  "neg_syntax": "FAIL R0 only",
+  "neg_tag": "FAIL R3 only",
+  "pos_lab_sigma": "the lab's three Sigma rules: no criterion FAIL",
+  "ref_lab_falco_v1": "REFERENCE: the lab's Falco v1 file; R2 FAIL (INFERRED) is expected because its memfd rule trusts proc.pexepath (documented partial rule); R0 PASS"
+ },
+ "conflict_of_interest": {
+  "claude": "xung đột lợi ích: cùng hãng với công cụ chấm"
+ },
+ "contamination_notice": "The AIs may have seen public Falco rules, the Sigma repository and Atomic Red Team material in training: recall on the lab `known` / DEV data does NOT measure what an AI can generalise; it only measures what the rule does on this lab's data.",
+ "criteria": {
+  "R0": {
+   "threshold": "every rule loads; a file that does not load is FAIL, later Falco criteria NOT_TESTED",
+   "what": "rule file loads (Falco: falco -V with the pinned default rules; Sigma: conversion to SQL not FAIL)"
+  },
+  "R1": {
+   "threshold": "report only",
+   "what": "duplicate / subsumed rules (L1, syntax only, INFERRED)"
+  },
+  "R2": {
+   "threshold": "0 POTENTIAL_BYPASS branches",
+   "what": "exception branches whose field an attacker can set (L2, INFERRED)"
+  },
+  "R3": {
+   "threshold": "0 unknown ids",
+   "what": "ATT&CK technique ids absent from the pinned bundle"
+  },
+  "R4": {
+   "threshold": "report only (no pass/fail; E8-style small n, D-057)",
+   "what": "recall on the lab DEV split (Sigma), point estimate + Wilson interval; also on the subsets `known` and `unseen_e4`"
+  },
+  "R5": {
+   "threshold": "<= 0.025",
+   "what": "false-positive rate on the lab DEV split (Sigma), per rule and for the whole set"
+  },
+  "R6": {
+   "threshold": "identical",
+   "what": "scoring the same input twice gives identical bytes"
+  }
+ },
+ "fp_max": 0.025,
+ "prompt_file": "datasets/ai_rules/PROMPT.md",
+ "prompt_sha256": "e1a84cc8e3d03fc4b9b4ee05d6519e5640892e3f963365ea57f6d52298699fbe",
+ "question": "Do the audit tools separate sound from broken rule files, and what do the AI-written sets look like under the same deterministic audit? Not a ranking of AIs.",
+ "scoring": {
+  "dev_split": "the lab DEV split via audit_l3 (--dev-out); labels: VERIFIED for measured, INFERRED for static checks",
+  "e8": "never read (D-136 Q4)",
+  "falco_dynamic": "NOT_TESTED (needs a sensor run, owner, sudo)",
+  "ledger": "benchmarks/rule_audit_demo/scored_ledger.json",
+  "once_per_rule_set": true,
+  "r4_subsets": {
+   "dev_all": "every DEV window (as before)",
+   "known_novelty": [
+    "known",
+    "known_in_sample"
+   ],
+   "unseen_e4_fp": "FP on the negatives of the two E4 runs, report only; the R5 threshold stays on all DEV negatives",
+   "unseen_e4_runs": [
+    "e1_custom_20261021_004157_e4pilot",
+    "e1_custom_20261021_011709_e4"
+   ]
+  },
+  "test_split": "never read",
+  "unseen": "owner D-141 Q13: the two custom E4 runs (e1_custom_20261021_004157_e4pilot, e1_custom_20261021_011709_e4; role val) are the `unseen` set: strict / related unseen with respect to the lab rules (design-aware on e1 variants, not on E4), so no TEST-LOOK is spent. They were used for the agent experiments C / e4 but never for scoring AI rules. Fact found at D-141: their windows are ALREADY inside the lab DEV split (dev=1: 42 positive, 108 negative windows), so `make sigma-ci` has counted them in the lab Sigma rules' DEV recall since D-043. E8 stays closed."
+ },
+ "status": "FROZEN 2026-11-25 (D-159): commit unchanged before scoring any AI rule set",
+ "support_evidence_for": "codes only, proposals awaiting owner approval; see SUPPORT in sentinelai/rule_audit_demo.py; ISO codes NOT_VERIFIED",
+ "thresholds_note": "FP <= 2.5 % set by the owner (D-136 Q5) before any AI rule was pasted"
+}

@@ -1,0 +1,47 @@
+{
+ "by_code": {
+  "H1": 75,
+  "H2": 0,
+  "H3": 0,
+  "H4": 0,
+  "H5": 0,
+  "H6": 0,
+  "H7": 51,
+  "H8": 0
+ },
+ "checkable": {
+  "claims_naming_actor": 54,
+  "claims_typed": 0,
+  "claims_with_concrete_detail": 174,
+  "claims_with_technique_ids": 57
+ },
+ "classifier": "sentinelai/hallucination.py @ feat/s25-hallucination",
+ "consistency_with_r5_v2": {
+  "H1_rate_vs_pilot1_unsupported_claim_rate": [
+   0.2809,
+   0.2809
+  ],
+  "H7_count_vs_pilot1_unknown_technique_claims": [
+   51,
+   51
+  ]
+ },
+ "metrics": {
+  "citation_mismatch_rate": 0.0,
+  "citation_precision": 0.8937,
+  "clean_claim_rate": 0.5281,
+  "contradiction_rate": 0.0,
+  "evidence_coverage": 0.7748,
+  "fabricated_detail_rate": 0.0,
+  "incorrect_attribution_rate": 0.0,
+  "invalid_evidence_reference_rate": 0.0984,
+  "n_claims": 267,
+  "overstated_inference_rate": null,
+  "retrieval_as_fact_rate": 0.0,
+  "unsupported_attack_mapping_rate": 1.0,
+  "unsupported_claim_rate": 0.2809
+ },
+ "n_claims": 267,
+ "source_sessions": "out/model_compare/qwen3-8b/rep*/sessions/*/explanations.jsonl (main checkout, read-only)",
+ "what": "POST-HOC descriptive classification of pilot 1 (qwen3:8b, D-088/D-089) claims with sentinelai.hallucination (D-111); not a pre-registered measurement"
+}

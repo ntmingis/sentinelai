@@ -1,0 +1,45 @@
+# file: memfd_exec.yml
+title: Thực thi fileless từ memfd (memfd_create + execve)
+id: 3f6c2a1e-8b4d-4c7a-9e2f-5d1b7a9c0e41
+status: experimental
+description: |
+  Phát hiện execve/execveat mà file thực thi là file ẩn danh tạo bằng memfd_create.
+  Trường exe khi đó có dạng "/memfd:<tên> (deleted)".
+  Giả định:
+  - Dữ liệu là auditd trên x86_64. Trường syscall có thể là tên hoặc số
+    (execve=59, execveat=322).
+  - Có rule auditd ghi lại execve/execveat. exe và paths phản ánh image sau khi exec.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host. Giả định host chủ
+    yếu chạy container Docker.
+  - Exception tối thiểu: runc tự clone binary vào memfd (exe bắt đầu bằng
+    "/memfd:runc_cloned", comm "runc...").
+references:
+  - https://man7.org/linux/man-pages/man2/memfd_create.2.html
+  - https://attack.mitre.org/techniques/T1620/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_memfd:
+    - exe|startswith: '/memfd:'
+    - exe|startswith: 'memfd:'
+    - paths|startswith: '/memfd:'
+    - argv0|startswith: '/memfd:'
+  filter_runc:
+    - exe|startswith: '/memfd:runc_cloned'
+    - comm|startswith: 'runc'
+  condition: sel_exec and sel_memfd and not filter_runc
+falsepositives:
+  - Phần mềm tự nạp lại binary qua memfd để chống sửa đổi (hiếm, ngoài runc)
+level: high

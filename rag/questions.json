@@ -1,0 +1,140 @@
+[
+ {
+  "qid": "Q1",
+  "query": "What does the Falco rule \"Fileless execution via memfd_create\" detect and what is its condition?",
+  "gold": [
+   [
+    "rules_falco_rules",
+    "item:Fileless execution via memfd_create"
+   ]
+  ]
+ },
+ {
+  "qid": "Q2",
+  "query": "Which processes are excluded by the macro known_memfd_execution_processes?",
+  "gold": [
+   [
+    "rules_falco_rules",
+    "item:known_memfd_execution_processes"
+   ]
+  ]
+ },
+ {
+  "qid": "Q3",
+  "query": "How do I add an exception to an existing Falco rule without editing the default rules file?",
+  "gold": [
+   [
+    "falcodoc_rules_exceptions",
+    "contains:### Appending Exception Values"
+   ],
+   [
+    "falcodoc_rules_overriding",
+    "heading:Overview"
+   ]
+  ]
+ },
+ {
+  "qid": "Q4",
+  "query": "What is the difference between proc.exe, proc.exepath and proc.name in Falco?",
+  "gold": [
+   [
+    "falcodoc_supported_fields",
+    "contains:`proc.exepath`"
+   ]
+  ]
+ },
+ {
+  "qid": "Q5",
+  "query": "Which Falco field indicates that a process executable was loaded from a memfd?",
+  "gold": [
+   [
+    "falcodoc_supported_fields",
+    "contains:`proc.is_exe_from_memfd`"
+   ]
+  ]
+ },
+ {
+  "qid": "Q6",
+  "query": "Which Falco rule detects a binary that was not part of the container image being executed (drift)?",
+  "gold": [
+   [
+    "rules_falco_rules",
+    "item:Drop and execute new binary in container"
+   ],
+   [
+    "falcodoc_supported_fields",
+    "contains:`proc.is_exe_upper_layer`"
+   ]
+  ]
+ },
+ {
+  "qid": "Q7",
+  "query": "Which ATT&CK technique describes loading and executing code directly in memory without writing it to disk?",
+  "gold": [
+   [
+    "attack_enterprise",
+    "technique:T1620"
+   ]
+  ]
+ },
+ {
+  "qid": "Q8",
+  "query": "Which ATT&CK technique covers hijacking the dynamic linker with LD_PRELOAD?",
+  "gold": [
+   [
+    "attack_enterprise",
+    "technique:T1574.006"
+   ]
+  ]
+ },
+ {
+  "qid": "Q9",
+  "query": "Which ATT&CK technique covers process injection using ptrace system calls?",
+  "gold": [
+   [
+    "attack_enterprise",
+    "technique:T1055.008"
+   ]
+  ]
+ },
+ {
+  "qid": "Q10",
+  "query": "Which lab rule detects a shell reading a script piped from curl or wget inside a container?",
+  "gold": [
+   [
+    "lab_custom_rules_v1",
+    "item:LAB Shell reading script from downloader pipe in container"
+   ]
+  ]
+ },
+ {
+  "qid": "Q11",
+  "query": "Which Falco rule detects a file being executed from the shared-memory directory /dev/shm?",
+  "gold": [
+   [
+    "rules_falco_rules",
+    "item:Execution from /dev/shm"
+   ]
+  ]
+ },
+ {
+  "qid": "Q12",
+  "query": "Which lab rule detects a process executed through a file descriptor path such as /proc/self/fd/N or /dev/fd/N inside a container?",
+  "gold": [
+   [
+    "lab_custom_rules_v1",
+    "item:LAB Exec via proc fd in container"
+   ]
+  ]
+ },
+ {
+  "qid": "Q13",
+  "query": "Which lab rule detects a script interpreter such as python, perl or node running inline code passed with -c or -e in a container?",
+  "gold": [
+   [
+    "lab_custom_rules_v1",
+    "item:LAB Interpreter inline code in container"
+   ]
+  ]
+ }
+]

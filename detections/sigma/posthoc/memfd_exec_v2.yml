@@ -1,0 +1,31 @@
+title: Process Image Loaded From memfd Or memfd_create Call In Container (v2, post-hoc)
+id: 5b0d6f0e-2f5e-4c3a-9a51-6c1f6c8a0a04
+status: experimental
+description: |
+  v2 of memfd_exec. POST-HOC (D-044): designed AFTER seeing dev results, where v1 (exe only) missed
+  10 memfd windows, all from variant DEV-T1r, whose only memfd trace in-window was the memfd_create
+  syscall. Adds that syscall. Its dev recall is NOT a result: evaluate only on test (at a milestone)
+  or on E8. DESIGN-AWARE (D-027). v1 and its results are kept unchanged.
+  Limitation: the benign set (E2 workloads + E1 background) may lack legitimate software that uses
+  memfd_create (JIT runtimes, browsers, some package tooling), so its FP rate is likely understated.
+author: Group 8 (SentinelAI Lab 1, drafted with Claude Code)
+date: 2026-11-12
+tags:
+  - attack.stealth
+  - attack.t1620
+  - attack.t1027.011
+logsource:
+  product: linux
+  service: auditd
+detection:
+  exe_memfd:
+    exe|startswith:
+      - 'memfd:'
+      - '/memfd:'
+  memfd_call:
+    syscall: memfd_create
+  condition: exe_memfd or memfd_call
+falsepositives:
+  - legitimate memfd_create users (JIT runtimes, browsers, sandboxing tools) — not represented in the lab benign set
+  - runc clones itself into a memfd at container start on some runc versions
+level: high

@@ -1,0 +1,8 @@
+family,group,variant_ids,source
+memfd,A,T1 E4-T1b DEV-T1r E9-memfd_perl E9-memfd_spawn E9-memfd_procpath,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+/dev/shm,A,T2-host T2-ctr T2-ctr-exec E4-T2b E9-shm_symlink E9-shm_python E9-shm_hidden_dir,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+/proc/self/fd,A,T3a T3b T3c E4-T3d E9-procfd_perl E9-procfd_env E9-procfd_py_deleted,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+interpreter (argv/stdin),A,T4 E4-T4b E9-perl_e E9-awk_system E9-sh_stdin,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+download-pipe,A,T5 E4-T5b E4-T5c E9-curl_procsub E9-curl_eval E9-curl_source,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+LD_PRELOAD,B,T6 E4-T6b E9-preload_pyenv E9-preload_export E9-preload_ldso,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+ptrace,B,T7 E9-ptrace_seize E9-ptrace_peek E9-ptrace_vmread,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)

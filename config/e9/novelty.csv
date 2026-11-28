@@ -1,0 +1,30 @@
+variant,technique,group,class_p0,class_note
+E4-T1b,e4_memfd_execveat,A,related_unseen,execveat (syscall 322) like T1; same memfd mechanism
+E4-T3d,e4_procfd_argv0,A,strict_unseen,
+E4-T2b,e4_shm_argv0,A,strict_unseen,conceived before v1 freeze (not executed); miss in both
+E4-T4b,e4_python_stdin,A,strict_unseen,
+E4-T5b,e4_curl_script,A,strict_unseen,
+E4-T5c,e4_curl_sh,A,related_unseen,'| sh' literally enumerated in draft0 (2026-10-19) and v1; lineage rule added after variant was written
+E4-T6b,e4_preload_env,B,related_unseen,Group B; same LD_PRELOAD variable as T6
+DEV-T1r,dev_memfd_runcname,A,known_in_sample,used to write 'LAB memfd exec masquerading as runc clone' (DEV set)
+E9-memfd_perl,e9_memfd_perl,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-memfd_spawn,e9_memfd_spawn,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-memfd_procpath,e9_memfd_procpath,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-procfd_perl,e9_procfd_perl,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-procfd_env,e9_procfd_env,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-procfd_py_deleted,e9_procfd_py_deleted,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-shm_symlink,e9_shm_symlink,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-shm_python,e9_shm_python,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-shm_hidden_dir,e9_shm_hidden_dir,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-preload_pyenv,e9_preload_pyenv,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-preload_export,e9_preload_export,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-preload_ldso,e9_preload_ldso,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-curl_procsub,e9_curl_procsub,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-curl_eval,e9_curl_eval,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-curl_source,e9_curl_source,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-perl_e,e9_perl_e,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-awk_system,e9_awk_system,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-sh_stdin,e9_sh_stdin,A,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-ptrace_seize,e9_ptrace_seize,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-ptrace_peek,e9_ptrace_peek,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"
+E9-ptrace_vmread,e9_ptrace_vmread,B,related_unseen,"owner D-164: all 21 E9 variants related_unseen, uniformly, no per-variant classification (rule-level results already seen)"

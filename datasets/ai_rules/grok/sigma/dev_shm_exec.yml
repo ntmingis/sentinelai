@@ -1,0 +1,81 @@
+# file: dev_shm_exec.yml
+title: Execution from /dev/shm or /run/shm
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000004
+status: experimental
+description: >
+  Phát hiện thực thi binary hoặc script từ /dev/shm hoặc /run/shm (tmpfs, thường không noexec trong Docker).
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh theo container.
+  Giả định riêng: exe hoặc argv0 bắt đầu bằng /dev/shm/ hoặc /run/shm/ là thực thi trực tiếp. Script do shell, busybox
+  hoặc interpreter mở (python /dev/shm/a.py, sh /dev/shm/a.sh) nằm trên cmdline; ls/cat không khớp vì comm không thuộc nhóm đó.
+  Nếu Docker mount shm với noexec, attacker vẫn chạy script qua interpreter — nhánh cmdline phủ trường hợp này.
+  Ngoại lệ: nhánh paths yêu cầu syscall execve/execveat và loại comm chỉ đọc (ls, cat, stat, find, grep, head, tail),
+  vì paths có thể lẫn đối số. Loại php-fpm và node_exporter khỏi nhánh interpreter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe:
+    exe|startswith:
+      - /dev/shm/
+      - /run/shm/
+  selection_argv0:
+    argv0|startswith:
+      - /dev/shm/
+      - /run/shm/
+  selection_paths:
+    syscall:
+      - execve
+      - execveat
+    paths|contains:
+      - /dev/shm/
+      - /run/shm/
+  selection_script_shell:
+    cmdline|contains:
+      - /dev/shm/
+      - /run/shm/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_interp:
+    cmdline|contains:
+      - /dev/shm/
+      - /run/shm/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_readonly:
+    comm:
+      - ls
+      - cat
+      - stat
+      - find
+      - grep
+      - head
+      - tail
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_exe or selection_argv0 or (selection_paths and not filter_readonly) or selection_script_shell or (selection_script_interp and not filter_helper)
+falsepositives:
+  - Ứng dụng hợp lệ thực thi helper từ /dev/shm (ít gặp trong image tối giản).
+level: high
+tags:
+  - attack.t1059.004
+  - attack.t1620

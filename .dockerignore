@@ -1,0 +1,11 @@
+# never put lab data, private files or local state into the image
+.git
+.venv
+out
+raw_recovery
+rag/raw
+docs/report/build
+**/*.PRIVATE.*
+**/__pycache__
+.claude
+release/data

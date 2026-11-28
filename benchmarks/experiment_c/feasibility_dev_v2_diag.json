@@ -1,0 +1,98 @@
+{
+ "arms": {
+  "0": {
+   "context_overflow_sessions": 0,
+   "elapsed_hours": 0.1634,
+   "eval_count": {
+    "max": 494,
+    "p95": 226
+   },
+   "invalid_reply_by_cause": {
+    "shape (done_reason stop)": 7
+   },
+   "invalid_reply_sessions": 7,
+   "invalid_reply_wilson95": {
+    "hi": 0.2218,
+    "k": 7,
+    "lo": 0.0577,
+    "n": 60,
+    "rate": 0.1167
+   },
+   "n_calls": 669,
+   "n_sessions": 60,
+   "prompt_eval_count": {
+    "max": 5624,
+    "p95": 3571
+   }
+  },
+  "0p": {
+   "context_overflow_sessions": 0,
+   "elapsed_hours": 0.1674,
+   "eval_count": {
+    "max": 328,
+    "p95": 226
+   },
+   "invalid_reply_by_cause": {},
+   "invalid_reply_sessions": 0,
+   "invalid_reply_wilson95": {
+    "hi": 0.0602,
+    "k": 0,
+    "lo": 0.0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "n_calls": 720,
+   "n_sessions": 60,
+   "prompt_eval_count": {
+    "max": 14187,
+    "p95": 12705
+   }
+  },
+  "C": {
+   "context_overflow_sessions": 0,
+   "elapsed_hours": 0.3411,
+   "eval_count": {
+    "max": 567,
+    "p95": 454
+   },
+   "invalid_reply_by_cause": {},
+   "invalid_reply_sessions": 0,
+   "invalid_reply_wilson95": {
+    "hi": 0.0602,
+    "k": 0,
+    "lo": 0.0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "n_calls": 720,
+   "n_sessions": 60,
+   "observations": {
+    "duplicate_field_value_in_10": 237,
+    "duplicate_triples_in_10": 9,
+    "n_submissions": 237,
+    "of_10_with_duplicate_triple": 9,
+    "per_submission": {
+     "1": 29,
+     "2": 29,
+     "3": 52,
+     "4": 32,
+     "5": 7,
+     "6": 42,
+     "10": 46
+    },
+    "submissions_with_10": 46
+   },
+   "prompt_eval_count": {
+    "max": 16297,
+    "p95": 13761
+   }
+  }
+ },
+ "label": "diagnosis of the v2 feasibility smoke (DEV task set; D-127)",
+ "options": {
+  "num_ctx": 32768,
+  "num_predict": 1024,
+  "seed": 20261115,
+  "temperature": 0
+ }
+}

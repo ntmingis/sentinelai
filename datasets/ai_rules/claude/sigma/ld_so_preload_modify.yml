@@ -1,0 +1,69 @@
+# file: ld_so_preload_modify.yml
+title: Sửa đổi /etc/ld.so.preload
+id: 2d8f4b6a-7e1c-4d9f-b2a8-6e3c5f0a7b29
+status: experimental
+description: |
+  Phát hiện ghi, tạo, đổi tên hoặc link vào /etc/ld.so.preload. Sau đó mọi binary động
+  đều nạp .so độc hại (persistence/rootkit userland).
+  Giả định:
+  - Có watch auditd, ví dụ "-w /etc/ld.so.preload -p wa -k ld_so_preload". Khi đó
+    open/openat chỉ được ghi lại với quyền ghi. Nếu audit mọi open có đường dẫn này, lần
+    đọc của ld.so cũng khớp; khi đó nên giới hạn qua audit_key.
+  - Số syscall theo x86_64. Ngoài ra rule bắt lệnh shell ghi file qua >, >>, tee, cp,
+    mv, install, ln, dd, sed -i.
+  - Image hợp lệ không sửa file này lúc runtime.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_path:
+    paths|contains: '/etc/ld.so.preload'
+  sel_key:
+    audit_key|contains:
+      - 'preload'
+      - 'ld_so'
+  sel_write_syscall:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - creat
+      - rename
+      - renameat
+      - renameat2
+      - truncate
+      - link
+      - linkat
+      - symlink
+      - symlinkat
+      - '2'
+      - '257'
+      - '437'
+      - '85'
+      - '82'
+      - '264'
+      - '316'
+      - '76'
+      - '86'
+      - '265'
+      - '88'
+      - '266'
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_cmd:
+    cmdline|re: '(>>?\s*|\b(tee|cp|mv|install|ln|dd)\b.*|\bsed\s+(\S+\s+)*-i\S*\s.*)/etc/ld\.so\.preload'
+  condition: (sel_path and (sel_key or sel_write_syscall)) or (sel_exec and sel_cmd)
+falsepositives:
+  - Quản trị viên cấu hình preload hợp lệ (cực hiếm trong container)
+level: high

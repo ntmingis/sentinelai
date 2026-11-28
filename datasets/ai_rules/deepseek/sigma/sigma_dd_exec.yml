@@ -1,0 +1,23 @@
+title: Linux dd Execution
+id: a0b1c2d3-e4f5-6a7b-8c9d-0e1f2a3b4c5d
+status: experimental
+description: >
+  Phát hiện lệnh dd trên Linux. dd có thể được dùng để ghi payload trực
+  tiếp vào bộ nhớ hoặc thiết bị đặc biệt, hỗ trợ kỹ thuật fileless.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm: 'dd'
+  condition: selection_comm
+falsepositives:
+  - System administration tasks (disk cloning, ISO writing, etc.)
+level: notice
+tags:
+  - attack.execution
+  - attack.t1059.004

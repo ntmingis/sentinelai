@@ -1,0 +1,49 @@
+# file: dev_shm_exec.yml
+title: Thực thi code từ /dev/shm
+id: 7b2f9e4a-1d6c-4f8b-a3e5-9c0d2b7f1e68
+status: experimental
+description: |
+  Rule bắt hai trường hợp:
+  - binary được exec từ /dev/shm hoặc /run/shm (tmpfs, mất khi container dừng);
+  - shell/interpreter/ld.so chạy file nằm trong /dev/shm. Cách này vượt được mount
+    noexec, ví dụ "/lib64/ld-linux-x86-64.so.2 /dev/shm/x" hoặc "python3 /dev/shm/a.py".
+  Giả định:
+  - auditd ghi execve/execveat trên x86_64 (59/322). Bản ghi PATH của execve chứa file
+    được exec.
+  - Docker mặc định mount /dev/shm với noexec, nên exec trực tiếp thường thất bại; dạng
+    gọi qua interpreter/ld.so vẫn được phủ.
+  - Không workload hợp lệ nào chạy code từ /dev/shm.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1027/011/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1027.011
+  - attack.t1620
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_shm_bin:
+    - exe|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+    - paths|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+    - argv0|startswith:
+        - '/dev/shm/'
+        - '/run/shm/'
+  sel_shm_script:
+    cmdline|re: '^(\S*/)?(busybox\s+)?(python[0-9.]*|perl[0-9.]*|ruby[0-9.]*|php[0-9.]*|node|nodejs|lua[0-9.]*|(ba|da|z|k|a|mk)?sh|ld-(linux|musl)\S*)(\s+-\S+)*\s+/(dev|run)/shm/\S+'
+  condition: sel_exec and (sel_shm_bin or sel_shm_script)
+falsepositives:
+  - Bộ cài đặt hoặc test framework tạm thời giải nén binary vào /dev/shm (hiếm)
+level: high

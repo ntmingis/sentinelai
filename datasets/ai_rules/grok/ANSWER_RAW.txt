@@ -1,0 +1,953 @@
+YAML# file: falco.yaml
+# Nạp sau falco_rules.yaml của Falco 0.45 (driver modern_ebpf).
+# Giả định chung: macro container là container.id != host (Docker chạy qua containerd vẫn khớp; host bị loại);
+# spawned_process là evt.type in (execve, execveat), không lọc evt.dir vì engine mặc định chỉ có sự kiện exit;
+# dùng sẵn shell_procs, shell_binaries, open_write, never_true. Không loại trusted_images — image tin cậy vẫn có thể bị RCE.
+# Mỗi rule có macro *_exception mặc định never_true để vận hành override bằng file nạp sau, không sửa condition.
+
+- list: container_fileless_downloader_binaries
+  items: [curl, wget, fetch, base64, openssl, nc, ncat, netcat, socat]
+
+- list: container_fileless_memfd_runtime_binaries
+  items: [runc, containerd, containerd-shim, systemd, systemd-udevd]
+
+- macro: container_fileless_interpreter
+  condition: >
+    ((proc.name startswith "python" or proc.name startswith "perl" or
+      proc.name startswith "ruby" or proc.name startswith "php" or
+      proc.name startswith "node" or proc.name startswith "lua") and
+     not proc.name startswith "php-fpm" and
+     not proc.name startswith "node_exporter")
+
+- macro: container_fileless_shell_or_interpreter
+  condition: (shell_procs or proc.name = busybox or container_fileless_interpreter)
+
+- macro: container_fileless_memfd_exec
+  condition: (proc.is_exe_from_memfd=true or proc.exe contains "memfd:" or proc.exepath contains "memfd:")
+
+- macro: container_fileless_runc_memfd
+  condition: >
+    (proc.name = runc or proc.exe contains "runc_cloned" or
+     proc.exepath contains "runc_cloned" or proc.cmdline contains "runc_cloned")
+
+- macro: container_fileless_memfd_create_exception
+  condition: (never_true)
+
+- macro: container_fileless_memfd_exec_exception
+  condition: (never_true)
+
+- macro: container_fileless_proc_fd_exception
+  condition: (never_true)
+
+- macro: container_fileless_shm_exception
+  condition: (never_true)
+
+- macro: container_fileless_ldpreload_exception
+  condition: (never_true)
+
+- macro: container_fileless_pipe_exception
+  condition: (never_true)
+
+- macro: container_fileless_inline_exception
+  condition: (never_true)
+
+- macro: container_fileless_stdin_exception
+  condition: (never_true)
+
+- macro: container_fileless_proc_fd
+  condition: >
+    (proc.exe startswith "/proc/self/fd/" or
+     proc.exe startswith "/proc/thread-self/fd/" or
+     proc.exepath startswith "/proc/self/fd/" or
+     proc.exepath startswith "/proc/thread-self/fd/" or
+     evt.arg.exe startswith "/proc/self/fd/" or
+     evt.arg.exe startswith "/proc/thread-self/fd/" or
+     (proc.exe startswith "/proc/" and proc.exe contains "/fd/") or
+     (proc.exepath startswith "/proc/" and proc.exepath contains "/fd/") or
+     (evt.arg.exe startswith "/proc/" and evt.arg.exe contains "/fd/"))
+
+- macro: container_fileless_shm_exec
+  condition: >
+    (proc.exe startswith "/dev/shm/" or proc.exe startswith "/run/shm/" or
+     proc.exepath startswith "/dev/shm/" or proc.exepath startswith "/run/shm/" or
+     ((proc.cwd = "/dev/shm" or proc.cwd startswith "/dev/shm/") and
+      (proc.exe startswith "./" or proc.args startswith "./")) or
+     ((proc.cwd = "/run/shm" or proc.cwd startswith "/run/shm/") and
+      (proc.exe startswith "./" or proc.args startswith "./")))
+
+- macro: container_fileless_suspicious_payload
+  condition: >
+    (proc.args contains "/dev/tcp" or proc.args contains "/dev/udp" or
+     proc.args contains "/dev/shm" or proc.args contains "/run/shm" or
+     proc.args contains "/proc/self/fd" or proc.args contains "/proc/thread-self/fd" or
+     proc.args contains "memfd" or proc.args contains "base64" or
+     proc.args contains "LD_PRELOAD" or proc.args contains "urllib" or
+     proc.args contains "urlopen" or proc.args contains "pty.spawn" or
+     proc.args contains "/inet/tcp" or proc.args contains "fsockopen" or
+     proc.args contains "os.system" or proc.args contains "subprocess" or
+     proc.args contains "fromhex" or proc.args contains "exec(" or
+     proc.args contains "eval(" or proc.args contains "bash -i" or
+     proc.args contains "sh -i" or
+     proc.cmdline contains "/dev/tcp" or proc.cmdline contains "/dev/udp" or
+     proc.cmdline contains "/dev/shm/" or proc.cmdline contains "/run/shm/" or
+     proc.cmdline contains "/proc/self/fd" or proc.cmdline contains "base64" or
+     proc.cmdline contains "LD_PRELOAD" or proc.cmdline contains "memfd")
+
+- macro: container_fileless_inline_flag
+  condition: >
+    (proc.args startswith "-c" or proc.args contains " -c" or proc.cmdline contains " -c" or
+     proc.args startswith "-e" or proc.args contains " -e" or proc.cmdline contains " -e" or
+     proc.args contains "--eval" or proc.cmdline contains "--eval" or
+     ((proc.name startswith "php" and not proc.name startswith "php-fpm") and
+      (proc.args startswith "-r" or proc.args contains " -r" or proc.cmdline contains " -r")))
+
+- macro: container_fileless_fetch_token
+  condition: >
+    (proc.cmdline contains "curl" or proc.pcmdline contains "curl" or
+     proc.cmdline contains "wget" or proc.pcmdline contains "wget" or
+     proc.cmdline contains "base64" or proc.pcmdline contains "base64" or
+     proc.cmdline contains "/dev/tcp" or proc.pcmdline contains "/dev/tcp" or
+     proc.cmdline contains "/dev/udp" or proc.pcmdline contains "/dev/udp" or
+     proc.cmdline contains "openssl" or proc.pcmdline contains "openssl" or
+     proc.cmdline contains "fetch " or proc.pcmdline contains "fetch ")
+
+- macro: container_fileless_pipe_token
+  condition: >
+    (proc.cmdline contains "| bash" or proc.pcmdline contains "| bash" or
+     proc.cmdline contains "|bash" or proc.pcmdline contains "|bash" or
+     proc.cmdline contains "| /bin/bash" or proc.pcmdline contains "| /bin/bash" or
+     proc.cmdline contains "|/bin/bash" or proc.pcmdline contains "|/bin/bash" or
+     proc.cmdline contains "| /usr/bin/bash" or proc.cmdline contains "|/usr/bin/bash" or
+     proc.cmdline contains "| sh " or proc.pcmdline contains "| sh " or
+     proc.cmdline contains "|sh " or proc.pcmdline contains "|sh " or
+     proc.cmdline contains "| /bin/sh" or proc.pcmdline contains "| /bin/sh" or
+     proc.cmdline contains "|/bin/sh" or proc.pcmdline contains "|/bin/sh" or
+     proc.cmdline contains "| /usr/bin/sh" or proc.cmdline contains "|/usr/bin/sh" or
+     proc.cmdline endswith "| sh" or proc.pcmdline endswith "| sh" or
+     proc.cmdline endswith "|sh" or proc.pcmdline endswith "|sh" or
+     proc.cmdline endswith "| bash" or proc.pcmdline endswith "| bash" or
+     proc.cmdline endswith "|bash" or proc.pcmdline endswith "|bash" or
+     proc.cmdline contains "| sh'" or proc.cmdline contains "|sh'" or
+     proc.cmdline contains "| dash" or proc.cmdline contains "|dash" or
+     proc.cmdline contains "| /bin/dash" or proc.cmdline contains "| ash " or
+     proc.cmdline contains "|ash " or proc.cmdline endswith "| ash" or
+     proc.cmdline endswith "|ash" or proc.cmdline contains "| zsh" or
+     proc.cmdline contains "|zsh" or proc.cmdline contains "| ksh" or
+     proc.cmdline contains "| python" or proc.cmdline contains "|python" or
+     proc.cmdline contains "| perl" or proc.cmdline contains "|perl" or
+     proc.cmdline contains "| ruby" or proc.cmdline contains "| php" or
+     proc.cmdline contains "| node" or proc.cmdline contains "| busybox sh" or
+     proc.cmdline contains "| busybox ash" or
+     proc.pcmdline contains "| sh'" or proc.pcmdline contains "|sh'" or
+     proc.pcmdline contains "| dash" or proc.pcmdline contains "| python" or
+     proc.pcmdline contains "| busybox sh")
+
+- macro: container_fileless_ldpreload_suspicious
+  condition: >
+    ((proc.env icontains "LD_PRELOAD=" or evt.arg.env icontains "LD_PRELOAD=" or
+      proc.cmdline icontains "LD_PRELOAD=") and
+     (proc.env icontains "LD_PRELOAD=/dev/shm" or proc.env icontains "LD_PRELOAD=/tmp" or
+      proc.env icontains "LD_PRELOAD=/var/tmp" or proc.env icontains "LD_PRELOAD=/run/" or
+      proc.env icontains "LD_PRELOAD=/proc" or proc.env icontains "LD_PRELOAD=/home" or
+      proc.env icontains "LD_PRELOAD=/var/run" or proc.env icontains "LD_PRELOAD=." or
+      proc.env icontains "LD_PRELOAD=memfd" or
+      evt.arg.env icontains "LD_PRELOAD=/dev/shm" or evt.arg.env icontains "LD_PRELOAD=/tmp" or
+      evt.arg.env icontains "LD_PRELOAD=/var/tmp" or evt.arg.env icontains "LD_PRELOAD=/run/" or
+      evt.arg.env icontains "LD_PRELOAD=/proc" or evt.arg.env icontains "LD_PRELOAD=/home" or
+      evt.arg.env icontains "LD_PRELOAD=/var/run" or evt.arg.env icontains "LD_PRELOAD=." or
+      evt.arg.env icontains "LD_PRELOAD=memfd" or
+      proc.cmdline icontains "LD_PRELOAD=/dev/shm" or proc.cmdline icontains "LD_PRELOAD=/tmp" or
+      proc.cmdline icontains "LD_PRELOAD=/var/tmp" or proc.cmdline icontains "LD_PRELOAD=/run/" or
+      proc.cmdline icontains "LD_PRELOAD=/proc" or proc.cmdline icontains "LD_PRELOAD=/home" or
+      proc.cmdline icontains "LD_PRELOAD=/var/run" or proc.cmdline icontains "LD_PRELOAD=." or
+      proc.cmdline icontains "LD_PRELOAD=memfd"))
+
+- rule: Container memfd_create by shell interpreter or downloader
+  desc: >
+    Syscall memfd_create trong container khi caller là shell, busybox, interpreter (python, perl, ruby, php, node, lua, kể cả hậu tố phiên bản) hoặc trình tải (curl, wget, base64, openssl, nc, ncat, netcat, socat). Giả định: Falco 0.45 modern_ebpf phát sự kiện exit evt.type=memfd_create (mặc định bật) với evt.arg.name; macro container đã có vì file nạp sau falco_rules.yaml. Không dùng known_memfd_execution_processes vì macro đó loại cả tiến trình con của runc. Ngoại lệ: proc.name thuộc runc, containerd, containerd-shim, systemd, systemd-udevd, hoặc evt.arg.name chứa runc_cloned; thêm container_fileless_memfd_create_exception (mặc định never_true). Cố ý bỏ qua memfd_create từ JVM hoặc Chromium nếu comm không nằm trong nhóm actor — khoảng trống để tránh nuốt cảnh báo từ shell. Không tương quan được memfd_create với execve sau đó trong một rule.
+  condition: >
+    evt.type = memfd_create and
+    container and
+    (container_fileless_shell_or_interpreter or
+     proc.name in (container_fileless_downloader_binaries) or
+     proc.pname in (container_fileless_downloader_binaries)) and
+    not proc.name in (container_fileless_memfd_runtime_binaries) and
+    not evt.arg.name contains "runc_cloned" and
+    not container_fileless_memfd_create_exception
+  output: >
+    Fileless memfd_create in container
+    (user=%user.name uid=%user.uid command=%proc.cmdline parent=%proc.pname
+    memfd_name=%evt.arg.name container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: WARNING
+  tags: [container, process, mitre_defense_evasion, T1620]
+
+- rule: Container fileless execution via memfd
+  desc: >
+    Thực thi binary từ memfd trong container (proc.is_exe_from_memfd hoặc đường dẫn chứa memfd:). Giả định: driver modern_ebpf có proc.is_exe_from_memfd và proc.exepath; spawned_process là macro mặc định, không kèm evt.dir. Ngoại lệ tối thiểu: proc.name=runc hoặc exe, exepath, cmdline chứa runc_cloned (bản sao hợp lệ của runc), cộng container_fileless_memfd_exec_exception (never_true). Không loại theo proc.pname=runc để không bỏ sót payload do runc exec lúc tạo container. Host không nằm trong phạm vi vì điều kiện container.
+  condition: >
+    spawned_process and
+    container and
+    container_fileless_memfd_exec and
+    not container_fileless_runc_memfd and
+    not container_fileless_memfd_exec_exception
+  output: >
+    Fileless memfd exec in container
+    (user=%user.name uid=%user.uid proc=%proc.name exe=%proc.exepath parent=%proc.pname
+    command=%proc.cmdline container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: CRITICAL
+  tags: [container, process, mitre_defense_evasion, T1620]
+
+- rule: Container execution via proc fd
+  desc: >
+    Thực thi qua /proc/self/fd, /proc/thread-self/fd hoặc /proc/<pid>/fd (fexecve, execveat, interpreter đọc script từ fd) trong container. Giả định: evt.arg.exe hoặc proc.exe/proc.exepath giữ path người dùng truyền hoặc path đã giải; không dùng evt.arg.filename vì execveat có thể không có tham số đó, và spawned_process gồm cả execve lẫn execveat. Không khớp /proc/self/exe (runc và JVM re-exec hợp lệ) vì thiếu chuỗi /fd/. Nhánh cmdline/args chỉ áp dụng cho shell, busybox hoặc interpreter để tránh ls/cat. Vẫn có thể khớp sh -c 'ls /proc/self/fd/3' — chấp nhận, vì không tách được argv. Ngoại lệ: container_fileless_proc_fd_exception (never_true).
+  condition: >
+    spawned_process and
+    container and
+    (container_fileless_proc_fd or
+     (container_fileless_shell_or_interpreter and
+      (proc.args contains "/proc/self/fd/" or proc.args contains "/proc/thread-self/fd/" or
+       proc.cmdline contains "/proc/self/fd/" or proc.cmdline contains "/proc/thread-self/fd/" or
+       (proc.cmdline contains "/proc/" and proc.cmdline contains "/fd/") or
+       (proc.args contains "/proc/" and proc.args contains "/fd/")))) and
+    not container_fileless_proc_fd_exception
+  output: >
+    Fileless exec via /proc fd in container
+    (user=%user.name proc=%proc.name exe=%proc.exepath arg_exe=%evt.arg.exe parent=%proc.pname
+    command=%proc.cmdline container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: CRITICAL
+  tags: [container, process, mitre_defense_evasion, T1620]
+
+- rule: Container execution from dev shm
+  desc: >
+    Thực thi binary hoặc script từ /dev/shm hoặc /run/shm trong container. Giả định: Docker để tmpfs shm ở /dev/shm và mặc định không noexec; nếu bật noexec, attacker vẫn chạy script bằng interpreter và nhánh proc.args/proc.cmdline bắt được. Nhánh script chỉ dành cho shell, busybox, interpreter (tránh ls/cat /dev/shm/file). Ngoại lệ: container_fileless_shm_exception (never_true). Không loại image tin cậy.
+  condition: >
+    spawned_process and
+    container and
+    (container_fileless_shm_exec or
+     (container_fileless_shell_or_interpreter and
+      (proc.args contains "/dev/shm/" or proc.args contains "/run/shm/" or
+       proc.cmdline contains "/dev/shm/" or proc.cmdline contains "/run/shm/"))) and
+    not container_fileless_shm_exception
+  output: >
+    Execution from /dev/shm in container
+    (user=%user.name proc=%proc.name exe=%proc.exepath cwd=%proc.cwd parent=%proc.pname
+    command=%proc.cmdline container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: WARNING
+  tags: [container, process, mitre_execution, T1059.004, T1620]
+
+- rule: Container fileless LD_PRELOAD
+  desc: >
+    LD_PRELOAD trỏ tới đường dẫn fileless, hoặc ghi /etc/ld.so.preload, trong container. Giả định: modern_ebpf điền proc.env và evt.arg.env trên execve exit; nếu tắt thu thập env thì chỉ còn nhánh cmdline và open_write. Cố ý bỏ qua LD_PRELOAD trong /lib, /usr/lib, /usr/local/lib (jemalloc, agent APM). Không dùng proc.env[LD_PRELOAD] vì không giả định cú pháp index có trên 0.45. Khớp tiền tố /dev/shm, /tmp, /var/tmp, /run/, /proc, /home, /var/run, giá trị bắt đầu bằng dấu chấm (./ hoặc .hidden), hoặc memfd. LD_PRELOAD=evil.so không dấu chấm bị bỏ sót. open_write bắt ghi file; ld.so mở đọc không khớp vì không phải open_write. Ngoại lệ: container_fileless_ldpreload_exception (never_true).
+  condition: >
+    container and
+    ((spawned_process and
+      (container_fileless_ldpreload_suspicious or
+       (proc.cmdline contains "ld.so.preload" and
+        (proc.cmdline contains ">" or proc.cmdline contains "tee" or
+         proc.cmdline contains "cp " or proc.cmdline contains "mv " or
+         proc.cmdline contains "dd " or proc.name = tee)))) or
+     (open_write and
+      (fd.name = "/etc/ld.so.preload" or fd.name endswith "/ld.so.preload"))) and
+    not container_fileless_ldpreload_exception
+  output: >
+    Fileless LD_PRELOAD in container
+    (user=%user.name proc=%proc.name exe=%proc.exepath parent=%proc.pname
+    command=%proc.cmdline file=%fd.name env=%proc.env container_id=%container.id
+    container_name=%container.name image=%container.image.repository)
+  priority: CRITICAL
+  tags: [container, process, file, mitre_persistence, mitre_privilege_escalation, T1574.006]
+
+- rule: Container pipe download into shell
+  desc: >
+    Tải payload rồi đẩy vào shell hoặc interpreter (curl|bash, wget|sh, base64 -d|sh, curl|python) trong container. Giả định: chuỗi pipeline nằm trên proc.cmdline hoặc proc.pcmdline (dạng sh -c, entrypoint Docker, hoặc cha vừa exec với đủ cmdline). Pipe từ shell tương tác mà không exec lại — cmdline cha chỉ là bash — không thấy trong một sự kiện; đó là khoảng trống đã biết. Nhánh bổ sung: shell có parent là curl, wget, fetch, base64, openssl, nc, ncat, netcat hoặc socat. Không đưa python hay busybox vào danh sách parent vì quá ồn. Không coi '|sh' là chuỗi con trần để tránh '|shutdown'. Ngoại lệ: container_fileless_pipe_exception (never_true). Trình cài hợp lệ kiểu curl|bash (rustup, nvm) sẽ khớp — đúng chủ đích, không loại theo domain.
+  condition: >
+    spawned_process and
+    container and
+    ((container_fileless_fetch_token and container_fileless_pipe_token) or
+     (shell_procs and proc.pname in (container_fileless_downloader_binaries))) and
+    not container_fileless_pipe_exception
+  output: >
+    Pipe-to-shell in container
+    (user=%user.name proc=%proc.name parent=%proc.pname pcmdline=%proc.pcmdline
+    command=%proc.cmdline container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: CRITICAL
+  tags: [container, process, mitre_execution, T1059.004, T1105]
+
+- rule: Container interpreter inline code
+  desc: >
+    Interpreter chạy mã nội tuyến, hoặc shell -c/-s kèm chỉ báo fileless, trong container. Giả định: python, perl, ruby, php, node, lua (comm bắt đầu bằng tên đó, trừ php-fpm và node_exporter) với -c, -e, --eval, hoặc php -r là đủ để cảnh báo, vì ít gặp trong entrypoint hơn sh -c. Shell và busybox chỉ cảnh báo khi -c hoặc -s đi kèm chỉ báo /dev/tcp, /dev/udp, /dev/shm, /proc/self/fd, memfd, base64, LD_PRELOAD, urllib, os.system, subprocess, exec( hoặc eval(. sh -c của healthcheck không có các chuỗi đó thì không khớp. Cố ý không bắt mọi sh -c. Ngoại lệ: container_fileless_inline_exception (never_true) để vận hành loại image CI nếu python -c là bình thường.
+  condition: >
+    spawned_process and
+    container and
+    ((container_fileless_interpreter and container_fileless_inline_flag) or
+     ((shell_procs or proc.name = busybox) and
+      (proc.args startswith "-c" or proc.args contains " -c" or proc.cmdline contains " -c" or
+       proc.args startswith "-s" or proc.cmdline contains " -s") and
+      container_fileless_suspicious_payload)) and
+    not container_fileless_inline_exception
+  output: >
+    Inline interpreter or suspicious shell -c in container
+    (user=%user.name proc=%proc.name parent=%proc.pname command=%proc.cmdline
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: WARNING
+  tags: [container, process, mitre_execution, T1059.004, T1059.006]
+
+- rule: Container interpreter stdin code
+  desc: >
+    Interpreter đọc mã nguồn từ stdin (python -, perl -, ruby -, php -, node -, lua -) trong container. Giả định: proc.args = '-' hoặc cmdline/args kết thúc bằng ' -' nghĩa là argv có dấu gạch đứng riêng (quy ước stdin của interpreter). Không áp dụng cho shell trần (rất ồn) và không coi python -s là stdin (python -s tắt user site). bash -s nằm ở rule nội tuyến và pipe, không nằm ở đây. FP đã biết: CLI hợp lệ truyền '-' làm tham số cuối (python script.py -). Ngoại lệ: php-fpm và node_exporter bị loại qua macro interpreter; container_fileless_stdin_exception mặc định never_true.
+  condition: >
+    spawned_process and
+    container and
+    container_fileless_interpreter and
+    (proc.args = "-" or proc.args endswith " -" or proc.cmdline endswith " -" or
+     proc.cmdline endswith " - ") and
+    not container_fileless_stdin_exception
+  output: >
+    Interpreter reading code from stdin in container
+    (user=%user.name proc=%proc.name parent=%proc.pname command=%proc.cmdline
+    container_id=%container.id container_name=%container.name
+    image=%container.image.repository)
+  priority: WARNING
+  tags: [container, process, mitre_execution, T1059.004, T1059.006]
+YAML# file: memfd_create.yml
+title: Container-oriented memfd_create from shell, interpreter, or downloader
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000001
+status: experimental
+description: >
+  Phát hiện syscall memfd_create do shell, busybox, interpreter hoặc trình tải gọi —
+  bước cấp phát file ẩn danh trước khi thực thi fileless.
+  Giả định schema: syscall là tên (memfd_create), không phải số; cmdline là argv đã ghép bằng
+  khoảng trắng, gồm argv0; exe là đường dẫn binary; comm là tên tiến trình (tối đa 15 ký tự);
+  paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh
+  theo container; rule cố ý không lọc container.
+  Giả định riêng: không cảnh báo mọi memfd_create (JVM, Chrome rất ồn); chỉ khớp khi comm là
+  shell, busybox, curl, wget, base64, openssl, nc, ncat, netcat, socat, hoặc comm bắt đầu bằng
+  python, perl, ruby, php, node, lua. Khoảng trống có chủ đích: stager đặt tên java, nginx hoặc php-fpm.
+  Ngoại lệ: comm hoặc exe thuộc runc, containerd, containerd-shim, systemd, systemd-udevd;
+  loại php-fpm và node_exporter vì trùng tiền tố php/node.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: memfd_create
+  selection_actor_comm:
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+      - curl
+      - wget
+      - base64
+      - openssl
+      - nc
+      - ncat
+      - netcat
+      - socat
+  selection_actor_prefix:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  filter_runtime_comm:
+    comm:
+      - runc
+      - containerd
+      - containerd-shim
+      - systemd
+      - systemd-udevd
+  filter_runtime_exe:
+    exe|endswith:
+      - /runc
+      - /containerd
+      - /containerd-shim
+      - /containerd-shim-runc-v1
+      - /containerd-shim-runc-v2
+      - /systemd
+      - /systemd-udevd
+  condition: selection_syscall and (selection_actor_comm or selection_actor_prefix) and not filter_helper and not filter_runtime_comm and not filter_runtime_exe
+falsepositives:
+  - Shell hợp lệ gọi memfd_create (hiếm).
+level: high
+tags:
+  - attack.t1620
+YAML# file: memfd_exec.yml
+title: Execution of a binary backed by memfd
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000002
+status: experimental
+description: >
+  Phát hiện thực thi ELF từ memfd (đường dẫn dạng memfd: hoặc /memfd:), kỹ thuật fileless sau memfd_create hoặc fexecve.
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH (chuỗi hoặc mảng); argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh
+  theo container; rule cố ý không lọc container.
+  Giả định riêng: chỉ dùng exe, paths và argv0. Không dùng cmdline vì echo hoặc grep có chữ memfd: sẽ dương tính giả.
+  Ngoại lệ tối thiểu: loại bản sao hợp lệ của runc khi exe, paths, argv0 hoặc cmdline chứa runc_cloned.
+  Không loại mọi tiến trình có cha là runc — payload do runc exec vẫn phải khớp.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe:
+    exe|contains: "memfd:"
+  selection_paths:
+    paths|contains: "memfd:"
+  selection_argv0:
+    argv0|contains: "memfd:"
+  filter_runc_exe:
+    exe|contains: runc_cloned
+  filter_runc_paths:
+    paths|contains: runc_cloned
+  filter_runc_argv:
+    argv0|contains: runc_cloned
+  filter_runc_cmd:
+    cmdline|contains: runc_cloned
+  condition: (selection_exe or selection_paths or selection_argv0) and not 1 of filter_runc_*
+falsepositives:
+  - Runtime tự nhân bản qua memfd với tên khác runc_cloned.
+level: critical
+tags:
+  - attack.t1620
+YAML# file: proc_fd_exec.yml
+title: Execution via /proc/self/fd or /proc/pid/fd
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000003
+status: experimental
+description: >
+  Phát hiện thực thi fileless qua /proc/self/fd, /proc/thread-self/fd hoặc /proc/<pid>/fd
+  (fexecve, execveat, hoặc interpreter nhận script từ fd).
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh theo container.
+  Giả định riêng: không dùng regex; PID số được bắt bằng modifier contains|all trên cả /proc/ và /fd/ (có dấu gạch sau fd).
+  /proc/self/exe không chứa /fd/ nên không khớp (re-exec hợp lệ của runc hoặc JVM).
+  Nhánh cmdline chỉ áp dụng cho shell, busybox hoặc interpreter để khỏi khớp ls hay cat.
+  Vẫn có thể khớp sh -c 'ls /proc/self/fd/3' vì không tách được argv — chấp nhận.
+  Ngoại lệ: nhánh paths loại comm chỉ đọc (ls, cat, stat, find, grep, head, tail). Binary nằm trên fd vẫn khớp qua exe
+  hoặc argv0 dù comm trùng tên các lệnh đó. Loại php-fpm và node_exporter khỏi nhánh interpreter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe_self:
+    exe|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_exe_pid:
+    exe|contains|all:
+      - /proc/
+      - /fd/
+  selection_argv_self:
+    argv0|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_argv_pid:
+    argv0|contains|all:
+      - /proc/
+      - /fd/
+  selection_paths_self:
+    syscall:
+      - execve
+      - execveat
+    paths|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_paths_pid:
+    syscall:
+      - execve
+      - execveat
+    paths|contains|all:
+      - /proc/
+      - /fd/
+  selection_script_shell:
+    cmdline|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_shell_pid:
+    cmdline|contains|all:
+      - /proc/
+      - /fd/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_interp:
+    cmdline|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_script_interp_pid:
+    cmdline|contains|all:
+      - /proc/
+      - /fd/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_readonly:
+    comm:
+      - ls
+      - cat
+      - stat
+      - find
+      - grep
+      - head
+      - tail
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_exe_self or selection_exe_pid or selection_argv_self or selection_argv_pid or ((selection_paths_self or selection_paths_pid) and not filter_readonly) or selection_script_shell or selection_script_shell_pid or ((selection_script_interp or selection_script_interp_pid) and not filter_helper)
+falsepositives:
+  - Shell -c liệt kê /proc/self/fd/<số> (ls hoặc cat nằm trong chuỗi -c).
+level: high
+tags:
+  - attack.t1620
+YAML# file: dev_shm_exec.yml
+title: Execution from /dev/shm or /run/shm
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000004
+status: experimental
+description: >
+  Phát hiện thực thi binary hoặc script từ /dev/shm hoặc /run/shm (tmpfs, thường không noexec trong Docker).
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh theo container.
+  Giả định riêng: exe hoặc argv0 bắt đầu bằng /dev/shm/ hoặc /run/shm/ là thực thi trực tiếp. Script do shell, busybox
+  hoặc interpreter mở (python /dev/shm/a.py, sh /dev/shm/a.sh) nằm trên cmdline; ls/cat không khớp vì comm không thuộc nhóm đó.
+  Nếu Docker mount shm với noexec, attacker vẫn chạy script qua interpreter — nhánh cmdline phủ trường hợp này.
+  Ngoại lệ: nhánh paths yêu cầu syscall execve/execveat và loại comm chỉ đọc (ls, cat, stat, find, grep, head, tail),
+  vì paths có thể lẫn đối số. Loại php-fpm và node_exporter khỏi nhánh interpreter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe:
+    exe|startswith:
+      - /dev/shm/
+      - /run/shm/
+  selection_argv0:
+    argv0|startswith:
+      - /dev/shm/
+      - /run/shm/
+  selection_paths:
+    syscall:
+      - execve
+      - execveat
+    paths|contains:
+      - /dev/shm/
+      - /run/shm/
+  selection_script_shell:
+    cmdline|contains:
+      - /dev/shm/
+      - /run/shm/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_interp:
+    cmdline|contains:
+      - /dev/shm/
+      - /run/shm/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_readonly:
+    comm:
+      - ls
+      - cat
+      - stat
+      - find
+      - grep
+      - head
+      - tail
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_exe or selection_argv0 or (selection_paths and not filter_readonly) or selection_script_shell or (selection_script_interp and not filter_helper)
+falsepositives:
+  - Ứng dụng hợp lệ thực thi helper từ /dev/shm (ít gặp trong image tối giản).
+level: high
+tags:
+  - attack.t1059.004
+  - attack.t1620
+YAML# file: ld_preload_fileless.yml
+title: Fileless LD_PRELOAD or ld.so.preload write
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000005
+status: experimental
+description: >
+  Phát hiện LD_PRELOAD trỏ tới đường dẫn fileless, hoặc ghi /etc/ld.so.preload.
+  Giả định schema: syscall là tên (open, openat, openat2, execve, execveat), không phải số; cmdline là argv đã ghép
+  bằng khoảng trắng, gồm argv0; exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH;
+  argv0 là đối số đầu; audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker
+  hoặc được triage khoanh theo container.
+  Giả định riêng: schema không có environ. LD_PRELOAD chỉ thấy khi nằm trên cmdline (gán trước lệnh hoặc env LD_PRELOAD=).
+  export rồi exec một lệnh sạch là khoảng trống đã biết. Cố ý không báo LD_PRELOAD nằm trong /lib, /usr/lib hoặc
+  /usr/local/lib (jemalloc, agent APM). Khớp tiền tố /dev/shm, /tmp, /var/tmp, /run/, /proc, /home, /var/run,
+  giá trị bắt đầu bằng dấu chấm, hoặc memfd. LD_PRELOAD=evil.so (tương đối, không có ./) bị bỏ sót.
+  Không khớp mọi bản ghi paths của /etc/ld.so.preload vì ld.so mở đọc file này rất ồn và schema không có cờ read/write;
+  chỉ khớp cmdline có dấu hiệu ghi (>, tee, cp, mv, dd). Mở file .so từ /dev/shm hoặc /proc được coi là preload fileless.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_preload:
+    cmdline|contains:
+      - LD_PRELOAD=/dev/shm
+      - LD_PRELOAD=/tmp
+      - LD_PRELOAD=/var/tmp
+      - LD_PRELOAD=/run/
+      - LD_PRELOAD=/proc
+      - LD_PRELOAD=/home
+      - LD_PRELOAD=/var/run
+      - LD_PRELOAD=.
+      - LD_PRELOAD=memfd
+  selection_redirect:
+    cmdline|contains|all:
+      - ld.so.preload
+      - ">"
+  selection_tee:
+    cmdline|contains|all:
+      - ld.so.preload
+      - tee
+  selection_cp:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "cp "
+  selection_mv:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "mv "
+  selection_dd:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "dd "
+  selection_so_shm:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - execve
+      - execveat
+    paths|contains|all:
+      - /dev/shm/
+      - .so
+  selection_so_proc:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - execve
+      - execveat
+    paths|contains|all:
+      - /proc/
+      - .so
+  condition: 1 of selection_*
+falsepositives:
+  - LD_PRELOAD=./thư viện hợp lệ trong cây build, hoặc mở file .so thật sự nằm trên /dev/shm.
+level: high
+tags:
+  - attack.t1574.006
+YAML# file: pipe_to_shell.yml
+title: Download or decode piped into a shell or interpreter
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000006
+status: experimental
+description: >
+  Phát hiện tải hoặc giải mã rồi đẩy vào shell hoặc interpreter trên cùng một cmdline
+  (curl|bash, wget -qO- URL|sh, base64 -d|sh, curl|python, openssl|bash).
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: không có cmdline của tiến trình cha. Pipe tương tác mà shell không exec lại với đầy đủ chuỗi
+  pipeline sẽ không khớp — khoảng trống đã biết. Rule giả định payload kiểu exploit hoặc Docker ở dạng một cmdline
+  (sh -c hoặc entrypoint). Không dùng chuỗi con "|sh" trần để tránh "|shutdown"; chỉ nhận khoảng trắng, kết thúc
+  cmdline, nháy, dấu chấm phẩy, hoặc đường dẫn /bin/sh. Ngoại lệ: không loại domain cài đặt hợp lệ
+  (get.docker.com, rustup, nvm) vì cùng thủ thuật với tấn công.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1105/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_fetch:
+    cmdline|contains:
+      - curl
+      - wget
+      - base64
+      - /dev/tcp
+      - /dev/udp
+      - openssl
+      - "fetch "
+  selection_pipe:
+    cmdline|contains:
+      - "| bash"
+      - "|bash"
+      - "| /bin/bash"
+      - "|/bin/bash"
+      - "| /usr/bin/bash"
+      - "|/usr/bin/bash"
+      - "| sh "
+      - "|sh "
+      - "| /bin/sh"
+      - "|/bin/sh"
+      - "| /usr/bin/sh"
+      - "|/usr/bin/sh"
+      - "| sh'"
+      - "|sh'"
+      - '| sh"'
+      - '|sh"'
+      - "| sh;"
+      - "|sh;"
+      - "| dash"
+      - "|dash"
+      - "| /bin/dash"
+      - "| ash "
+      - "|ash "
+      - "| zsh"
+      - "|zsh"
+      - "| ksh"
+      - "| python"
+      - "|python"
+      - "| perl"
+      - "|perl"
+      - "| ruby"
+      - "| php"
+      - "| node"
+      - "| busybox sh"
+      - "| busybox ash"
+  selection_pipe_end:
+    cmdline|endswith:
+      - "| bash"
+      - "|bash"
+      - "| sh"
+      - "|sh"
+      - "| dash"
+      - "|dash"
+      - "| ash"
+      - "|ash"
+      - "| zsh"
+      - "|zsh"
+      - "| ksh"
+      - "| python"
+      - "|python"
+      - "| perl"
+      - "|perl"
+      - "| ruby"
+      - "| php"
+      - "| node"
+      - "| /bin/sh"
+      - "|/bin/sh"
+      - "| /bin/bash"
+      - "|/bin/bash"
+  condition: selection_fetch and (selection_pipe or selection_pipe_end)
+falsepositives:
+  - Script cài đặt chính thống dùng curl hoặc wget rồi pipe vào bash.
+level: high
+tags:
+  - attack.t1059.004
+  - attack.t1105
+YAML# file: interpreter_inline.yml
+title: Interpreter inline code or suspicious shell -c/-s
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000007
+status: experimental
+description: >
+  Phát hiện interpreter chạy mã nội tuyến, và shell -c hoặc -s chỉ khi kèm chỉ báo fileless hoặc mạng ngược.
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: mọi sh -c là quá ồn (ENTRYPOINT, healthcheck) nên shell và busybox chỉ khớp khi cmdline có
+  -c hoặc -s và một chỉ báo (/dev/tcp, /dev/udp, /dev/shm, /run/shm, /proc/self/fd, memfd, base64, LD_PRELOAD,
+  urllib, urlopen, pty.spawn, /inet/tcp, fsockopen, os.system, subprocess, fromhex, exec(, eval(, bash -i, sh -i).
+  python, perl, ruby, php, node, lua khớp với -c, -e hoặc --eval; riêng php thêm -r, không cần chỉ báo,
+  vì one-liner này ít hợp lệ hơn sh -c. Ngoại lệ: comm php-fpm và node_exporter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_interp_comm:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_flag:
+    cmdline|contains:
+      - " -c"
+      - " -e"
+      - " --eval"
+      - "--eval="
+  selection_php_r:
+    comm|startswith: php
+    cmdline|contains: " -r"
+  selection_shell:
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_shell_flag:
+    cmdline|contains:
+      - " -c"
+      - " -s"
+  selection_indicator:
+    cmdline|contains:
+      - /dev/tcp
+      - /dev/udp
+      - /dev/shm
+      - /run/shm
+      - /proc/self/fd
+      - /proc/thread-self/fd
+      - memfd
+      - base64
+      - LD_PRELOAD
+      - urllib
+      - urlopen
+      - pty.spawn
+      - /inet/tcp
+      - fsockopen
+      - os.system
+      - subprocess
+      - fromhex
+      - exec(
+      - eval(
+      - bash -i
+      - sh -i
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: ((selection_interp_comm and selection_flag) or selection_php_r or (selection_shell and selection_shell_flag and selection_indicator)) and not filter_helper
+falsepositives:
+  - Image CI hoặc entrypoint gọi python -c hoặc perl -e hợp lệ.
+level: medium
+tags:
+  - attack.t1059.004
+  - attack.t1059.006
+YAML# file: interpreter_stdin.yml
+title: Interpreter reads code from stdin
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000008
+status: experimental
+description: >
+  Phát hiện interpreter đọc mã từ stdin qua đối số "-" đứng riêng (python -, perl -, ruby -, php -, node -, lua -).
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: cmdline kết thúc bằng " -" hoặc " - " nghĩa là argv cuối là dấu gạch stdin, không phải cờ -c hay -e.
+  Không áp dụng cho shell trần và không coi python -s là stdin (đó là tắt user site của Python).
+  bash -s nằm ở rule pipe-to-shell và interpreter nội tuyến, vì -s trên shell quá phổ biến với bộ cài đặt.
+  Ngoại lệ: php-fpm và node_exporter. FP đã biết: CLI hợp lệ nhận "-" làm tham số cuối (python script.py -).
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_stdin:
+    cmdline|endswith:
+      - " -"
+      - " - "
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_comm and selection_stdin and not filter_helper
+falsepositives:
+  - Công cụ nhận "-" là tệp stdin hoặc tham số cuối, không phải thực thi mã.
+level: medium
+tags:
+  - attack.t1059.004
+  - attack.t1059.006

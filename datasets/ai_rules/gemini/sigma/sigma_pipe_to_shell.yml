@@ -1,0 +1,45 @@
+# file: sigma_pipe_to_shell.yml
+title: Linux Remote Payload Pipe-to-Shell Execution
+id: 6d82f0c5-1b4e-4a92-9c37-7e1a4b56f605
+status: experimental
+description: >
+  Phát hiện lệnh tải dữ liệu từ curl/wget và chuyển trực tiếp qua pipe vào trình thông dịch shell.
+  Giả định: Chuỗi pipe được gọi thông qua một tiến trình shell bao ngoài có đầy đủ tham số trong trường cmdline của auditd trên môi trường container.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_downloader:
+    cmdline|contains:
+      - 'curl '
+      - 'wget '
+      - 'fetch '
+  selection_shell_pipe:
+    cmdline|contains:
+      - '| sh'
+      - '| bash'
+      - '| ash'
+      - '| dash'
+      - '| zsh'
+      - '| /bin/sh'
+      - '| /bin/bash'
+      - '|/bin/sh'
+      - '|/bin/bash'
+  filter_main_pkg:
+    comm:
+      - apt-get
+      - apk
+      - yum
+      - dnf
+  condition: selection_syscall and selection_downloader and selection_shell_pipe and not filter_main_pkg
+falsepositives:
+  - Tác vụ cài đặt gói hoặc khởi tạo thủ công của quản trị viên
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.t1105

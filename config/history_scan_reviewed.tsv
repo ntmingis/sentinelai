@@ -1,0 +1,13 @@
+# D-181: reviewed history_scan hits (sentinelai/history_scan.py --reviewed). No values here: sha prefix, path, kinds, class, note.
+# Only synthetic test fixtures and verified false positives. Real identity data is NEVER listed (stays BLOCK for the owner).
+# sha	path	kinds	class	note
+33ca07e	tests/test_redact.py	email,home,ipv4,secret:aws_access_key,secret:bearer	synthetic	redaction fixtures (example domains, sample home dirs, RFC1918 + public resolver, AWS-doc-style key, dummy bearer)
+63470a9	tests/test_release_pkg.py	email	synthetic	example-domain mail fixture
+ab3b630	tests/test_llm_adapter.py	email	synthetic	example-domain mail fixture
+6da8779	tests/test_e10_spec.py	ipv4	synthetic	RFC1918 address in a rejected-variant fixture
+6b0059e	tests/test_identity_scan.py	email,ipv4	synthetic	public resolver + example-domain mail fixture (fixed at run time in 108aabb)
+9bb57a9	tests/test_e10_static.py	ipv4	synthetic	RFC1918 address fixture (fixed at run time in 108aabb)
+add17e0	datasets/attacker_behaviors/behaviors.yaml	term:member_name_part	false_positive	Vietnamese common word folds to a member name part (D-065 class), not a name
+ca7cd0a	campaigns/root_budget.sh	term:username	false_positive	shell variable name for minimum hours (MIN_H), not the login
+# D-202: rows may be keyed `blob:<id>` (content-bound, survive a squash); none needed at 89dfcbc+: the five fixture files
+# above were rewritten to build their synthetic values at run time, so HEAD has no hit left.

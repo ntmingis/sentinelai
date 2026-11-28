@@ -1,0 +1,28 @@
+run_id,falco_running,falco_ruleset,source
+e1_custom_20261021_003911_pilot,yes,custom (lab rules first),run name + results/ruleset_20261021_003909_custom_first
+e1_custom_20261021_004157_e4pilot,yes,custom (lab rules first),run name; ruleset_*custom_first in results/
+e1_custom_20261021_010337,yes,custom (lab rules first),run name + results/ruleset_20261021_010335_custom_first
+e1_custom_20261021_011709_e4,yes,custom (lab rules first),run name; ruleset_*custom_first in results/
+e1_custom_20261021_012554_dev,yes,custom (lab rules first),run name; ruleset_*custom_first in results/
+e1_custom_20261021_013127_all_t3,yes,custom (all rules),run name + results/ruleset_20261021_013125_custom_all
+e1_default_20261019_155740,yes,default,run name (no telemetry captured)
+e1_default_20261020_232621_pilot,yes,default,run name; ruleset_*default_first in results/
+e1_default_20261021_001604,yes,default,run name + results/ruleset_20261021_001602_default_first
+e1_default_20261021_002936_e4,yes,default,run name; ruleset_*default_first in results/
+e1_default_20261021_005859_dev,yes,default,run name + results/ruleset_20261021_005857_default_first
+e1_probe_20261020_235831_probe,yes,probe (all rules),run name + results/ruleset_20261020_235829_probe_all
+e2_custom_20261021_012710,yes,custom (lab rules first),run name; ruleset_*custom_first in results/
+e2_default_20261021_003829_pilot,yes,default,run name; ruleset_*default_first in results/
+e2_default_20261021_010013,yes,default,run name; ruleset_*default_first in results/
+e2supp_custom_20261022_110602,yes,custom (lab rules first),run name + results/ruleset_20261022_110600_custom_first
+e2supp_default_20261022_110425,yes,default,run name + results/ruleset_20261022_110423_default_first
+e1_default_20261104_194512_rc4_e6comm,yes,default + community incubating/sandbox (rule_matching=all),rc4/prereg/E6-dynamic_exec_plan_RC4.md:5-10
+e1_default_20261104_201220_rc4_e6commv1,yes,default + community incubating/sandbox + lab custom v1 (rule_matching=all),rc4/prereg/E6-dynamic_exec_plan_RC4.md:12 (c2 = c1 + rules/custom_rules.yaml v1 8811248c)
+e2_default_20261104_200837_rc4_e6comm,yes,default + community incubating/sandbox (rule_matching=all),rc4/prereg/E6-dynamic_exec_plan_RC4.md:5-10
+e2_default_20261104_203543_rc4_e6commv1,yes,default + community incubating/sandbox + lab custom v1 (rule_matching=all),rc4/prereg/E6-dynamic_exec_plan_RC4.md:12 (c2 = c1 + rules/custom_rules.yaml v1 8811248c)
+e1_default_20261104_204050_rc4_e9_apparmor_default,yes,default,rc4/prereg/E9_exec_plan_RC4.md:9
+e1_default_20261104_212706_rc4_e7_tetragon,no,none (Falco stopped),rc4/prereg/E7_exec_plan_RC4.md:4
+e1_default_20261104_215321_rc4_e7_tracee,no,none (Falco stopped),rc4/prereg/E7_exec_plan_RC4.md:4
+e8_default_20261104T135752Z,yes,default (rule_matching=all),rc4/prereg/E8_exec_plan_RC4.md:9 + rc4/runs_out/e8_default_20261104T135752Z/manifest.txt
+e8_v1_20261104T140643Z,yes,default + lab custom v1 (rule_matching=all),rc4/prereg/E8_exec_plan_RC4.md:9-10
+e8_defv1v2_20261104T141539Z,yes,default + lab custom v1 + candidate v2 (rule_matching=all),rc4/prereg/E8_exec_plan_RC4.md:10

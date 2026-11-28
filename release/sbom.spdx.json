@@ -1,0 +1,536 @@
+{
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "creationInfo": {
+  "created": "2026-11-12T00:41:30Z",
+  "creators": [
+   "Tool: sentinelai.sbom"
+  ]
+ },
+ "dataLicense": "CC0-1.0",
+ "documentDescribes": [
+  "SPDXRef-Package-sentinelai"
+ ],
+ "documentNamespace": "urn:sentinelai:sbom:1.0.1:9adb2b63b37a4e73",
+ "name": "sentinelai-1.0.1",
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-Package-sentinelai",
+   "downloadLocation": "NOASSERTION",
+   "filesAnalyzed": false,
+   "licenseComments": "project licence chosen by the owner (D-099); released data: CC-BY-4.0 (LICENSE-DATA)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "Apache-2.0",
+   "name": "sentinelai",
+   "versionInfo": "1.0.1"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-numpy",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/numpy@1.24.4",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "numpy",
+   "versionInfo": "1.24.4"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-scipy",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/scipy@1.10.1",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field: 'Copyright (c) 2001-2002 Enthought, Inc. 2003-2022, SciPy Dev'; classifiers: ['License :: OSI Approved :: BSD License'])",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "name": "scipy",
+   "versionInfo": "1.10.1"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-scikit-learn",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/scikit-learn@1.3.2",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field 'new BSD' normalised)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "scikit-learn",
+   "versionInfo": "1.3.2"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-joblib",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/joblib@1.3.2",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field 'BSD 3-Clause' normalised)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "joblib",
+   "versionInfo": "1.3.2"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-threadpoolctl",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/threadpoolctl@3.2.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "threadpoolctl",
+   "versionInfo": "3.2.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-pySigma",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/pysigma@1.5.1",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "LGPL-2.1-only",
+   "name": "pySigma",
+   "versionInfo": "1.5.1"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-pysigma-backend-splunk",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/pysigma-backend-splunk@2.1.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "LGPL-2.1-only",
+   "name": "pysigma-backend-splunk",
+   "versionInfo": "2.1.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-pySigma-backend-sqlite",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/pysigma-backend-sqlite@2.0.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "LGPL-3.0-only",
+   "name": "pySigma-backend-sqlite",
+   "versionInfo": "2.0.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-certifi",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/certifi@2026.10.23",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MPL-2.0",
+   "name": "certifi",
+   "versionInfo": "2026.10.23"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-charset-normalizer",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/charset-normalizer@3.5.2",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MIT",
+   "name": "charset-normalizer",
+   "versionInfo": "3.5.2"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-diskcache",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/diskcache@5.6.3",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field 'Apache 2.0' normalised)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "Apache-2.0",
+   "name": "diskcache",
+   "versionInfo": "5.6.3"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-diskcache-stubs",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/diskcache-stubs@5.6.3.6.20240818",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field: 'Apache License Version 2.0, January 2004 http://www.apache.o'; classifiers: ['License :: OSI Approved :: Apache Software License'])",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "name": "diskcache-stubs",
+   "versionInfo": "5.6.3.6.20240818"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-idna",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/idna@3.20",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "idna",
+   "versionInfo": "3.20"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-Jinja2",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/jinja2@3.1.6",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field: ''; classifiers: ['License :: OSI Approved :: BSD License'])",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION",
+   "name": "Jinja2",
+   "versionInfo": "3.1.6"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-jq",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/jq@1.13.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-2-Clause",
+   "name": "jq",
+   "versionInfo": "1.13.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-MarkupSafe",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/markupsafe@3.0.4",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "BSD-3-Clause",
+   "name": "MarkupSafe",
+   "versionInfo": "3.0.4"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-packaging",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/packaging@26.3",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "Apache-2.0 OR BSD-2-Clause",
+   "name": "packaging",
+   "versionInfo": "26.3"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-pyparsing",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/pyparsing@3.3.3",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MIT",
+   "name": "pyparsing",
+   "versionInfo": "3.3.3"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-PyYAML",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/pyyaml@6.0.3",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MIT",
+   "name": "PyYAML",
+   "versionInfo": "6.0.3"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-requests",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/requests@2.34.2",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License field)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "Apache-2.0",
+   "name": "requests",
+   "versionInfo": "2.34.2"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-types-PyYAML",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/types-pyyaml@6.0.12.20261111",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "Apache-2.0",
+   "name": "types-PyYAML",
+   "versionInfo": "6.0.12.20261111"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-typing-extensions",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/typing_extensions@4.16.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "PSF-2.0",
+   "name": "typing_extensions",
+   "versionInfo": "4.16.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-urllib3",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceLocator": "pkg:pypi/urllib3@2.8.0",
+     "referenceType": "purl"
+    }
+   ],
+   "filesAnalyzed": false,
+   "licenseComments": "from installed metadata (License-Expression)",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "MIT",
+   "name": "urllib3",
+   "versionInfo": "2.8.0"
+  }
+ ],
+ "relationships": [
+  {
+   "relatedSpdxElement": "SPDXRef-Package-numpy",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-scipy",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-scikit-learn",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-joblib",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-threadpoolctl",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-pySigma",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-pysigma-backend-splunk",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-pySigma-backend-sqlite",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-certifi",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-charset-normalizer",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-diskcache",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-diskcache-stubs",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-idna",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-Jinja2",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-jq",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-MarkupSafe",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-packaging",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-pyparsing",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-PyYAML",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-requests",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-types-PyYAML",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-typing-extensions",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  },
+  {
+   "relatedSpdxElement": "SPDXRef-Package-urllib3",
+   "relationshipType": "DEPENDS_ON",
+   "spdxElementId": "SPDXRef-Package-sentinelai"
+  }
+ ],
+ "spdxVersion": "SPDX-2.3"
+}

@@ -1,0 +1,19 @@
+title: Anchor Too Broad
+id: 7c1a3b52-0000-4000-8000-00000000a004
+status: experimental
+description: Negative anchor for criterion R5 - every execve matches, so the false-positive rate on benign windows is high.
+author: SentinelAI rule-audit demo anchor
+date: 2026-11-21
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+  condition: selection
+falsepositives:
+  - every ordinary process start
+level: low

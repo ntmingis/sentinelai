@@ -1,0 +1,5 @@
+macro,branch,field,status,evidence_ref,note
+known_memfd_execution_processes,1,proc.name,VERIFIED_NON_MATCH,rc4/claim_evidence_rc4.csv:6 (RC4-5a) + rc4/RC4_HANDOFF_SUMMARY.md:22 (NT-B1),memfd proc.name is memfd:-prefixed so it never equals a bare list item; default rule fired 5/5
+known_memfd_execution_processes,2,proc.pname,INCONCLUSIVE,rc4/RC4_HANDOFF_SUMMARY.md:23 (NT-B2) + rc4/tables/branch_matrix_rc4.csv:3,non-match re-confirmed (pname=containerd-shim); the runc-parent positive case could not be produced on this VM
+known_memfd_execution_processes,3,proc.exepath,VERIFIED_BYPASS,rc4/tables/branch_matrix_rc4.csv:4 + rc4/RC4_HANDOFF_SUMMARY.md:61,memfd name memfd:runc_cloned:/proc/self/exe captured (DEV-T1r; VERIFIED since RC3 and re-captured in RC4)
+known_memfd_execution_processes,4,proc.exe,VERIFIED_BYPASS,rc4/claim_evidence_rc4.csv:7 (RC4-5b) + rc4/RC4_HANDOFF_SUMMARY.md:24 (NT-B4),argv0 set to memfd:runc_cloned:/proc/self/exe with memfd named not_runc_name; default rule suppressed 0/5

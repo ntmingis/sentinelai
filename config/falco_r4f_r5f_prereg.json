@@ -1,0 +1,95 @@
+{
+ "schema": "sentinelai.falco_r4f_r5f_prereg/v1",
+ "decision": "D-183 (owner Q-D176-2 = yes, D-182); updated + FROZEN D-193 (Q-D169-2 decided by Hermes under owner delegation, D-190)",
+ "status": "FROZEN 2026-11-27 (D-193): before any E10 alert, replay or capture was read",
+ "status_note": "FROZEN before any E10 alert or replay was looked at and before E10 was scored (owner: 'phai xong truoc khi cham E10'). Q-D169-2 answered (D-190): same rule set as the live run, lab part reported separately; no benign capture, so R5F is NOT_TESTED this round.",
+ "adr": "docs/architecture/ADR-007-falco-dynamic.md §6, §12.4, §13.2 (3)",
+ "question": "On E10 captures replayed offline, does a rule set detect each attacker-behaviour trial (R4F), and how many alerts does it raise on benign captures (R5F)?",
+ "data": {
+  "captures": "E10 main run with CAPTURE=1 (E10_PLAN §6 step 3): one capture window per trial; the variant container is created INSIDE the window (F1-bis)",
+  "live_alerts": "falco_events.json of the same run (sliced by run_e10_20261126.sh)",
+  "attribution": "the trial token (e10_<variant>_r<rep>_<epoch>) in proc.cmdline, proc.pcmdline or the output text (sentinelai.e10_parse)",
+  "exclude": "alerts carrying the capture-trigger token e10cap_ (never attributed, never false positives)",
+  "not_allowed": [
+   "E9 captures / out_e9 (used once, D-167)",
+   "E8",
+   "the smoke run e10smoke as data"
+  ]
+ },
+ "replay": {
+  "config": "config/falco_replay_diag_nosock.yaml (default since D-182, Q-D176-1)",
+  "config_sha256": "89ddfcbe81d58bfa03670ce87b2091930bb8fc5a87bdf1dafdff12b3dff218d8",
+  "guard": "falco_replay.check_config() before every replay (D-176), unchanged",
+  "falco_version_pin": "0.45.2 (F1-bis)",
+  "rule_files": "the exact files and sha256 of the live run's versions.txt; plus each rule set under test (Q-D169-2)",
+  "runs_per_capture": 2
+ },
+ "validity_per_capture": {
+  "C1a": "every attributed live alert has exactly one replayed alert with the same (rule, time ns); no extra replayed alert (sentinelai.falco_r4f.c1_split)",
+  "C1b": "matched pairs agree on every output field except the KNOWN deviation container.start_ts and the output text (renders start_ts)",
+  "known_deviation": "container.start_ts: replay = live minus a whole number of seconds (F1-bis 1 795 695 829 s; other clock base, not explained). Reported, never a failure, never 'corrected'",
+  "C2": "container.id, container.name, container.image.repository, container.image.tag non-empty and equal to live on every matched pair",
+  "C4": "the two replays of a capture are byte-identical after canonical sort",
+  "rule": "a capture enters R4F / R5F only if C1a, C1b, C2 and C4 pass; a failing capture is listed with its reason and counted as INVALID, never as 'not detected'; if more than 20 % of captures are INVALID, R4F / R5F are not reported (status INVALID_REPLAY)"
+ },
+ "R4F": {
+  "definition": "share of valid positive captures with >= 1 replayed alert of the rule set under test attributed to the trial (ADR-007 §6)",
+  "report": "overall and per behaviour (AB16, AB17, AB05, AB06) and per renamed field, Wilson 95 %; replay vs live cross-tab per trial",
+  "threshold": null,
+  "threshold_note": "report only, like R4 (D-057): no PASS / FAIL"
+ },
+ "R5F": {
+  "definition": "replayed alerts of the rule set under test on valid benign captures, after `exclude`",
+  "benign_captures": 0,
+  "benign_note": "E10_PLAN has no benign capture yet: R5F is NOT_TESTED unless the owner adds benign windows to the E10 run before it starts",
+  "threshold": null,
+  "report": "captures with FP (Wilson 95 %), FP alerts total, FP captures by rule",
+  "status": "NOT_TESTED",
+  "threshold_note": "not applicable this round (R5F NOT_TESTED); the D-183 draft threshold (PASS iff 0 benign captures with a false positive) applies to any later round with benign captures, under a new prereg"
+ },
+ "rule_sets": {
+  "candidates": [
+   "Falco default (falco_rules.yaml + falco_rules.local.yaml as in versions.txt)",
+   "lab custom rules",
+   "the 5 AI rule sets of D-159 only as a separate appendix"
+  ],
+  "chosen": {
+   "set": "same as the live E10 run: Falco default (falco_rules.yaml + falco_rules.local.yaml, the exact files and sha256 of the run's versions.txt) + lab rules, rule_matching first",
+   "lab_rules_file": "../rules/custom_rules.yaml",
+   "lab_rules_sha256": "8811248cb839ee69494cb43d5331288b72c67341a89ee2f71c15b7abaeb9ed21",
+   "lab_part_reported_separately": {
+    "split": "by rule name (same live / replay run)",
+    "names": [
+     "LAB Download piped to shell in container",
+     "LAB Exec via proc fd in container",
+     "LAB Interpreter inline code in container",
+     "LAB Process started with LD_PRELOAD in container",
+     "LAB Shell reading script from downloader pipe in container",
+     "LAB memfd exec masquerading as runc clone"
+    ]
+   },
+   "not_in_this_round": "the 5 AI rule sets of D-159"
+  },
+  "open_question": "Q-D169-2 answered (D-190): owner delegated to Hermes, who chose the STATE recommendation",
+  "note": "D-159 results (R4 / R5 Falco = NOT_TESTED) stay unchanged; no set graded at D-159 is re-graded here"
+ },
+ "order": [
+  "Q-D169-2 answered (D-190); no benign capture (R5F NOT_TESTED)",
+  "this prereg FROZEN (D-193) + E10 prereg FROZEN (D-189)",
+  "E10 run with CAPTURE=1 (done 2026-11-27, D-190; raw sha in benchmarks/e10/raw_sha256.json)",
+  "validity C1a / C1b / C2 / C4 per capture",
+  "R4F computed once, reported; R5F NOT_TESTED"
+ ],
+ "after_results": "no threshold, rule set, attribution rule or known-deviation list changes after any replay is seen; a change needs a new prereg",
+ "code": {
+  "replay": "sentinelai/falco_replay.py (replay, compare, score)",
+  "split": "sentinelai/falco_r4f.py (c1_split)",
+  "attribution": "sentinelai/e10_parse.py"
+ },
+ "limitations": [
+  "one VM, one Falco version",
+  "container.start_ts differs on replay (known deviation)",
+  "containers that existed before a capture window only keep container.id (F1-bis): E10 avoids them by design",
+  "R5F has no benign data: NOT_TESTED this round"
+ ]
+}

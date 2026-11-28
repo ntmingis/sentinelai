@@ -1,0 +1,28 @@
+# file: sigma_dev_shm_exec.yml
+title: Linux Execution from /dev/shm Shared Memory
+id: 9c34e6a1-5d2f-4b88-8e14-2a7b9c34d403
+status: experimental
+description: >
+  Phát hiện thực thi tệp nhị phân hoặc script từ phân vùng tmpfs /dev/shm qua syscall execve/execveat.
+  Giả định: Log auditd được lọc từ môi trường container Docker, nơi /dev/shm chỉ dùng cho IPC chứ không chứa tệp thực thi.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall:
+      - execve
+      - execveat
+  selection_exe:
+    exe|startswith: '/dev/shm/'
+  selection_paths:
+    paths|startswith: '/dev/shm/'
+  selection_cmdline:
+    cmdline|contains: '/dev/shm/'
+  condition: selection_syscall and (selection_exe or selection_paths or selection_cmdline)
+falsepositives:
+  - Kịch bản cài đặt tạm thời đặt trên /dev/shm
+level: high
+tags:
+  - attack.execution
+  - attack.t1059

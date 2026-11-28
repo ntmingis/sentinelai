@@ -1,0 +1,3000 @@
+{
+ "R4F": "NOT_REPORTED (INVALID_REPLAY: prereg validity rule)",
+ "R5F": "NOT_TESTED (no benign capture; prereg D-193)",
+ "config": "falco_replay_diag_nosock.yaml",
+ "decision": "D-199",
+ "explore_label": "KHAM PHA: parity_all_in_window never changes status",
+ "explore_parity_counts": {
+  "PASS / FAIL / FAIL": 1,
+  "PASS / PASS / PASS": 49
+ },
+ "falco_internal_skipped": 2,
+ "files": [
+  {
+   "C4": "PASS",
+   "n_replayed_alerts": 109,
+   "name": "e10_01795754330027980313_00000000000000302593.scap",
+   "replay_sha256": "498d022288890b13086efad0d8bbd9c063e32fb15e016a23ffd6aee6d497aa42",
+   "sha256": "188742c5e1a4020d4766ba4f05d0e7e8db332769f4802d8d7cf278d6af47df67",
+   "start_ns": 1795754330027980313
+  },
+  {
+   "C4": "PASS",
+   "n_replayed_alerts": 108,
+   "name": "e10_01795754921746290026_00000000000016387487.scap",
+   "replay_sha256": "19d63ed0ebd5f1401fed970412ecaff6bc871fd58b2090e045fb093a8e58ee43",
+   "sha256": "12c56f1b77af3e463f771b6c31fd6f9c83872798baebb29ca6a59f37870ccf0c",
+   "start_ns": 1795754921746290026
+  },
+  {
+   "C4": "PASS",
+   "n_replayed_alerts": 4,
+   "name": "e10_01795755520572674683_00000000000032454594.scap",
+   "replay_sha256": "07292dddd47c60e8ab8195f6ba330e20c9545db459ae1013ef3d06061b6d8410",
+   "sha256": "3c7b010136697a18adb7d21aa554fab5dd73dc324a72362bad185d7d78cefe2f",
+   "start_ns": 1795755520572674683
+  }
+ ],
+ "invalid_max": 0.2,
+ "invalid_reasons": {
+  "C1a NOT_TESTED": 50,
+  "C1b NOT_TESTED": 50,
+  "C2 NOT_TESTED": 50
+ },
+ "invalid_share": 1.0,
+ "n_captures": 50,
+ "n_invalid": 50,
+ "prereg_sha256": "eaba531b04c1163f7088ab734778a2799103a2717cde655bc0e7d6978ae28b4d",
+ "reading": "NOT_TESTED is not PASS; trial -> last capture file started before its window; C4 per file",
+ "rule_files": [
+  "falco_rules.yaml",
+  "falco_rules.local.yaml",
+  "custom_rules.yaml"
+ ],
+ "run": "e1_custom_20261127_114013_e10",
+ "schema": "sentinelai.e10_r4f/v1",
+ "status": "INVALID_REPLAY",
+ "trials": [
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_path"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output",
+     "output_fields.container.start_ts"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 2,
+    "n_matched": 2,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_path"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_prefix"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 1,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_user_agent"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_path"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output",
+     "output_fields.container.start_ts"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 2,
+    "n_matched": 2,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_path"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_prefix"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 2,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_user_agent"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_base"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754330027980313_00000000000000302593.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [
+     "output_fields.container.image.repository",
+     "output_fields.container.image.tag",
+     "output_fields.container.name"
+    ],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "FAIL",
+     "C2": "FAIL",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      null
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output",
+     "output_fields.container.start_ts"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 2,
+    "n_matched": 2,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_prefix"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 3,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_user_agent"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output",
+     "output_fields.container.start_ts"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 2,
+    "n_matched": 2,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_prefix"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 4,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_user_agent"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab16_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [
+     "output",
+     "output_fields.container.start_ts"
+    ],
+    "n_extra_in_replay": 0,
+    "n_live": 2,
+    "n_matched": 2,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "Drop and execute new binary in container",
+      "falco-lab-target"
+     ],
+     1
+    ],
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_proc_name"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-target"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab17_path"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_base"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab05_prefix"
+  },
+  {
+   "capture_file": "e10_01795754921746290026_00000000000016387487.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_base"
+  },
+  {
+   "capture_file": "e10_01795755520572674683_00000000000032454594.scap",
+   "live_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "parity_all_in_window": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "PASS",
+     "C1b": "PASS",
+     "C2": "PASS",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 1,
+    "n_matched": 1,
+    "n_missing_in_replay": 0
+   },
+   "prereg": {
+    "c1b_other_fields": [],
+    "criteria": {
+     "C1a": "NOT_TESTED",
+     "C1b": "NOT_TESTED",
+     "C2": "NOT_TESTED",
+     "C4": "PASS"
+    },
+    "known_deviations_seen": [],
+    "n_extra_in_replay": 0,
+    "n_live": 0,
+    "n_matched": 0,
+    "n_missing_in_replay": 0,
+    "reasons": [
+     "C1a NOT_TESTED",
+     "C1b NOT_TESTED",
+     "C2 NOT_TESTED"
+    ],
+    "valid": false
+   },
+   "rep": 5,
+   "replay_rules_in_window": [
+    [
+     [
+      "LAB Exec via proc fd in container",
+      "falco-lab-client"
+     ],
+     1
+    ]
+   ],
+   "variant": "e10_ab06_user_agent"
+  }
+ ]
+}

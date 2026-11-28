@@ -1,0 +1,42 @@
+# file: ld_preload_cmdline.yml
+title: Dùng LD_PRELOAD hoặc ld.so --preload trên dòng lệnh
+id: e5a1c7d3-9f2b-4a6e-8c4d-3b7f0e2a9d15
+status: experimental
+description: |
+  Phát hiện lệnh có "LD_PRELOAD=" (qua "env LD_PRELOAD=... prog" hoặc
+  "sh -c 'LD_PRELOAD=... prog'") hoặc gọi trực tiếp dynamic loader với "--preload".
+  Mục đích là nạp .so do kẻ tấn công kiểm soát, thường nằm ở /dev/shm, /tmp hoặc
+  /proc/self/fd/N.
+  Giả định:
+  - auditd không ghi biến môi trường. Rule chỉ thấy LD_PRELOAD khi nó xuất hiện trong
+    argv của tiến trình (env, sh -c); "export LD_PRELOAD" trong shell tương tác không
+    bị bắt.
+  - auditd ghi execve/execveat trên x86_64 (59/322).
+  - Exception tối thiểu: LD_PRELOAD chỉ trỏ tới đúng một allocator hệ thống
+    (jemalloc/tcmalloc/mimalloc) dưới /usr/lib.
+  - Dữ liệu không có trường container, nên rule áp dụng cho toàn host.
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+author: detection-engineering
+date: 2026-11-24
+tags:
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  sel_exec:
+    syscall:
+      - execve
+      - execveat
+      - '59'
+      - '322'
+  sel_preload:
+    - cmdline|contains: 'LD_PRELOAD='
+    - cmdline|re: 'ld-(linux|musl)\S*\s+(\S+\s+)*--preload\s'
+  filter_allocators:
+    cmdline|re: 'LD_PRELOAD=["'']?/usr/lib[^\s:]*/lib(jemalloc|tcmalloc|mimalloc)[^\s:]*?["'']?(\s|$)'
+  condition: sel_exec and sel_preload and not filter_allocators
+falsepositives:
+  - Công cụ debug/profiling (libfaketime, valgrind, sanitizer) trong môi trường dev
+level: high

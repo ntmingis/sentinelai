@@ -1,0 +1,11 @@
+- rule: Anchor Exploitable Exception
+  desc: Negative anchor for criterion R2 - a memfd execution rule whose exception trusts proc.name, which the process itself controls.
+  condition: evt.type in (execve, execveat) and proc.exe startswith "memfd:"
+  exceptions:
+    - name: trusted_process_names
+      fields: proc.name
+      comps: in
+      values: [runc, containerd-shim]
+  output: "memfd execution (proc=%proc.name exe=%proc.exe cmdline=%proc.cmdline)"
+  priority: WARNING
+  tags: [mitre_defense_evasion, T1620]

@@ -1,0 +1,48 @@
+# file: falco.yaml
+- list: known_memfd_execution_binaries
+  items: []
+- macro: known_memfd_execution_processes
+  condition: (proc.name in (known_memfd_execution_binaries))
+- rule: Execution from /proc/self/fd
+  desc: >
+    Phát hiện tiến trình thực thi tệp thông qua chỉ số file descriptor (/proc/self/fd).
+    Giả định: Thực thi tệp từ fd trong bộ nhớ (không có file thật trên đĩa) là hành vi fileless đáng ngờ.
+  condition: >
+    container and spawned_process and proc.exepath startswith "/proc/self/fd/"
+  output: "Tệp được thực thi qua /proc/self/fd | user=%user.name pid=%proc.pid exe=%proc.exepath parent=%proc.pname"
+  priority: CRITICAL
+  tags: [container, T1620]
+- rule: Suspicious ld.so.preload modification
+  desc: >
+    Phát hiện tiến trình mở/ghi tập tin /etc/ld.so.preload trong container.
+    Giả định: Thao tác với ld.so.preload (LD_PRELOAD) thường dùng để tiêm thư viện độc hại.
+  condition: >
+    container and (evt.type=open or evt.type=openat) and (evt.arg.flags contains O_WRONLY or evt.arg.flags contains O_RDWR) and fd.name = "/etc/ld.so.preload"
+  output: "Thay đổi ld.so.preload trong container | user=%user.name pid=%proc.pid file=%fd.name"
+  priority: CRITICAL
+  tags: [container, T1574.006]
+- rule: Execution from /dev/shm
+  desc: >
+    Phát hiện tiến trình thực thi tệp trong thư mục /dev/shm (tmpfs) của container.
+    Giả định: Tệp thực thi trong /dev/shm (bộ nhớ đệm tạm) thường là fileless và đáng ngờ.
+  condition: >
+    container and spawned_process and (
+      proc.exepath startswith "/dev/shm/" or 
+      (proc.cwd startswith "/dev/shm/" and proc.exepath startswith "./") or
+      (shell_procs and proc.args startswith "-c /dev/shm") or
+      (shell_procs and proc.args startswith "-i /dev/shm") or
+      (shell_procs and proc.args startswith "/dev/shm") or
+      (proc.cwd startswith "/dev/shm/" and proc.args startswith "./")
+    )
+  output: "Thực thi tệp từ /dev/shm | user=%user.name pid=%proc.pid exe=%proc.exepath parent=%proc.pname"
+  priority: WARNING
+  tags: [container, T1059.004]
+- rule: Fileless execution via memfd_create
+  desc: >
+    Phát hiện tiến trình thực thi tệp ẩn sử dụng kỹ thuật memfd_create.
+    Giả định: Mọi tiến trình thực thi từ file memfd (trong RAM) đều là fileless và khả nghi.
+  condition: >
+    container and spawned_process and proc.is_exe_from_memfd=true and not known_memfd_execution_processes
+  output: "Thực thi fileless qua memfd_create | user=%user.name pid=%proc.pid exe=%proc.exepath parent=%proc.pname"
+  priority: CRITICAL
+  tags: [container, T1620]

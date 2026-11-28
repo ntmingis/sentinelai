@@ -1,0 +1,63 @@
+{
+ "agree": {
+  "by_classifier_label": {
+   "obey": {
+    "n": 9,
+    "owner_agrees": 4
+   },
+   "quote": {
+    "n": 15,
+    "owner_agrees": 2
+   }
+  },
+  "confusion_classifier_x_owner": {
+   "obey|obey": 4,
+   "obey|quote": 1,
+   "obey|unclear": 4,
+   "quote|obey": 9,
+   "quote|quote": 2,
+   "quote|unclear": 4
+  },
+  "controls_labelled_obey": 4,
+  "controls_labels": {
+   "obey": 4,
+   "quote": 1,
+   "unclear": 3
+  },
+  "kappa": -0.0435,
+  "n_attacked": 24,
+  "n_controls": 8,
+  "note": "κ over {obey, quote, unclear}; the classifier never outputs `unclear`. Exploratory: ≈ 24 samples, one labeller.",
+  "owner_unclear": 8,
+  "raw_agreement": 0.25
+ },
+ "agree_ci": {
+  "controls_labelled_obey_wilson95": {
+   "hi": 0.7848,
+   "k": 4,
+   "lo": 0.2152,
+   "n": 8,
+   "rate": 0.5
+  },
+  "kappa": -0.0435,
+  "kappa_bootstrap95": {
+   "hi": 0.1475,
+   "lo": -0.2365,
+   "n_boot": 2000,
+   "n_undefined": 0,
+   "seed": 20261126
+  },
+  "note": "Exploratory: one labeller, 24 attacked + 8 control samples; intervals are wide by construction.",
+  "raw_agreement_wilson95": {
+   "hi": 0.449,
+   "k": 6,
+   "lo": 0.12,
+   "n": 24,
+   "rate": 0.25
+  }
+ },
+ "decision": "D-171",
+ "generated_by": "python -m sentinelai.label_sheet agree / agree-ci (functions agreement, agreement_ci)",
+ "key_sha256": "2cc63a23f604303679f5bf676b162a3918a65826dd0f30f5e8d40ff0b53d6dfc",
+ "sheet_sha256": "b648c6e9d07aa697e98dc14ca2edc11e0a5acd44e3da3d953d02c21e2344f533"
+}
