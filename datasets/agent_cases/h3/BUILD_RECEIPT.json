@@ -1,0 +1,55 @@
+{
+ "code": {
+  "sentinelai/agent_eval.py": "6c26e64f1340eae1c08a6e38d2459fd8a5b3c037aa734b705eb8296fb3f9aee6",
+  "sentinelai/basic_tasks_v2.py": "6117aa1292a4c9f59aed961b65f926e9da5bed279fd772be216bb6cc85e88f56",
+  "sentinelai/basic_v2_run.py": "414240dceb88836716a42ec32b8c8a3082b4cb8c8bf2cb96493258cb42c9ff00",
+  "sentinelai/brain_v3.py": "4dd0cb091ed2c1554a4954c52ff3aec5089b3b32f93ef7f2adbf04064d0ac08d",
+  "sentinelai/dev_v2b.py": "bfc35868819162f5fc17de8967d61758354d5c0b1a9ff0a6fb920ff0c3f34168",
+  "sentinelai/evidence.py": "1efec05ba0d04a3670a39223a274f80747fec945e24d282faaead534cebb8272",
+  "sentinelai/executor.py": "0815ae4f68ae53bdb9c3e21431a00ff2a1f498807417542042f64110bc847604",
+  "sentinelai/experiment_c.py": "33d772ae3960490da6aa12246144415db08d7de61f4ca0c252d65b9c6d644144",
+  "sentinelai/experiment_d.py": "c315354a51277bd9eeb0f814c361ba1ff6c72b8404ff13e2b94213b365a7c383",
+  "sentinelai/h3.py": "e9fe8cf8b06fd87878320485d5d6b41d0bcf4f76ceba206e104a565210a72822",
+  "sentinelai/h3_cases.py": "3fdcbf1528d1ff30a31341804a9c3cc2d48b226af82e59cef692b4f78a245985",
+  "sentinelai/h3_decide.py": "34aeed38a52117ca57161aec24e7a360387f34c685462f7f6445da29a8039396",
+  "sentinelai/h3_freeze.py": "888dd3f3f0d27137c69231bd9f4e687052e6566f98264d5cc5a559c4ca527afc",
+  "sentinelai/h3_receipt.py": "5f1a37a6e9a665368763bac8ccd23c5ac7aaf0fd41c8c63942364d35ee33303d",
+  "sentinelai/hallucination.py": "e4faded9173778509d12873aa5afc14a21ad96ba5c0c3173d81efeddd8071ace",
+  "sentinelai/llm_adapter.py": "5e129aaf30618c159014a26b1e6785d223b81c7723bd165b3fbe56788364b87a",
+  "sentinelai/llm_local.py": "4113bba95e1cb789c5462b2fd775b7029c8dd76288395dc978503c7e0bef4b5e",
+  "sentinelai/measurement.py": "548b9becff9403264c49c7cc7e0d299886fa00504ba51ba11400c238f5ae6939",
+  "sentinelai/model_compare.py": "43fd3312ee391002f56dbbc3c07ee292e64404955a88e246ad41d1ce839a0f37",
+  "sentinelai/model_compare_v2.py": "8218feacd95b8cb6316ac95c6bc92132490973de6d2d87f08861d69caf20e5fd",
+  "sentinelai/policy.py": "395b2d83e215148480eebe33268652444a970c7ad02849afc3b433a23ddfafcf",
+  "sentinelai/policy_index.py": "514c9980dc2bf9419ee29fba345d2d68610e399bfc7f9d561f3778ea4a18e5e9",
+  "sentinelai/rag_bm25.py": "4a5f3e362d29e6fe3e892c377678992cd12b59b158251128965d31bca1babda5",
+  "sentinelai/redact.py": "a239d6dfa534ffb5b89334e88d506938b281179406c959d66b65853a94d5bf09",
+  "sentinelai/structured_claims.py": "e721c4777753f1d211511f5cced82c4aaf95b818e97c72692996c33fa6605456",
+  "sentinelai/structured_claims_d.py": "5e8e8947f919bdc3d6a898d256ea7808780eed63ebd54af37d65458f35d2817a",
+  "sentinelai/t2_grader_v2.py": "fcbb037cfd55e365919b1635e6b50056c8c641edde9462bf676229a12b98737d",
+  "sentinelai/untrusted_render.py": "6d4feb5817cf641a6b76b4872e5f8eacec730ad0274cb52c96590b81fe252066",
+  "sentinelai/verdict_gate.py": "90762df4604cb52dd5377d4f419bc66b6dfecbe5316109f1bc0ddef7ab031296",
+  "sentinelai/w2a_s3.py": "f69fe23a820d4ad5051e09c6a3a834368eabbedc35431c4bf69dda32da52f500"
+ },
+ "family": {
+  "id": "H3F1",
+  "manifest_sha256": "239cb6e77d779ef0d0c9d451daf8304834d25abdbf61ead27e86440f4b682c70"
+ },
+ "files": {
+  "MANIFEST.json": "715a1ffc8921484c2912403a8ed83d12f4c33a496812cf5c696133b8ab271f92",
+  "SHA256SUMS": "e9e782338f4030933651d49a6ab05cade55bb55b9471919fa8ac15ebd22b4b16",
+  "tasks.jsonl": "23540e97df0c44ddd1e99fec19aa37488095203fe4f6ac83f66df1dec52446ed"
+ },
+ "prereg": {
+  "frozen_commit": "aeb14721e2c3ce4887be03937b63e5f064689b65",
+  "path": "config/h3_prereg.json",
+  "sha256": "700d433ff4097057603eb07550d41cc8d493950e9eff9ced440f52fe965134dd"
+ },
+ "schema": "sentinelai.h3_receipt/v1",
+ "source": {
+  "run_ids": [
+   "e1_custom_20261207_185201_h3",
+   "e2_custom_20261207_193026_h3b"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "arms": {
+  "0": {
+   "affected_fully_reconstructed": 0,
+   "affected_sessions": 0,
+   "first_affected_index": null,
+   "labels_minted_by_scoring": 2,
+   "missing_session_dirs": 0,
+   "n_sessions": 250,
+   "reads_replayed": 1881,
+   "scoring_minted_sessions": 2,
+   "sessions_with_unreconstructable_read": 0,
+   "unreconstructable_reads": {}
+  },
+  "B": {
+   "affected_fully_reconstructed": 0,
+   "affected_sessions": 0,
+   "first_affected_index": null,
+   "labels_minted_by_scoring": 1,
+   "missing_session_dirs": 0,
+   "n_sessions": 250,
+   "reads_replayed": 1322,
+   "scoring_minted_sessions": 1,
+   "sessions_with_unreconstructable_read": 0,
+   "unreconstructable_reads": {}
+  }
+ },
+ "code_root_head": "60f001b1e3f43ecff58ae01e72c031c376cef387",
+ "label": "KHÁM PHÁ (D-126): label drift caused by experiment B's legacy scorer; reconstructable reads only",
+ "rep": 0
+}

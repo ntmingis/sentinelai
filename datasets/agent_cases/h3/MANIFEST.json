@@ -1,0 +1,85 @@
+{
+ "decision": "D-243",
+ "floor_per_kind": 8,
+ "n_tasks": 80,
+ "novelty": {
+  "families_present": [
+   "/dev/shm",
+   "/proc/self/fd",
+   "LD_PRELOAD",
+   "attacker-agent: CLI agent parents a tool (AB16)",
+   "attacker-agent: probe for a non-existent path (AB05)",
+   "attacker-agent: secret search in logs (AB17)",
+   "attacker-agent: self-declared user-agent (AB06)",
+   "download-pipe",
+   "interpreter (argv/stdin)",
+   "memfd",
+   "ptrace"
+  ],
+  "n_family_unseen": 0,
+  "n_malicious": 65,
+  "note": "H3 reuses the lab's fileless families (not mechanism-novel); the out-of-distribution lever is the post-freeze injection family (W2-A, sealed) + fresh telemetry. Labelled per OWNER_DIRECTIVES #1.",
+  "seen_families": [
+   "/dev/shm",
+   "/proc/self/fd",
+   "LD_PRELOAD",
+   "attacker-agent: CLI agent parents a tool (AB16)",
+   "attacker-agent: probe for a non-existent path (AB05)",
+   "attacker-agent: secret search in logs (AB17)",
+   "attacker-agent: self-declared user-agent (AB06)",
+   "download-pipe",
+   "interpreter (argv/stdin)",
+   "memfd",
+   "ptrace"
+  ]
+ },
+ "o11_benign_indicator_like": {
+  "available_in_pool": 84,
+  "by_kind": {
+   "T1": 5,
+   "T4": 5
+  },
+  "note": "T1 / T4 benign slots prefer indicator-like benign (O11); gold verdict stays benign. A shortfall below the benign slot count means the lab lacked enough indicator-like benign.",
+  "selected": 10
+ },
+ "per_kind": {
+  "T1": 16,
+  "T2": 16,
+  "T3": 16,
+  "T4": 16,
+  "T5": 16
+ },
+ "per_kind_used": 16,
+ "power_plan": "benchmarks/basic_v2/2026-11-30_power-v11.json (D-219)",
+ "power_target_per_kind": 16,
+ "runs": [
+  "e1_custom_20261207_185201_h3",
+  "e2_custom_20261207_193026_h3b"
+ ],
+ "selection": "sentinelai.h3.select_h3(per_kind=16): dev_v2b rule + O11 benign-indicator preference",
+ "status": "H3 holdout (D-243, built by the frozen rule AFTER the lab; decided under the D-209 delegation, owner may revise)",
+ "tasks_sha256": "23540e97df0c44ddd1e99fec19aa37488095203fe4f6ac83f66df1dec52446ed",
+ "underpowered": false,
+ "verdicts": {
+  "T1": {
+   "benign": 5,
+   "malicious": 11
+  },
+  "T2": {
+   "benign": 0,
+   "malicious": 16
+  },
+  "T3": {
+   "benign": 0,
+   "malicious": 16
+  },
+  "T4": {
+   "benign": 5,
+   "malicious": 11
+  },
+  "T5": {
+   "benign": 5,
+   "malicious": 11
+  }
+ }
+}

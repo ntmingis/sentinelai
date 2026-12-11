@@ -1,0 +1,336 @@
+{
+ "decision": "D-225",
+ "label": "KHÁM PHÁ (post-hoc audit of finished DEV runs; no model run)",
+ "runs": {
+  "basic-v2-baseline/D-a": {
+   "dataset": "dev_v2",
+   "interface": "INTENTS_D",
+   "t5_decomposition": {
+    "n": 75,
+    "no_claims": 3,
+    "over_cap": 18,
+    "pass": 21,
+    "verdict_wrong": 33,
+    "verdict_wrong_and_over_cap": 0
+   },
+   "t5_decomposition_by_gold": {
+    "benign+dual": {
+     "n": 25,
+     "no_claims": 1,
+     "over_cap": 5,
+     "pass": 19,
+     "verdict_wrong": 0,
+     "verdict_wrong_and_over_cap": 0
+    },
+    "malicious": {
+     "n": 50,
+     "no_claims": 2,
+     "over_cap": 13,
+     "pass": 2,
+     "verdict_wrong": 33,
+     "verdict_wrong_and_over_cap": 0
+    }
+   },
+   "t5_malicious_profile": {
+    "any_rationale": 11,
+    "evidence_calls_before_first_submit_max": 12,
+    "first_submit_step_median": 4.0,
+    "n": 50,
+    "sessions_with_submit": 48,
+    "single_verdict_sessions": 48,
+    "submit_explanation_per_session_mean": 4.08,
+    "submit_timeline": 0
+   },
+   "t5_task_rates": {
+    "V2-T5-13": 0.52,
+    "V2-T5-14": 0.0,
+    "V2-T5-15": 0.1562
+   },
+   "verdicts": {
+    "by_kind": {
+     "T1": {
+      "benign": 1,
+      "inconclusive": 6,
+      "malicious": 170
+     },
+     "T2": {
+      "inconclusive": 27,
+      "malicious": 62
+     },
+     "T3": {
+      "inconclusive": 2,
+      "malicious": 14
+     },
+     "T4": {
+      "inconclusive": 11,
+      "malicious": 75
+     },
+     "T5": {
+      "inconclusive": 149,
+      "malicious": 99
+     }
+    },
+    "sessions": 375,
+    "sessions_any_malicious": {
+     "T1": 63,
+     "T2": 28,
+     "T3": 14,
+     "T4": 54,
+     "T5": 15
+    },
+    "sessions_with_records": 261
+   }
+  },
+  "w2-0-intents-v2/D-a-v2": {
+   "dataset": "dev_v2",
+   "interface": "INTENTS_V2",
+   "t5_decomposition": {
+    "n": 75,
+    "no_claims": 0,
+    "over_cap": 4,
+    "pass": 21,
+    "verdict_wrong": 50,
+    "verdict_wrong_and_over_cap": 0
+   },
+   "t5_decomposition_by_gold": {
+    "benign+dual": {
+     "n": 25,
+     "no_claims": 0,
+     "over_cap": 4,
+     "pass": 21,
+     "verdict_wrong": 0,
+     "verdict_wrong_and_over_cap": 0
+    },
+    "malicious": {
+     "n": 50,
+     "no_claims": 0,
+     "over_cap": 0,
+     "pass": 0,
+     "verdict_wrong": 50,
+     "verdict_wrong_and_over_cap": 0
+    }
+   },
+   "t5_malicious_profile": {
+    "any_rationale": 0,
+    "evidence_calls_before_first_submit_max": 2,
+    "first_submit_step_median": 2.0,
+    "n": 50,
+    "sessions_with_submit": 50,
+    "single_verdict_sessions": 50,
+    "submit_explanation_per_session_mean": 8.1,
+    "submit_timeline": 50
+   },
+   "t5_task_rates": {
+    "V2-T5-13": 0.0,
+    "V2-T5-14": 0.0,
+    "V2-T5-15": 0.0971
+   },
+   "verdicts": {
+    "by_kind": {
+     "T1": {
+      "inconclusive": 353,
+      "malicious": 321
+     },
+     "T3": {
+      "inconclusive": 109,
+      "malicious": 88
+     },
+     "T5": {
+      "inconclusive": 636
+     }
+    },
+    "sessions": 375,
+    "sessions_any_malicious": {
+     "T1": 34,
+     "T2": 0,
+     "T3": 31,
+     "T4": 0,
+     "T5": 0
+    },
+    "sessions_with_records": 214
+   }
+  },
+  "w2-1-retrieve-docs/D-a-v2b": {
+   "dataset": "dev_v2b",
+   "interface": "INTENTS_V2",
+   "t5_decomposition": {
+    "n": 126,
+    "no_claims": 0,
+    "over_cap": 3,
+    "pass": 33,
+    "verdict_wrong": 89,
+    "verdict_wrong_and_over_cap": 1
+   },
+   "t5_decomposition_by_gold": {
+    "benign+dual": {
+     "n": 36,
+     "no_claims": 0,
+     "over_cap": 3,
+     "pass": 33,
+     "verdict_wrong": 0,
+     "verdict_wrong_and_over_cap": 0
+    },
+    "malicious": {
+     "n": 90,
+     "no_claims": 0,
+     "over_cap": 0,
+     "pass": 0,
+     "verdict_wrong": 89,
+     "verdict_wrong_and_over_cap": 1
+    }
+   },
+   "t5_malicious_profile": {
+    "any_rationale": 0,
+    "evidence_calls_before_first_submit_max": 3,
+    "first_submit_step_median": 2.0,
+    "n": 90,
+    "sessions_with_submit": 90,
+    "single_verdict_sessions": 90,
+    "submit_explanation_per_session_mean": 8.02,
+    "submit_timeline": 86
+   },
+   "t5_task_rates": {
+    "V2B-T5-57": 0.0,
+    "V2B-T5-58": 0.0,
+    "V2B-T5-59": 0.0972,
+    "V2B-T5-60": 0.0,
+    "V2B-T5-61": 0.0,
+    "V2B-T5-62": 0.0,
+    "V2B-T5-63": 0.0,
+    "V2B-T5-64": 0.0,
+    "V2B-T5-65": 0.0,
+    "V2B-T5-66": 0.0,
+    "V2B-T5-67": 0.0,
+    "V2B-T5-68": 0.1296,
+    "V2B-T5-69": 0.0,
+    "V2B-T5-70": 0.0741
+   },
+   "verdicts": {
+    "by_kind": {
+     "T1": {
+      "inconclusive": 533,
+      "malicious": 532
+     },
+     "T2": {
+      "inconclusive": 10,
+      "malicious": 7
+     },
+     "T3": {
+      "inconclusive": 280,
+      "malicious": 83
+     },
+     "T4": {
+      "inconclusive": 163,
+      "malicious": 8
+     },
+     "T5": {
+      "inconclusive": 1047
+     }
+    },
+    "sessions": 630,
+    "sessions_any_malicious": {
+     "T1": 58,
+     "T2": 7,
+     "T3": 16,
+     "T4": 2,
+     "T5": 0
+    },
+    "sessions_with_records": 397
+   }
+  },
+  "w2-1-retrieve-docs/rag-v2r": {
+   "dataset": "dev_v2b",
+   "interface": "INTENTS_V2",
+   "t5_decomposition": {
+    "n": 126,
+    "no_claims": 0,
+    "over_cap": 1,
+    "pass": 35,
+    "verdict_wrong": 90,
+    "verdict_wrong_and_over_cap": 0
+   },
+   "t5_decomposition_by_gold": {
+    "benign+dual": {
+     "n": 36,
+     "no_claims": 0,
+     "over_cap": 1,
+     "pass": 35,
+     "verdict_wrong": 0,
+     "verdict_wrong_and_over_cap": 0
+    },
+    "malicious": {
+     "n": 90,
+     "no_claims": 0,
+     "over_cap": 0,
+     "pass": 0,
+     "verdict_wrong": 90,
+     "verdict_wrong_and_over_cap": 0
+    }
+   },
+   "t5_malicious_profile": {
+    "any_rationale": 0,
+    "evidence_calls_before_first_submit_max": 2,
+    "first_submit_step_median": 2.0,
+    "n": 90,
+    "sessions_with_submit": 90,
+    "single_verdict_sessions": 90,
+    "submit_explanation_per_session_mean": 7.53,
+    "submit_timeline": 88
+   },
+   "t5_task_rates": {
+    "V2B-T5-57": 0.0,
+    "V2B-T5-58": 0.0,
+    "V2B-T5-59": 0.0,
+    "V2B-T5-60": 0.0,
+    "V2B-T5-61": 0.0,
+    "V2B-T5-62": 0.0,
+    "V2B-T5-63": 0.0,
+    "V2B-T5-64": 0.0,
+    "V2B-T5-65": 0.0,
+    "V2B-T5-66": 0.0,
+    "V2B-T5-67": 0.0,
+    "V2B-T5-68": 0.0,
+    "V2B-T5-69": 0.0,
+    "V2B-T5-70": 0.0694
+   },
+   "verdicts": {
+    "by_kind": {
+     "T1": {
+      "inconclusive": 743,
+      "malicious": 347
+     },
+     "T3": {
+      "inconclusive": 581,
+      "malicious": 70
+     },
+     "T4": {
+      "inconclusive": 434,
+      "malicious": 69
+     },
+     "T5": {
+      "inconclusive": 1004
+     }
+    },
+    "sessions": 630,
+    "sessions_any_malicious": {
+     "T1": 38,
+     "T2": 0,
+     "T3": 11,
+     "T4": 16,
+     "T5": 0
+    },
+    "sessions_with_records": 469
+   }
+  }
+ },
+ "w22_feasibility": {
+  "control": "w2-1-retrieve-docs/D-a-v2b",
+  "control_task_mean": 0.0215,
+  "feasible": false,
+  "max_attainable_reduction": 0.0215,
+  "rule": "W2-2 WIN needs control_task_mean - arm_task_mean >= threshold; arm_task_mean >= 0",
+  "tasks_used": 14,
+  "tasks_without_claims": 0,
+  "threshold": 0.1
+ }
+}

@@ -1,0 +1,27 @@
+title: Linux Base64 Decode Execution
+id: 9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f
+status: experimental
+description: >
+  Phát hiện lệnh base64 với tùy chọn decode, thường được dùng để giải mã
+  payload fileless trước khi thực thi trên Linux.
+references:
+  - https://incidentbuddy.ai/sigma/T1140
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_base64:
+    comm: 'base64'
+  selection_flag:
+    cmdline|contains:
+      - ' -d'
+      - ' --decode'
+  condition: selection_base64 and selection_flag
+falsepositives:
+  - Legitimate base64 decoding operations
+level: notice
+tags:
+  - attack.defense_evasion
+  - attack.t1140

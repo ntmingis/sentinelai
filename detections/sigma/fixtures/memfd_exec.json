@@ -1,0 +1,11 @@
+{
+  "_note": "Synthetic, harmless events (P8 / AUTOPLAN A1). Fields = sigma_eval.FIELDS. 'match' MUST hit, 'no_match' MUST NOT.",
+  "match": [
+    {"syscall": "execve", "exe": "memfd:payload (deleted)", "comm": "3"},
+    {"syscall": "execve", "exe": "/memfd:x (deleted)", "comm": "x"}
+  ],
+  "no_match": [
+    {"syscall": "execve", "exe": "/usr/bin/memfd_tool", "comm": "memfd_tool", "cmdline": "memfd_tool --help"},
+    {"syscall": "memfd_create", "exe": "/usr/bin/python3", "comm": "python3"}
+  ]
+}

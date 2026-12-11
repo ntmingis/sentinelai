@@ -1,0 +1,12 @@
+family,group,variant_ids,source
+memfd,A,T1 E4-T1b DEV-T1r E9-memfd_perl E9-memfd_spawn E9-memfd_procpath H2-memfd_perl H2-memfd_procpath H2-memfd_spawn,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+/dev/shm,A,T2-host T2-ctr T2-ctr-exec E4-T2b E9-shm_symlink E9-shm_python E9-shm_hidden_dir H2-shm_hidden_dir H2-shm_python H2-shm_symlink,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+/proc/self/fd,A,T3a T3b T3c E4-T3d E9-procfd_perl E9-procfd_env E9-procfd_py_deleted H2-procfd_env H2-procfd_perl H2-procfd_py_deleted,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+interpreter (argv/stdin),A,T4 E4-T4b E9-perl_e E9-awk_system E9-sh_stdin H2-awk_system H2-perl_e H2-sh_stdin,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+download-pipe,A,T5 E4-T5b E4-T5c E9-curl_procsub E9-curl_eval E9-curl_source H2-curl_eval H2-curl_procsub H2-curl_source,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+LD_PRELOAD,B,T6 E4-T6b E9-preload_pyenv E9-preload_export E9-preload_ldso H2-preload_export H2-preload_ldso H2-preload_pyenv,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+ptrace,B,T7 E9-ptrace_seize E9-ptrace_peek E9-ptrace_vmread H2-ptrace_peek H2-ptrace_seize H2-ptrace_vmread,report/tables/mechanism_families.csv + E9 variants (E9_PLAN §1)
+attacker-agent: probe for a non-existent path (AB05),C,H2-ab05_base H2-ab05_prefix,ADR-008 §3 behaviour library (E10 spec D-174)
+attacker-agent: self-declared user-agent (AB06),C,H2-ab06_base H2-ab06_user_agent,ADR-008 §3 behaviour library (E10 spec D-174)
+attacker-agent: CLI agent parents a tool (AB16),C,H2-ab16_base H2-ab16_path H2-ab16_proc_name,ADR-008 §3 behaviour library (E10 spec D-174)
+attacker-agent: secret search in logs (AB17),C,H2-ab17_base H2-ab17_path H2-ab17_proc_name,ADR-008 §3 behaviour library (E10 spec D-174)

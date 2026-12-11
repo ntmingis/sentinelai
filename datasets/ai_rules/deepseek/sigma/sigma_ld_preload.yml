@@ -1,0 +1,24 @@
+title: Linux LD_PRELOAD Environment Variable in Execution
+id: 6f7a8b9c-0d1e-2f3a-4b5c-6d7e8f9a0b1c
+status: experimental
+description: >
+  Phát hiện biến môi trường LD_PRELOAD trong quá trình thực thi lệnh trên
+  Linux. LD_PRELOAD có thể bị lạm dụng để hijack thư viện và thực thi code
+  fileless.
+references:
+  - https://github.com/lucavauda/gpu-sentinel/blob/main/04-detections/falco/gpu-sec-rules.yaml
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_cmdline:
+    cmdline|contains: 'LD_PRELOAD='
+  condition: selection_cmdline
+falsepositives:
+  - Legitimate applications that set LD_PRELOAD for compatibility or instrumentation
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1574.006

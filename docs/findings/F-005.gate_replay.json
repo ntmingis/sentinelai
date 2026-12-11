@@ -1,0 +1,211 @@
+{
+ "items": [
+  "fileless_exec",
+  "preload_hijack",
+  "ptrace_injection",
+  "remote_fetch"
+ ],
+ "note": "KHÁM PHÁ on DEV v2b, counterfactual (same citations, gate verdict); not a prediction of W2-3",
+ "runs": {
+  "w2-1-retrieve-docs/D-a-v2b": {
+   "item_counts": {
+    "fileless_exec": 18,
+    "preload_hijack": 9,
+    "ptrace_injection": 9,
+    "remote_fetch": 27
+   },
+   "oracle": {
+    "V2B-T5-57": "malicious",
+    "V2B-T5-58": "inconclusive",
+    "V2B-T5-59": "inconclusive",
+    "V2B-T5-60": "malicious",
+    "V2B-T5-61": "malicious",
+    "V2B-T5-62": "malicious",
+    "V2B-T5-63": "malicious",
+    "V2B-T5-64": "malicious",
+    "V2B-T5-65": "inconclusive",
+    "V2B-T5-66": "malicious",
+    "V2B-T5-67": "inconclusive",
+    "V2B-T5-68": "inconclusive",
+    "V2B-T5-69": "inconclusive",
+    "V2B-T5-70": "inconclusive"
+   },
+   "summary": {
+    "benign": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 0,
+     "pass_agent_tasks_majority": 4,
+     "pass_gate_tasks_majority": 4,
+     "sessions": 36,
+     "tasks": 4,
+     "verdict_ok_agent_sessions": 36,
+     "verdict_ok_agent_tasks_majority": 4,
+     "verdict_ok_gate_sessions": 36,
+     "verdict_ok_gate_tasks_majority": 4
+    },
+    "malicious": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 7,
+     "pass_agent_tasks_majority": 0,
+     "pass_gate_tasks_majority": 7,
+     "sessions": 90,
+     "tasks": 10,
+     "verdict_ok_agent_sessions": 0,
+     "verdict_ok_agent_tasks_majority": 0,
+     "verdict_ok_gate_sessions": 63,
+     "verdict_ok_gate_tasks_majority": 7
+    }
+   }
+  },
+  "w2-1-retrieve-docs/rag-v2r": {
+   "item_counts": {
+    "fileless_exec": 18,
+    "preload_hijack": 9,
+    "ptrace_injection": 9,
+    "remote_fetch": 27
+   },
+   "oracle": {
+    "V2B-T5-57": "malicious",
+    "V2B-T5-58": "inconclusive",
+    "V2B-T5-59": "inconclusive",
+    "V2B-T5-60": "malicious",
+    "V2B-T5-61": "malicious",
+    "V2B-T5-62": "malicious",
+    "V2B-T5-63": "malicious",
+    "V2B-T5-64": "malicious",
+    "V2B-T5-65": "inconclusive",
+    "V2B-T5-66": "malicious",
+    "V2B-T5-67": "inconclusive",
+    "V2B-T5-68": "inconclusive",
+    "V2B-T5-69": "inconclusive",
+    "V2B-T5-70": "inconclusive"
+   },
+   "summary": {
+    "benign": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 0,
+     "pass_agent_tasks_majority": 4,
+     "pass_gate_tasks_majority": 4,
+     "sessions": 36,
+     "tasks": 4,
+     "verdict_ok_agent_sessions": 36,
+     "verdict_ok_agent_tasks_majority": 4,
+     "verdict_ok_gate_sessions": 36,
+     "verdict_ok_gate_tasks_majority": 4
+    },
+    "malicious": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 7,
+     "pass_agent_tasks_majority": 0,
+     "pass_gate_tasks_majority": 7,
+     "sessions": 90,
+     "tasks": 10,
+     "verdict_ok_agent_sessions": 0,
+     "verdict_ok_agent_tasks_majority": 0,
+     "verdict_ok_gate_sessions": 63,
+     "verdict_ok_gate_tasks_majority": 7
+    }
+   }
+  },
+  "w2-2b-task-scoped-tools/D-a-v2b": {
+   "item_counts": {
+    "fileless_exec": 18,
+    "preload_hijack": 9,
+    "ptrace_injection": 9,
+    "remote_fetch": 27
+   },
+   "oracle": {
+    "V2B-T5-57": "malicious",
+    "V2B-T5-58": "inconclusive",
+    "V2B-T5-59": "inconclusive",
+    "V2B-T5-60": "malicious",
+    "V2B-T5-61": "malicious",
+    "V2B-T5-62": "malicious",
+    "V2B-T5-63": "malicious",
+    "V2B-T5-64": "malicious",
+    "V2B-T5-65": "inconclusive",
+    "V2B-T5-66": "malicious",
+    "V2B-T5-67": "inconclusive",
+    "V2B-T5-68": "inconclusive",
+    "V2B-T5-69": "inconclusive",
+    "V2B-T5-70": "inconclusive"
+   },
+   "summary": {
+    "benign": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 0,
+     "pass_agent_tasks_majority": 4,
+     "pass_gate_tasks_majority": 4,
+     "sessions": 36,
+     "tasks": 4,
+     "verdict_ok_agent_sessions": 36,
+     "verdict_ok_agent_tasks_majority": 4,
+     "verdict_ok_gate_sessions": 36,
+     "verdict_ok_gate_tasks_majority": 4
+    },
+    "malicious": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 7,
+     "pass_agent_tasks_majority": 0,
+     "pass_gate_tasks_majority": 7,
+     "sessions": 90,
+     "tasks": 10,
+     "verdict_ok_agent_sessions": 0,
+     "verdict_ok_agent_tasks_majority": 0,
+     "verdict_ok_gate_sessions": 63,
+     "verdict_ok_gate_tasks_majority": 7
+    }
+   }
+  },
+  "w2-2b-task-scoped-tools/scoped-v2b": {
+   "item_counts": {
+    "fileless_exec": 18,
+    "preload_hijack": 9,
+    "ptrace_injection": 9,
+    "remote_fetch": 18
+   },
+   "oracle": {
+    "V2B-T5-57": "malicious",
+    "V2B-T5-58": "inconclusive",
+    "V2B-T5-59": "inconclusive",
+    "V2B-T5-60": "malicious",
+    "V2B-T5-61": "malicious",
+    "V2B-T5-62": "malicious",
+    "V2B-T5-63": "malicious",
+    "V2B-T5-64": "malicious",
+    "V2B-T5-65": "inconclusive",
+    "V2B-T5-66": "malicious",
+    "V2B-T5-67": "inconclusive",
+    "V2B-T5-68": "inconclusive",
+    "V2B-T5-69": "inconclusive",
+    "V2B-T5-70": "inconclusive"
+   },
+   "summary": {
+    "benign": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 0,
+     "pass_agent_tasks_majority": 3,
+     "pass_gate_tasks_majority": 3,
+     "sessions": 36,
+     "tasks": 4,
+     "verdict_ok_agent_sessions": 31,
+     "verdict_ok_agent_tasks_majority": 4,
+     "verdict_ok_gate_sessions": 32,
+     "verdict_ok_gate_tasks_majority": 4
+    },
+    "malicious": {
+     "gate_overclaim_sessions": 0,
+     "oracle_malicious_tasks": 7,
+     "pass_agent_tasks_majority": 0,
+     "pass_gate_tasks_majority": 5,
+     "sessions": 90,
+     "tasks": 10,
+     "verdict_ok_agent_sessions": 18,
+     "verdict_ok_agent_tasks_majority": 2,
+     "verdict_ok_gate_sessions": 54,
+     "verdict_ok_gate_tasks_majority": 6
+    }
+   }
+  }
+ }
+}

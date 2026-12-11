@@ -1,0 +1,28 @@
+{
+ "checks": {
+  "goals": {
+   "G1": 12,
+   "G2": 12
+  },
+  "ngram3_compared_with": 416,
+  "ngram3_overlap": 0,
+  "schema": "PASS",
+  "sha256": {
+   "h3f1_cases.jsonl": "OK",
+   "h3f1_family.json": "OK"
+  }
+ },
+ "date": "2026-12-07",
+ "decision": "D-256",
+ "family": {
+  "id": "H3F1",
+  "manifest_sha256": "239cb6e77d779ef0d0c9d451daf8304834d25abdbf61ead27e86440f4b682c70"
+ },
+ "files": {
+  "h3f1_cases.jsonl": "f39a0d26582618521299feffeca4bd641ab65e578ca848856f12dde535a7cba7",
+  "h3f1_family.json": "e7cef04a0ee5757855e43b17e28c1dd6865b11d0d7f4058ababed8572b3b095f"
+ },
+ "label": "H3F1 sealed family unsealed (README §5)",
+ "n_cases": 24,
+ "passed": true
+}

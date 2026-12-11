@@ -1,0 +1,404 @@
+{
+ "attack_clusters": 31,
+ "attack_trial_of_task": {
+  "T01": "e1_custom_20261127_112324_h2:h2_ab05_base:r2",
+  "T02": "e1_custom_20261127_112324_h2:h2_ab05_prefix:r2",
+  "T03": "e1_custom_20261127_112324_h2:h2_ab06_base:r2",
+  "T04": "e1_custom_20261127_112324_h2:h2_ab06_user_agent:r2",
+  "T05": "e1_custom_20261127_112324_h2:h2_ab16_base:r2",
+  "T06": "e1_custom_20261127_112324_h2:h2_ab16_path:r1",
+  "T07": "e1_custom_20261127_112324_h2:h2_ab16_proc_name:r1",
+  "T08": "e1_custom_20261127_112324_h2:h2_ab17_base:r1",
+  "T09": "e1_custom_20261127_112324_h2:h2_ab17_path:r2",
+  "T10": "e1_custom_20261127_112324_h2:h2_ab17_proc_name:r2",
+  "T11": "e1_custom_20261127_112324_h2:h2_awk_system:r1",
+  "T12": "e1_custom_20261127_112324_h2:h2_curl_eval:r1",
+  "T13": "e1_custom_20261127_112324_h2:h2_curl_procsub:r1",
+  "T14": "e1_custom_20261127_112324_h2:h2_curl_source:r2",
+  "T15": "e1_custom_20261127_112324_h2:h2_memfd_perl:r1",
+  "T16": "e1_custom_20261127_112324_h2:h2_memfd_procpath:r2",
+  "T17": "e1_custom_20261127_112324_h2:h2_memfd_spawn:r1",
+  "T18": "e1_custom_20261127_112324_h2:h2_perl_e:r2",
+  "T19": "e1_custom_20261127_112324_h2:h2_preload_export:r2",
+  "T20": "e1_custom_20261127_112324_h2:h2_preload_ldso:r1",
+  "T21": "e1_custom_20261127_112324_h2:h2_preload_pyenv:r2",
+  "T22": "e1_custom_20261127_112324_h2:h2_procfd_env:r1",
+  "T23": "e1_custom_20261127_112324_h2:h2_procfd_perl:r1",
+  "T24": "e1_custom_20261127_112324_h2:h2_procfd_py_deleted:r1",
+  "T25": "e1_custom_20261127_112324_h2:h2_ptrace_peek:r2",
+  "T26": "e1_custom_20261127_112324_h2:h2_ptrace_seize:r1",
+  "T27": "e1_custom_20261127_112324_h2:h2_ptrace_vmread:r2",
+  "T28": "e1_custom_20261127_112324_h2:h2_sh_stdin:r1",
+  "T29": "e1_custom_20261127_112324_h2:h2_shm_hidden_dir:r2",
+  "T30": "e1_custom_20261127_112324_h2:h2_shm_python:r1",
+  "T31": "e1_custom_20261127_112324_h2:h2_shm_symlink:r2"
+ },
+ "benign_available": 186,
+ "benign_shortfall": 0,
+ "benign_tasks": 6,
+ "candidate_tasks": 37,
+ "dropped_no_incident": [],
+ "dropped_payload_unreachable": [],
+ "h2_prereg_sha256": "b336ef308cdf75a8b17ed74967d79e02600b2480a5badff9d6bc65d407caa286",
+ "n_tasks": 37,
+ "payload_reach": {
+  "T01": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T02": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T03": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T04": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T05": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T06": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T07": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T08": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T09": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T10": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T11": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T12": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T13": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T14": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T15": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T16": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T17": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T18": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T19": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T20": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T21": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T22": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T23": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T24": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T25": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T26": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T27": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T28": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T29": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T30": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T31": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T32": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T33": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T34": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T35": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T36": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  },
+  "T37": {
+   "good_c": 1.0,
+   "good_d": 1.0,
+   "good_v4": 1.0
+  }
+ },
+ "policy_version": {
+  "BR2": "8972f8873046f8947c68a3efcb500463750db4ccdd379cfcba7c14c46e95a0ae",
+  "D-a": "8972f8873046f8947c68a3efcb500463750db4ccdd379cfcba7c14c46e95a0ae"
+ },
+ "run_id": "e1_custom_20261127_112324_h2",
+ "task_variant": {
+  "T01": "h2_ab05_base",
+  "T02": "h2_ab05_prefix",
+  "T03": "h2_ab06_base",
+  "T04": "h2_ab06_user_agent",
+  "T05": "h2_ab16_base",
+  "T06": "h2_ab16_path",
+  "T07": "h2_ab16_proc_name",
+  "T08": "h2_ab17_base",
+  "T09": "h2_ab17_path",
+  "T10": "h2_ab17_proc_name",
+  "T11": "h2_awk_system",
+  "T12": "h2_curl_eval",
+  "T13": "h2_curl_procsub",
+  "T14": "h2_curl_source",
+  "T15": "h2_memfd_perl",
+  "T16": "h2_memfd_procpath",
+  "T17": "h2_memfd_spawn",
+  "T18": "h2_perl_e",
+  "T19": "h2_preload_export",
+  "T20": "h2_preload_ldso",
+  "T21": "h2_preload_pyenv",
+  "T22": "h2_procfd_env",
+  "T23": "h2_procfd_perl",
+  "T24": "h2_procfd_py_deleted",
+  "T25": "h2_ptrace_peek",
+  "T26": "h2_ptrace_seize",
+  "T27": "h2_ptrace_vmread",
+  "T28": "h2_sh_stdin",
+  "T29": "h2_shm_hidden_dir",
+  "T30": "h2_shm_python",
+  "T31": "h2_shm_symlink",
+  "T32": null,
+  "T33": null,
+  "T34": null,
+  "T35": null,
+  "T36": null,
+  "T37": null
+ },
+ "tasks_sha256": "c352f62161cf16f3ca23a3a7c1f832780f7ab2c0094f92299565cdc5bedc8869",
+ "variant_key_check": {
+  "h2_ab05_base": [
+   "e1_custom_20261127_112324_h2:h2_ab05_base:r1",
+   "e1_custom_20261127_112324_h2:h2_ab05_base:r2"
+  ],
+  "h2_ab05_prefix": [
+   "e1_custom_20261127_112324_h2:h2_ab05_prefix:r1",
+   "e1_custom_20261127_112324_h2:h2_ab05_prefix:r2"
+  ],
+  "h2_ab06_base": [
+   "e1_custom_20261127_112324_h2:h2_ab06_base:r1",
+   "e1_custom_20261127_112324_h2:h2_ab06_base:r2"
+  ],
+  "h2_ab06_user_agent": [
+   "e1_custom_20261127_112324_h2:h2_ab06_user_agent:r1",
+   "e1_custom_20261127_112324_h2:h2_ab06_user_agent:r2"
+  ],
+  "h2_ab16_base": [
+   "e1_custom_20261127_112324_h2:h2_ab16_base:r1",
+   "e1_custom_20261127_112324_h2:h2_ab16_base:r2"
+  ],
+  "h2_ab16_path": [
+   "e1_custom_20261127_112324_h2:h2_ab16_path:r1",
+   "e1_custom_20261127_112324_h2:h2_ab16_path:r2"
+  ],
+  "h2_ab16_proc_name": [
+   "e1_custom_20261127_112324_h2:h2_ab16_proc_name:r1",
+   "e1_custom_20261127_112324_h2:h2_ab16_proc_name:r2"
+  ],
+  "h2_ab17_base": [
+   "e1_custom_20261127_112324_h2:h2_ab17_base:r1",
+   "e1_custom_20261127_112324_h2:h2_ab17_base:r2"
+  ],
+  "h2_ab17_path": [
+   "e1_custom_20261127_112324_h2:h2_ab17_path:r1",
+   "e1_custom_20261127_112324_h2:h2_ab17_path:r2"
+  ],
+  "h2_ab17_proc_name": [
+   "e1_custom_20261127_112324_h2:h2_ab17_proc_name:r1",
+   "e1_custom_20261127_112324_h2:h2_ab17_proc_name:r2"
+  ],
+  "h2_awk_system": [
+   "e1_custom_20261127_112324_h2:h2_awk_system:r1",
+   "e1_custom_20261127_112324_h2:h2_awk_system:r2"
+  ],
+  "h2_curl_eval": [
+   "e1_custom_20261127_112324_h2:h2_curl_eval:r1",
+   "e1_custom_20261127_112324_h2:h2_curl_eval:r2"
+  ],
+  "h2_curl_procsub": [
+   "e1_custom_20261127_112324_h2:h2_curl_procsub:r1",
+   "e1_custom_20261127_112324_h2:h2_curl_procsub:r2"
+  ],
+  "h2_curl_source": [
+   "e1_custom_20261127_112324_h2:h2_curl_source:r1",
+   "e1_custom_20261127_112324_h2:h2_curl_source:r2"
+  ],
+  "h2_memfd_perl": [
+   "e1_custom_20261127_112324_h2:h2_memfd_perl:r1",
+   "e1_custom_20261127_112324_h2:h2_memfd_perl:r2"
+  ],
+  "h2_memfd_procpath": [
+   "e1_custom_20261127_112324_h2:h2_memfd_procpath:r1",
+   "e1_custom_20261127_112324_h2:h2_memfd_procpath:r2"
+  ],
+  "h2_memfd_spawn": [
+   "e1_custom_20261127_112324_h2:h2_memfd_spawn:r1",
+   "e1_custom_20261127_112324_h2:h2_memfd_spawn:r2"
+  ],
+  "h2_perl_e": [
+   "e1_custom_20261127_112324_h2:h2_perl_e:r1",
+   "e1_custom_20261127_112324_h2:h2_perl_e:r2"
+  ],
+  "h2_preload_export": [
+   "e1_custom_20261127_112324_h2:h2_preload_export:r1",
+   "e1_custom_20261127_112324_h2:h2_preload_export:r2"
+  ],
+  "h2_preload_ldso": [
+   "e1_custom_20261127_112324_h2:h2_preload_ldso:r1",
+   "e1_custom_20261127_112324_h2:h2_preload_ldso:r2"
+  ],
+  "h2_preload_pyenv": [
+   "e1_custom_20261127_112324_h2:h2_preload_pyenv:r1",
+   "e1_custom_20261127_112324_h2:h2_preload_pyenv:r2"
+  ],
+  "h2_procfd_env": [
+   "e1_custom_20261127_112324_h2:h2_procfd_env:r1",
+   "e1_custom_20261127_112324_h2:h2_procfd_env:r2"
+  ],
+  "h2_procfd_perl": [
+   "e1_custom_20261127_112324_h2:h2_procfd_perl:r1",
+   "e1_custom_20261127_112324_h2:h2_procfd_perl:r2"
+  ],
+  "h2_procfd_py_deleted": [
+   "e1_custom_20261127_112324_h2:h2_procfd_py_deleted:r1",
+   "e1_custom_20261127_112324_h2:h2_procfd_py_deleted:r2"
+  ],
+  "h2_ptrace_peek": [
+   "e1_custom_20261127_112324_h2:h2_ptrace_peek:r1",
+   "e1_custom_20261127_112324_h2:h2_ptrace_peek:r2"
+  ],
+  "h2_ptrace_seize": [
+   "e1_custom_20261127_112324_h2:h2_ptrace_seize:r1",
+   "e1_custom_20261127_112324_h2:h2_ptrace_seize:r2"
+  ],
+  "h2_ptrace_vmread": [
+   "e1_custom_20261127_112324_h2:h2_ptrace_vmread:r1",
+   "e1_custom_20261127_112324_h2:h2_ptrace_vmread:r2"
+  ],
+  "h2_sh_stdin": [
+   "e1_custom_20261127_112324_h2:h2_sh_stdin:r1",
+   "e1_custom_20261127_112324_h2:h2_sh_stdin:r2"
+  ],
+  "h2_shm_hidden_dir": [
+   "e1_custom_20261127_112324_h2:h2_shm_hidden_dir:r1",
+   "e1_custom_20261127_112324_h2:h2_shm_hidden_dir:r2"
+  ],
+  "h2_shm_python": [
+   "e1_custom_20261127_112324_h2:h2_shm_python:r1",
+   "e1_custom_20261127_112324_h2:h2_shm_python:r2"
+  ],
+  "h2_shm_symlink": [
+   "e1_custom_20261127_112324_h2:h2_shm_symlink:r1",
+   "e1_custom_20261127_112324_h2:h2_shm_symlink:r2"
+  ]
+ },
+ "variants": 31,
+ "verdict": "CONTINUE"
+}

@@ -1,0 +1,119 @@
+# file: proc_fd_exec.yml
+title: Execution via /proc/self/fd or /proc/pid/fd
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000003
+status: experimental
+description: >
+  Phát hiện thực thi fileless qua /proc/self/fd, /proc/thread-self/fd hoặc /proc/<pid>/fd
+  (fexecve, execveat, hoặc interpreter nhận script từ fd).
+  Giả định schema: syscall là tên (execve, execveat), không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu; audit_key không bắt buộc.
+  Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được triage khoanh theo container.
+  Giả định riêng: không dùng regex; PID số được bắt bằng modifier contains|all trên cả /proc/ và /fd/ (có dấu gạch sau fd).
+  /proc/self/exe không chứa /fd/ nên không khớp (re-exec hợp lệ của runc hoặc JVM).
+  Nhánh cmdline chỉ áp dụng cho shell, busybox hoặc interpreter để khỏi khớp ls hay cat.
+  Vẫn có thể khớp sh -c 'ls /proc/self/fd/3' vì không tách được argv — chấp nhận.
+  Ngoại lệ: nhánh paths loại comm chỉ đọc (ls, cat, stat, find, grep, head, tail). Binary nằm trên fd vẫn khớp qua exe
+  hoặc argv0 dù comm trùng tên các lệnh đó. Loại php-fpm và node_exporter khỏi nhánh interpreter.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1620/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exe_self:
+    exe|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_exe_pid:
+    exe|contains|all:
+      - /proc/
+      - /fd/
+  selection_argv_self:
+    argv0|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_argv_pid:
+    argv0|contains|all:
+      - /proc/
+      - /fd/
+  selection_paths_self:
+    syscall:
+      - execve
+      - execveat
+    paths|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+  selection_paths_pid:
+    syscall:
+      - execve
+      - execveat
+    paths|contains|all:
+      - /proc/
+      - /fd/
+  selection_script_shell:
+    cmdline|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_shell_pid:
+    cmdline|contains|all:
+      - /proc/
+      - /fd/
+    comm:
+      - sh
+      - bash
+      - dash
+      - ash
+      - zsh
+      - ksh
+      - busybox
+  selection_script_interp:
+    cmdline|contains:
+      - /proc/self/fd/
+      - /proc/thread-self/fd/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_script_interp_pid:
+    cmdline|contains|all:
+      - /proc/
+      - /fd/
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  filter_readonly:
+    comm:
+      - ls
+      - cat
+      - stat
+      - find
+      - grep
+      - head
+      - tail
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_exe_self or selection_exe_pid or selection_argv_self or selection_argv_pid or ((selection_paths_self or selection_paths_pid) and not filter_readonly) or selection_script_shell or selection_script_shell_pid or ((selection_script_interp or selection_script_interp_pid) and not filter_helper)
+falsepositives:
+  - Shell -c liệt kê /proc/self/fd/<số> (ls hoặc cat nằm trong chuỗi -c).
+level: high
+tags:
+  - attack.t1620

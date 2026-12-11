@@ -1,0 +1,11 @@
+# D-171 F1 spike probe (Hermes, 2026-11-26; copied verbatim from out/falco_replay/f1_spike/probe.yaml). Replay diagnostics only.
+- rule: F1 any exec
+  desc: probe
+  condition: evt.type in (execve, execveat) and evt.dir = <
+  output: "EXEC proc=%proc.name cmd=%proc.cmdline cid=%container.id img=%container.image.repository cname=%container.name"
+  priority: WARNING
+- rule: F1 any event
+  desc: probe
+  condition: evt.num > 0 and evt.type = close
+  output: "EV %evt.type %proc.name"
+  priority: DEBUG

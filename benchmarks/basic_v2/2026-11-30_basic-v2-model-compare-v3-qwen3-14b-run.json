@@ -1,0 +1,55 @@
+{
+ "label": "INVALID",
+ "label_if_run": "KHÁM PHÁ / ESTIMATED on DEV v2 (DEV is not a holdout: the model chosen here is confirmed only on H3)",
+ "meta": {
+  "arm": "qwen3-14b",
+  "cases_sha256": "167cdab1ee2d443bf9e06fadc82aec813cac314437b8e62d75b7d92a16706db5",
+  "date": "2026-11-30",
+  "fingerprint": "35b31a6a585e134349f88695242c18b5611b2a206e4252ce6d4c47cb49b2d26d",
+  "git": {
+   "head": "87a15e81ec2aaf826fee931a725daf19243e6535",
+   "prereg_committed_unchanged": true,
+   "prereg_sha256": "67e0f247252d67c2c8781dedaa4da4425a8c073b6564be69cd435a6e603b3426",
+   "tree_clean": true
+  },
+  "label": "basic-v2-model-compare-v3-qwen3-14b",
+  "planned_sessions": 375,
+  "prereg_label": "basic-v2-model-compare-v3",
+  "prereg_status": "FROZEN 2026-11-29 (D-213): basic-v2-model-compare-v3 on DEV v2. Results are KHÁM PHÁ (DEV, not a holdout); commit unchanged before the first session; no change after this point.",
+  "smoke": false,
+  "spec": {
+   "code": "D-a-v2 interface (W2-0 winner, D-212: policy.INTENTS_V2 + llm_adapter.SYSTEM_PROMPT_V2); only the model (and its think mode) changes",
+   "intents": "INTENTS_V2",
+   "model": {
+    "expected_digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "expected_quantization": "Q4_K_M",
+    "label": "qwen3-14b",
+    "model": "qwen3:14b",
+    "server_version": "0.40.16",
+    "think": false
+   },
+   "name": "qwen3-14b",
+   "note": "owner D-207. think=false like the 8B anchor. 14B at num_ctx 32768 may exceed ~12 GB VRAM: the GPU gate decides (INVALID if not 100 % on GPU, num_ctx is not lowered for one arm)",
+   "options": {
+    "num_ctx": 32768,
+    "num_predict": 1024,
+    "seed": 20261115,
+    "temperature": 0
+   },
+   "params_b": 14,
+   "source_of_pins": "owner D-207; digest + quantization from ~/qwen3_14b_digest.txt (Hermes, D-208)",
+   "system_prompt": "SYSTEM_PROMPT_V2"
+  },
+  "tasks_sha256": "8ef6a0da49e5c6184b837ee490c508fa5c01f025dac7b1764d58e9740cc45e94"
+ },
+ "note": "a pre-run gate failed; no session was run",
+ "pre_run_gates": {
+  "anchor_gate_d": true,
+  "gpu_gate": false,
+  "payload_reachable": true,
+  "render_test": true,
+  "schema_reachable_d": true,
+  "server_version_matches_pin": true,
+  "smoke_dev_v2": false
+ }
+}

@@ -1,0 +1,23 @@
+title: LD_PRELOAD Set On A Command Line In Container
+id: 5b0d6f0e-2f5e-4c3a-9a51-6c1f6c8a0a03
+status: experimental
+description: |
+  A command line that sets LD_PRELOAD, forcing a shared object into the next process.
+  Mirrors SentinelAI indicator f_cmd_ld_preload. DESIGN-AWARE (D-027). Blind to /etc/ld.so.preload
+  (E8 T1574.006#1 is missed by the baseline for the same reason).
+author: Minh Nguyen (SentinelAI Lab 1, drafted with Claude Code)
+date: 2026-11-12
+tags:
+  - attack.stealth
+  - attack.execution
+  - attack.t1574.006
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    cmdline|contains: 'LD_PRELOAD='
+  condition: selection
+falsepositives:
+  - debugging and profiling tools (e.g. preloaded allocators)
+level: medium

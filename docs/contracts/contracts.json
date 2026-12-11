@@ -1,0 +1,129 @@
+{
+  "contracts_version": "1",
+  "note": "D-055 (ARCH_REVIEW Q3): data contracts kept NEXT TO the outputs; outputs are not changed, so `make verify` still byte-compares with benchmarks/reference. Paths are relative to $(OUT). Check: `make contracts`.",
+  "artefacts": {
+    "NormalizedEvent": {
+      "version": "1.0",
+      "producer": "sentinelai.parse_auditd / sentinelai.parse_falco",
+      "paths": ["events_auditd.jsonl", "events_falco.jsonl"],
+      "format": "jsonl",
+      "required": ["event_id", "run_id", "source", "ts_ns", "raw_ref", "host", "pid", "ppid", "exe", "comm", "cmdline",
+                   "pname", "pexe", "uid", "auid", "syscall", "success", "audit_key", "falco_rule", "falco_priority",
+                   "tags", "container_id", "in_container", "untrusted_text", "schema_version", "extra"],
+      "patterns": {"event_id": "^[0-9a-f]{40}$", "source": "^(falco|auditd)$"},
+      "constants": {"untrusted_text": true},
+      "trace": "raw_ref -> results/<run>/<file>:(line=N | audit(ts:serial))"
+    },
+    "ProcessContext": {
+      "version": "1",
+      "producer": "sentinelai.timeline",
+      "paths": ["timeline/processes.jsonl"],
+      "format": "jsonl",
+      "required": ["proc_id", "run_id", "ghost", "pid", "ppid", "parent_proc_id", "first_ts_ns", "last_ts_ns", "scopes",
+                   "container_source", "n_events", "syscalls", "reparents", "images"]
+    },
+    "SecurityIncident": {
+      "version": "1",
+      "producer": "sentinelai.timeline",
+      "paths": ["timeline/incidents.jsonl"],
+      "format": "jsonl",
+      "required": ["incident_id", "run_id", "scope", "root_proc_id", "t_start_ns", "t_end_ns", "n_events", "proc_ids",
+                   "syscalls", "audit_keys", "event_ids", "falco_alert_ids"],
+      "patterns": {"incident_id": "^[0-9a-f]{16}$"}
+    },
+    "FalcoAnchor": {
+      "version": "1",
+      "producer": "sentinelai.timeline (DetectionFinding for detector=falco)",
+      "paths": ["timeline/falco_anchors.jsonl"],
+      "format": "jsonl",
+      "required": ["falco_event_id", "run_id", "ts_ns", "rule", "priority", "scope", "status", "incident_id", "proc_id",
+                   "audit_event_id", "dt_ms", "match_on", "scope_match"]
+    },
+    "EventAssignment": {
+      "version": "1",
+      "producer": "sentinelai.timeline",
+      "paths": ["timeline/event_assign.tsv"],
+      "format": "tsv",
+      "required": ["event_id", "proc_id", "incident_id", "scope"]
+    },
+    "Trial": {
+      "version": "1",
+      "producer": "sentinelai.ground_truth (labels from manifests only, D-010)",
+      "paths": ["ground_truth/trials.csv"],
+      "format": "csv",
+      "required": ["trial_id", "run_id", "experiment", "ruleset", "run_tag", "kind", "technique", "technique_key", "tech_id",
+                   "family", "group", "novelty", "label", "negative_source", "rep", "start_ns", "end_ns", "exit_code",
+                   "token", "expected_scope", "telemetry_available", "link_method", "n_linked_incidents",
+                   "linked_incident_ids", "container_name"]
+    },
+    "IncidentLabel": {
+      "version": "1",
+      "producer": "sentinelai.ground_truth",
+      "paths": ["ground_truth/incident_labels.csv"],
+      "format": "csv",
+      "required": ["incident_id", "run_id", "scope", "label", "negative_source", "trial_id", "link_method", "n_events"]
+    },
+    "EventLabel": {
+      "version": "1",
+      "producer": "sentinelai.ground_truth",
+      "paths": ["ground_truth/event_labels.tsv"],
+      "format": "tsv",
+      "required": ["event_id", "run_id", "label", "trial_id", "negative_source"]
+    },
+    "FeatureVector": {
+      "version": "1",
+      "producer": "sentinelai.features",
+      "paths": ["features/windows.csv"],
+      "format": "csv",
+      "required": ["window_id", "run_id", "experiment", "ruleset", "run_tag", "scope", "t_start_ns", "label", "y",
+                   "eval_include", "attack_fraction", "trial_ids", "tech_ids", "families", "novelty", "negative_sources",
+                   "benign_trial_ids", "meta_falco_alerts", "meta_falco_max_priority", "meta_falco_rules"],
+      "feature_columns_from": "features/feature_list.json"
+    },
+    "FeatureList": {
+      "version": "1",
+      "producer": "sentinelai.features",
+      "paths": ["features/feature_list.json"],
+      "format": "json",
+      "required": ["window_s", "features"]
+    },
+    "Split": {
+      "version": "1",
+      "producer": "sentinelai.split",
+      "paths": ["split/split.csv"],
+      "format": "csv",
+      "required": ["window_id", "run_id", "role", "dev", "y", "label", "novelty", "tech_ids", "families", "negative_sources"]
+    },
+    "SplitManifest": {
+      "version": "1",
+      "producer": "sentinelai.split",
+      "paths": ["split/split_manifest.json"],
+      "format": "json",
+      "required": ["rules", "run_roles", "feature_sets", "primary_feature_set", "design_aware_features", "counts_by_role",
+                   "dev", "leak_check"]
+    },
+    "AnomalyPrediction": {
+      "version": "1",
+      "producer": "sentinelai.model",
+      "paths": ["models/scores.csv"],
+      "format": "csv",
+      "required": ["window_id", "role", "alert__baseline_rule", "alert__iforest__full", "alert__iforest__pre_e4",
+                   "score__baseline_rule", "score__iforest__full", "score__iforest__pre_e4"]
+    },
+    "ModelMetadata": {
+      "version": "1",
+      "producer": "sentinelai.model",
+      "paths": ["models/models_manifest.json"],
+      "format": "json",
+      "required": ["fp_budget", "n_train", "n_val", "primary_feature_set", "models", "sklearn_version", "numpy_version",
+                   "iforest_params", "baseline_indicators"]
+    },
+    "EvaluationResult": {
+      "version": "1",
+      "producer": "sentinelai.evaluate",
+      "paths": ["eval/results.json"],
+      "format": "json",
+      "required": ["configs", "subsets", "notes", "test_look"]
+    }
+  }
+}

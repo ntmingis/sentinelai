@@ -1,0 +1,21 @@
+{
+ "b": 0.75,
+ "chunking": {
+  "attack": "one chunk per technique: id, name ('Parent: Sub'), description without (Citation: ...); platforms Containers OR Linux; not revoked / deprecated",
+  "falco_docs": "highest heading level present (## else ### else whole page); front matter dropped except title; headings inside ``` fences ignored",
+  "rule_files": "one chunk per rule / macro / list item: name, desc, condition, output, items, tags"
+ },
+ "decisions": "D-042 (BM25 baseline; embedding ablation only if below threshold), D-043 (ATT&CK Containers+Linux, top-3 hit, MRR), D-101 (questions, structural chunks, two-gold = any), D-102 (highest heading level)",
+ "hit": "at least one gold chunk ranked <= top_k",
+ "idf": "ln(1 + (N - n + 0.5) / (n + 0.5))",
+ "k1": 1.2,
+ "mrr": "mean over questions of 1 / rank of the first gold chunk in the full ranking (0 if no gold chunk at all)",
+ "query_terms": "each distinct query token once",
+ "threshold": {
+  "hits_at_least": 11,
+  "of": 13
+ },
+ "ties": "score descending, then chunk id ascending",
+ "tokenizer": "lower-case, tokens = regex [a-z0-9]+ (no stemming, no stop words)",
+ "top_k": 3
+}

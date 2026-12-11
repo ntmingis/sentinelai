@@ -1,0 +1,23 @@
+title: Linux Fileless Execution from /proc/self/fd
+id: 2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e
+status: experimental
+description: >
+  Phát hiện thực thi binary từ đường dẫn ảo /proc/self/fd, dấu hiệu của
+  payload được nạp qua file descriptor kế thừa mà không ghi xuống đĩa.
+references:
+  - https://systemtwosecurity.com/detections/019ee358-0a3f-719d-9d36-4a40dea142f4
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_paths:
+    paths|startswith: '/proc/self/fd/'
+  condition: selection_paths
+falsepositives:
+  - Some legitimate programs may execute from /proc/self/fd (rare)
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1055

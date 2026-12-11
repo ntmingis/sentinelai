@@ -1,0 +1,385 @@
+{
+ "chunks_by_source": {
+  "attack_enterprise": 369,
+  "falcodoc_default_macros": 20,
+  "falcodoc_rules_basic_elements": 5,
+  "falcodoc_rules_conditions": 5,
+  "falcodoc_rules_controlling_rules": 3,
+  "falcodoc_rules_custom_ruleset": 9,
+  "falcodoc_rules_default_custom": 5,
+  "falcodoc_rules_exceptions": 5,
+  "falcodoc_rules_fspath": 2,
+  "falcodoc_rules_index": 1,
+  "falcodoc_rules_overriding": 7,
+  "falcodoc_rules_style_guide": 3,
+  "falcodoc_supported_fields": 9,
+  "lab_custom_rules_v1": 15,
+  "rules_falco_incubating_rules": 167,
+  "rules_falco_rules": 162,
+  "rules_falco_sandbox_rules": 286
+ },
+ "config": {
+  "b": 0.75,
+  "chunking": {
+   "attack": "one chunk per technique: id, name ('Parent: Sub'), description without (Citation: ...); platforms Containers OR Linux; not revoked / deprecated",
+   "falco_docs": "highest heading level present (## else ### else whole page); front matter dropped except title; headings inside ``` fences ignored",
+   "rule_files": "one chunk per rule / macro / list item: name, desc, condition, output, items, tags"
+  },
+  "decisions": "D-042 (BM25 baseline; embedding ablation only if below threshold), D-043 (ATT&CK Containers+Linux, top-3 hit, MRR), D-101 (questions, structural chunks, two-gold = any), D-102 (highest heading level)",
+  "hit": "at least one gold chunk ranked <= top_k",
+  "idf": "ln(1 + (N - n + 0.5) / (n + 0.5))",
+  "k1": 1.2,
+  "mrr": "mean over questions of 1 / rank of the first gold chunk in the full ranking (0 if no gold chunk at all)",
+  "query_terms": "each distinct query token once",
+  "threshold": {
+   "hits_at_least": 11,
+   "of": 13
+  },
+  "ties": "score descending, then chunk id ascending",
+  "tokenizer": "lower-case, tokens = regex [a-z0-9]+ (no stemming, no stop words)",
+  "top_k": 3
+ },
+ "corpus_ledger_sha256": "67b550631d0f1550f7ce6d8b6091f248d131361dda8e3fc4f217ddb12eb07cd6",
+ "hits": 12,
+ "mrr": 0.8103,
+ "n": 13,
+ "n_chunks": 1073,
+ "preregistration": {
+  "files": {
+   "rag/bm25_config.json": {
+    "committed_unchanged": true,
+    "sha256": "24d62f85a5464bc0669b2b0b6712ba7b8314eb1dbb0669fab48e27f17b0d47cc"
+   },
+   "rag/questions.json": {
+    "committed_unchanged": true,
+    "sha256": "6a6a8de6f01fafd9f8d221c6d104e65fae1aee1e8721ef5daad4b91c5fceff0e"
+   },
+   "rag/questions_ledger.tsv": {
+    "committed_unchanged": true,
+    "sha256": "7a71fadb40ad35bb54a6c3bc7eedcbae940975d889980dab4259577b752cd90e"
+   }
+  },
+  "git_head": "06937f3da055805cef1df3c6c11aad2403a19930"
+ },
+ "questions": [
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "rules_falco_rules::rule:Fileless execution via memfd_create"
+   ],
+   "hit": true,
+   "qid": "Q1",
+   "query": "What does the Falco rule \"Fileless execution via memfd_create\" detect and what is its condition?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "rules_falco_rules::rule:Fileless execution via memfd_create",
+     "score": 34.9466
+    },
+    {
+     "id": "falcodoc_rules_basic_elements::h:Rules",
+     "score": 21.5261
+    },
+    {
+     "id": "falcodoc_rules_custom_ruleset::h:Rules Structure",
+     "score": 21.1515
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 2,
+   "gold": [
+    "rules_falco_rules::macro:known_memfd_execution_processes"
+   ],
+   "hit": true,
+   "qid": "Q2",
+   "query": "Which processes are excluded by the macro known_memfd_execution_processes?",
+   "rr": 0.5,
+   "top": [
+    {
+     "id": "rules_falco_rules::rule:Fileless execution via memfd_create",
+     "score": 21.089
+    },
+    {
+     "id": "rules_falco_rules::macro:known_memfd_execution_processes",
+     "score": 20.835
+    },
+    {
+     "id": "rules_falco_sandbox_rules::rule:Web Server Spawned Shell",
+     "score": 16.0962
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 2,
+   "gold": [
+    "falcodoc_rules_exceptions::h:Rule Exceptions",
+    "falcodoc_rules_overriding::h:Overview"
+   ],
+   "hit": true,
+   "qid": "Q3",
+   "query": "How do I add an exception to an existing Falco rule without editing the default rules file?",
+   "rr": 0.5,
+   "top": [
+    {
+     "id": "falcodoc_rules_overriding::h:Appending to existing rules using `append` key (deprecated)",
+     "score": 31.1698
+    },
+    {
+     "id": "falcodoc_rules_overriding::h:Overview",
+     "score": 28.4068
+    },
+    {
+     "id": "falcodoc_rules_controlling_rules::h:Disable Default Rules",
+     "score": 27.0851
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 5,
+   "gold": [
+    "falcodoc_supported_fields::h:Field Class: process"
+   ],
+   "hit": false,
+   "qid": "Q4",
+   "query": "What is the difference between proc.exe, proc.exepath and proc.name in Falco?",
+   "rr": 0.2,
+   "top": [
+    {
+     "id": "rules_falco_rules::rule:Fileless execution via memfd_create",
+     "score": 16.6048
+    },
+    {
+     "id": "rules_falco_rules::rule:Drop and execute new binary in container",
+     "score": 14.6792
+    },
+    {
+     "id": "rules_falco_rules::rule:Execution from /dev/shm",
+     "score": 14.6685
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 3,
+   "gold": [
+    "falcodoc_supported_fields::h:Field Class: process"
+   ],
+   "hit": true,
+   "qid": "Q5",
+   "query": "Which Falco field indicates that a process executable was loaded from a memfd?",
+   "rr": 0.3333,
+   "top": [
+    {
+     "id": "falcodoc_rules_conditions::h:Syscall event context and metadata",
+     "score": 21.2339
+    },
+    {
+     "id": "falcodoc_rules_conditions::h:Transformers",
+     "score": 15.8377
+    },
+    {
+     "id": "falcodoc_supported_fields::h:Field Class: process",
+     "score": 15.6514
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "falcodoc_supported_fields::h:Field Class: process",
+    "rules_falco_rules::rule:Drop and execute new binary in container"
+   ],
+   "hit": true,
+   "qid": "Q6",
+   "query": "Which Falco rule detects a binary that was not part of the container image being executed (drift)?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "rules_falco_rules::rule:Drop and execute new binary in container",
+     "score": 24.0579
+    },
+    {
+     "id": "falcodoc_rules_basic_elements::h:Rules",
+     "score": 23.6749
+    },
+    {
+     "id": "rules_falco_sandbox_rules::rule:Container Drift Detected (open+create)",
+     "score": 22.9141
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "attack_enterprise::tech:T1620"
+   ],
+   "hit": true,
+   "qid": "Q7",
+   "query": "Which ATT&CK technique describes loading and executing code directly in memory without writing it to disk?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "attack_enterprise::tech:T1620",
+     "score": 26.7169
+    },
+    {
+     "id": "attack_enterprise::tech:T1059.001",
+     "score": 21.3676
+    },
+    {
+     "id": "rules_falco_rules::rule:Fileless execution via memfd_create",
+     "score": 17.5827
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "attack_enterprise::tech:T1574.006"
+   ],
+   "hit": true,
+   "qid": "Q8",
+   "query": "Which ATT&CK technique covers hijacking the dynamic linker with LD_PRELOAD?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "attack_enterprise::tech:T1574.006",
+     "score": 35.4553
+    },
+    {
+     "id": "lab_custom_rules_v1::rule:LAB Process started with LD_PRELOAD in container",
+     "score": 23.5638
+    },
+    {
+     "id": "attack_enterprise::tech:T1056.004",
+     "score": 15.8867
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "attack_enterprise::tech:T1055.008"
+   ],
+   "hit": true,
+   "qid": "Q9",
+   "query": "Which ATT&CK technique covers process injection using ptrace system calls?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "attack_enterprise::tech:T1055.008",
+     "score": 26.7675
+    },
+    {
+     "id": "rules_falco_rules::rule:PTRACE attached to process",
+     "score": 18.0783
+    },
+    {
+     "id": "attack_enterprise::tech:T1055.014",
+     "score": 17.4554
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "lab_custom_rules_v1::rule:LAB Shell reading script from downloader pipe in container"
+   ],
+   "hit": true,
+   "qid": "Q10",
+   "query": "Which lab rule detects a shell reading a script piped from curl or wget inside a container?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "lab_custom_rules_v1::rule:LAB Shell reading script from downloader pipe in container",
+     "score": 42.0787
+    },
+    {
+     "id": "lab_custom_rules_v1::rule:LAB Download piped to shell in container",
+     "score": 34.5694
+    },
+    {
+     "id": "lab_custom_rules_v1::list:lab_downloaders",
+     "score": 21.1502
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "rules_falco_rules::rule:Execution from /dev/shm"
+   ],
+   "hit": true,
+   "qid": "Q11",
+   "query": "Which Falco rule detects a file being executed from the shared-memory directory /dev/shm?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "rules_falco_rules::rule:Execution from /dev/shm",
+     "score": 33.46
+    },
+    {
+     "id": "attack_enterprise::tech:T1027.011",
+     "score": 22.2914
+    },
+    {
+     "id": "rules_falco_incubating_rules::rule:Create files below dev",
+     "score": 22.2545
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "lab_custom_rules_v1::rule:LAB Exec via proc fd in container"
+   ],
+   "hit": true,
+   "qid": "Q12",
+   "query": "Which lab rule detects a process executed through a file descriptor path such as /proc/self/fd/N or /dev/fd/N inside a container?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "lab_custom_rules_v1::rule:LAB Exec via proc fd in container",
+     "score": 31.2087
+    },
+    {
+     "id": "falcodoc_rules_conditions::h:Syscall event context and metadata",
+     "score": 27.6333
+    },
+    {
+     "id": "rules_falco_rules::rule:Execution from /dev/shm",
+     "score": 26.2899
+    }
+   ]
+  },
+  {
+   "first_gold_rank": 1,
+   "gold": [
+    "lab_custom_rules_v1::rule:LAB Interpreter inline code in container"
+   ],
+   "hit": true,
+   "qid": "Q13",
+   "query": "Which lab rule detects a script interpreter such as python, perl or node running inline code passed with -c or -e in a container?",
+   "rr": 1.0,
+   "top": [
+    {
+     "id": "lab_custom_rules_v1::rule:LAB Interpreter inline code in container",
+     "score": 50.9438
+    },
+    {
+     "id": "lab_custom_rules_v1::list:lab_interpreters",
+     "score": 24.6256
+    },
+    {
+     "id": "rules_falco_sandbox_rules::rule:Reverse Shell from Web Server",
+     "score": 21.9869
+    }
+   ]
+  }
+ ],
+ "threshold": {
+  "hits_at_least": 11,
+  "of": 13
+ },
+ "verdict": "PASS"
+}

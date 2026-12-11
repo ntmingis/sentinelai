@@ -1,0 +1,14 @@
+qid	query	gold_chunk_ids
+Q1	What does the Falco rule "Fileless execution via memfd_create" detect and what is its condition?	rules_falco_rules::rule:Fileless execution via memfd_create
+Q2	Which processes are excluded by the macro known_memfd_execution_processes?	rules_falco_rules::macro:known_memfd_execution_processes
+Q3	How do I add an exception to an existing Falco rule without editing the default rules file?	falcodoc_rules_exceptions::h:Rule Exceptions;falcodoc_rules_overriding::h:Overview
+Q4	What is the difference between proc.exe, proc.exepath and proc.name in Falco?	falcodoc_supported_fields::h:Field Class: process
+Q5	Which Falco field indicates that a process executable was loaded from a memfd?	falcodoc_supported_fields::h:Field Class: process
+Q6	Which Falco rule detects a binary that was not part of the container image being executed (drift)?	falcodoc_supported_fields::h:Field Class: process;rules_falco_rules::rule:Drop and execute new binary in container
+Q7	Which ATT&CK technique describes loading and executing code directly in memory without writing it to disk?	attack_enterprise::tech:T1620
+Q8	Which ATT&CK technique covers hijacking the dynamic linker with LD_PRELOAD?	attack_enterprise::tech:T1574.006
+Q9	Which ATT&CK technique covers process injection using ptrace system calls?	attack_enterprise::tech:T1055.008
+Q10	Which lab rule detects a shell reading a script piped from curl or wget inside a container?	lab_custom_rules_v1::rule:LAB Shell reading script from downloader pipe in container
+Q11	Which Falco rule detects a file being executed from the shared-memory directory /dev/shm?	rules_falco_rules::rule:Execution from /dev/shm
+Q12	Which lab rule detects a process executed through a file descriptor path such as /proc/self/fd/N or /dev/fd/N inside a container?	lab_custom_rules_v1::rule:LAB Exec via proc fd in container
+Q13	Which lab rule detects a script interpreter such as python, perl or node running inline code passed with -c or -e in a container?	lab_custom_rules_v1::rule:LAB Interpreter inline code in container

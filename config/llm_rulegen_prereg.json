@@ -1,0 +1,139 @@
+{
+ "schema": "sentinelai.llm_rulegen_prereg/v1",
+ "decision": "D-199 (owner 2026-11-27: \"duyệt cả 3 đi\", item 2); D-200 (owner 2026-11-28: \"uyệt theo khuyến nghị nhưng phải đẩy bảo mật lên cao nhất\" — design approved, Q-D199-3, with the security requirements below)",
+ "status": "DRAFT 2026-11-28: design approved by the owner (D-200) but NOT frozen; no model has been run; freeze needs: every PENDING pin filled (Foundation-Sec pins filled D-203; qwen3 / gemma3 pins still to copy), the prompt file written and hashed, the holdout lab run planned (owner, sudo) and sealed",
+ "adr": "docs/architecture/ADR-010-local-llm-rulegen.md",
+ "question": "Can a local LLM write Falco rules that detect the E10 attacker behaviours the live rule set missed (AB16, AB17, AB05, AB06), including renamed variants it has never seen, on a NEW holdout, with fewer or equal false positives than the lab baseline?",
+ "models": {
+  "candidates": [
+   "qwen3:8b",
+   "gemma3:12b",
+   "foundation-sec-1.1-8b-instruct (Q-D199-4, see security_model)"
+  ],
+  "optional": "superseded by D-200: the security-tuned model is Foundation-Sec-1.1-8B-Instruct (owner-named, Q-D199-4)",
+  "transport": "local Ollama only (D-072: external LLM APIs stay locked); model digest recorded before the first call",
+  "decoding": {
+   "temperature": 0,
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "num_predict": "fixed before freeze from a DEV smoke (not from holdout)"
+  },
+  "claude": "Claude does not write candidate rules here (Claude builds the harness: conflict of interest)",
+  "security_model": {
+   "name": "Foundation-Sec-1.1-8B-Instruct",
+   "publisher": "Cisco Foundation AI (owner statement, D-200)",
+   "source_repo": "fdtn-ai/Foundation-Sec-1.1-8B-Instruct-Q8_0-GGUF",
+   "source_revision": "02a3d8902fa521a170e98158642c6029f78c2392",
+   "file": "foundation-sec-1.1-8b-instruct-q8_0.gguf",
+   "file_size": 8540841088,
+   "format": "gguf",
+   "quantization": "Q8_0",
+   "licence": "Llama 3.1 Community License (Meta) + Apache-2.0 for the parts Cisco changed",
+   "licence_source": "Hermes 2026-11-28 (~/foundation_sec_PROVENANCE.json: upstream NOTICE.md; Hugging Face cardData license=other); D-203. Claude did not open the licence texts",
+   "licence_to_check": "answered D-203: the Llama 3.1 Community License applies in addition to Apache-2.0; before freeze record which of its terms bind this use (acceptable-use policy, attribution / naming, redistribution: SentinelAI does not redistribute the weights)",
+   "gguf_sha256": "ea401b43ee9e79607ae34157e88c3b03c468b50b5f4194e7c82b9e3130e0b2e5",
+   "gguf_sha256_check": "VERIFIED by Hermes 2026-11-28: local file sha256 == Hugging Face LFS sha256 (sha256_match true); before the run sentinelai.rulegen_guard.check_gguf() re-checks the local file (GGUF magic + sha256). Key renamed model_sha256 -> gguf_sha256 (D-203) to match rulegen_guard.preflight()",
+   "ollama_tag": "foundation-sec-1.1:8b-instruct-q8_0",
+   "ollama_digest": "ae602c06530a40b3c6a972ac3eed26d7bee5d677d810b7b109d1d52f2c5b10c5",
+   "ollama_server_version": "0.40.16",
+   "modelfile": "FROM the local .gguf only: no ADAPTER, no remote pull; the Modelfile text and sha256 recorded before freeze",
+   "chat_template": "upstream chat_template.jinja: <|system|>/<|user|>/<|assistant|>, eos <|end_of_text|> (Modelfile TEMPLATE mirrors it)",
+   "provenance": "Hermes 2026-11-28 (downloaded, sha256 compared with HF LFS, 1-question public CVE smoke at temperature 0): recorded D-203; the smoke is not data for this experiment"
+  },
+  "pins_for_existing_models": "qwen3:8b and gemma3:12b: ollama_digest copied from the earlier pins before freeze; GGUF sha256 = the Ollama model blob (sha256-named) recorded by Hermes",
+  "allowed_repos": [
+   "fdtn-ai/Foundation-Sec-1.1-8B-Instruct-Q8_0-GGUF"
+  ],
+  "allowed_repos_note": "official Hugging Face repos for GGUF files (D-203, filled from Hermes provenance); qwen3:8b and gemma3:12b come from the Ollama library and are pinned by pins_for_existing_models"
+ },
+ "inputs_to_model": {
+  "allowed": [
+   "behaviour description: name + summary of AB16, AB17, AB05, AB06 from datasets/attacker_behaviors/behaviors.yaml (public-source wording)",
+   "Falco field reference: the field names that appear in the pinned default rules and in the live run's output_fields",
+   "telemetry of the E10 trials (all 10 variants, already scored D-198): per process event the fields proc.name, proc.pname, proc.aname[2], proc.exepath, evt.arg.flags, container.image.repository, and argv with every trial token, capture token, container id and host name REMOVED (sentinelai.redact + token regex), plus the E10 live result per variant (detected / not detected)",
+   "the pinned default rule file and the lab rule file (so the model does not duplicate them)"
+  ],
+  "forbidden": [
+   "any trial token (e10_…, e10cap_…) or holdout token",
+   "any holdout value (new names, paths, prefixes, user agents) or holdout result",
+   "E8, E9 captures, the TEST split, H2 data"
+  ],
+  "prompt": "one fixed prompt file (datasets/llm_rulegen/PROMPT.md, to be written), sha256 pinned at freeze; same prompt for every model"
+ },
+ "selection_rule": {
+  "unit": "one rule file per (model, seed)",
+  "on_dev_only": "DEV = the E10 run e1_custom_20261127_114013_e10 (already seen) + its replay (R4F replay D-199)",
+  "steps": [
+   "S1 static: rule_audit_demo R0 (falco -V with the pinned default rules) PASS and L0 safe read PASS; else the file is dropped",
+   "S2 static: R2 (exception branches on attacker-settable fields) = 0 POTENTIAL_BYPASS and R3 (ATT&CK ids in the pinned bundle) PASS; else dropped",
+   "S3 DEV replay: replay the E10 captures with default + lab + the file; keep the file with the most DEV variants detected; ties -> fewest DEV alerts outside every trial window; ties -> lowest seed",
+   "one file per model goes to the holdout; a model with no file left after S1-S2 is reported as NO_VALID_RULE (counted as 0 detection, never dropped silently)"
+  ],
+  "fixed_before": "the holdout run exists; nobody looks at holdout captures before every model's file is chosen and its sha256 is written to the ledger"
+ },
+ "holdout": {
+  "run": "a NEW lab run (owner, sudo), after H2; never shown to any model or to Claude before scoring",
+  "positives": "4 behaviours x (base + at least 2 NEW renamings per renamed field, values chosen and sealed by the owner / Hermes with sha256 before rule generation) x 5 reps",
+  "benign": "at least 20 benign windows that look like the behaviours: legitimate grep on application logs, curl health checks, shell scripts that start tools, a copied binary run by a package step",
+  "capture": "one capture per trial window, capture file large enough that the size limit is never reached (E10 hit it twice), container created inside the window (F1-bis); audit slice must cover the whole run (E10 lost 523 s of audit.log, D-199); live alert and audit slices are cut with sentinelai/log_slice.py (every rotated file, auditd serial continuity, fail closed; the max serial jump is fixed from the smoke before the main run)",
+  "seal": "holdout values (sha256 of each new renamed value) and the capture sha256 list recorded with a time stamp in the ledger BEFORE rule generation (security.4_data_isolation); scoring only after every model's file is chosen"
+ },
+ "scoring": {
+  "rule_sets": {
+   "baseline": "Falco default + lab rules, as in the E10 live run",
+   "candidate": "Falco default + lab rules + the model's chosen file (so the gain over the baseline is measured on the same replay)"
+  },
+  "replay": "sentinelai.falco_replay, config/falco_replay_diag_nosock.yaml, non-root, 2 replays per capture",
+  "validity": "per capture as in config/falco_r4f_v2_prereg.json (DRAFT, D-200): C4, C2, parity of ALL live alerts in the window (C1a_all / C1b_all); > 20 % invalid -> INVALID_REPLAY, nothing reported",
+  "attribution": "E10 rule: window [start - 2000 ms, end + 2000 ms] AND trial token in proc.cmdline / proc.pcmdline / output; for rules whose output lacks the token, the token is looked up in the alert's process ancestry fields only if the rule output carries them (no time-only attribution)",
+  "D1": "detection: share of valid positive captures with >= 1 attributed alert from the candidate's OWN file; Wilson 95 %; per behaviour and per renamed field; also base vs renamed retention as in E10",
+  "F1": "false positives: benign captures with >= 1 alert from the candidate's own file (Wilson 95 %) and total such alerts",
+  "comparison": "paired per capture against the baseline (exact McNemar counts reported, no p-value claim with n this small); report only",
+  "static": "rule_audit_demo R0-R3 and R6 on the chosen file",
+  "threshold": "report only; a file is labelled REVIEW_CANDIDATE iff R0 PASS, R2 PASS, F1 = 0 benign captures with a FP, and D1 > baseline on at least one behaviour; the label is NOT a deployment"
+ },
+ "deployment": "no generated rule is ever loaded on the live sensor automatically; a human reviewer decides, rule by rule, after reading the rule and the holdout result",
+ "stopping_rules": [
+  "each model's chosen file is scored on the holdout ONCE (ledger of sha256)",
+  "no prompt, seed, selection or threshold change after any holdout capture is replayed; a change needs a new prereg and a new holdout",
+  "a model that times out or returns no YAML counts as NO_VALID_RULE"
+ ],
+ "limitations": [
+  "small n (5 reps per variant): Wilson intervals are wide; no ranking of models",
+  "models may have seen public Falco rules in training: detection on lab behaviours is not general skill",
+  "the DEV telemetry includes the E10 renamed variants: holdout renamings must be new values, else the test measures memory",
+  "one VM, one Falco version (0.45.2)"
+ ],
+ "open_questions_for_owner": [
+  "Q-D199-3: answered D-200 (design approved; freeze still pending)",
+  "Q-D199-4: answered D-200 (Foundation-Sec-1.1-8B-Instruct); pins filled D-203 from Hermes provenance; licence = Llama 3.1 Community License + Apache-2.0 (Cisco changes)",
+  "Q-D200-1 / Q-D200-2: see docs/STATE.md session 27"
+ ],
+ "security": {
+  "decision": "D-200; every item is a refusal condition (fail closed). Code: sentinelai/rulegen_guard.py, sentinelai/log_slice.py; tests: tests/test_rulegen_guard.py, tests/test_log_slice.py",
+  "1_provenance": {
+   "official_repo_only": "source_repo must be in allowed_repos (filled before freeze); re-uploads, merges and community quantisations are refused",
+   "format": "GGUF only (no pickle, no PyTorch .bin / .pt, no code, no trust_remote_code)",
+   "pins": "GGUF sha256 + Ollama manifest digest per model; Ollama server 0.40.16",
+   "network": "no default route (IPv4 / IPv6) on the VM during the run: rulegen_guard.preflight() reads /proc/net/route and /proc/net/ipv6_route and refuses; the endpoint must be the D-077 host-only allowlist",
+   "runner": "refuses to start (and to continue after a resume) when any preflight reason is non-empty; the reasons are written to the audit log"
+  },
+  "2_untrusted_rules": {
+   "guard": "rulegen_guard.check_rule_file(): all-or-nothing per file; REJECTED on YAML that does not parse (safe loader, no anchors / aliases / duplicate keys, <= 16 KB, depth <= 8), enabled / override / append / exceptions / skip-if-unknown-filter / warn_evttypes / version keys, any item other than a new rule / macro / list, a name colliding with a pinned default or lab item or lacking the LLMGEN / llmgen_ prefix, output / desc with a shell command, URL, IP, control or non-ASCII char, length limits, fields outside config/rulegen_field_allowlist.json (proc.env in output refused), source other than syscall",
+   "validate": "falco -V inside bwrap (all namespaces unshared incl. network, only /usr + loader cache + a throw-away dir visible, no /home, /etc/falco, /run; rlimits; 90 s timeout) with the pinned default + lab rules; candidate errors OR warnings -> REJECTED; a sandbox that cannot run -> REJECTED",
+   "never_live": "no generated file is ever written to a Falco directory or loaded by the running sensor; rulegen_guard has no restart / signal / falcoctl path (tested)"
+  },
+  "3_no_auto_deploy": "ACCEPTED means replay / lab use only; export_for_review() writes under out/llm_rulegen/review/ with a NOT DEPLOYED header; loading on a real configuration needs an owner D entry per file",
+  "4_data_isolation": {
+   "seal": "the holdout (capture sha256 list + sha256 of every new renamed value) is sealed with a time stamp BEFORE any generation; rulegen_guard.check_seal() refuses generation otherwise, and refuses when a generation input is a holdout capture",
+   "no_holdout_in_prompt": "rulegen_guard.leaks_holdout() refuses a prompt that contains any sealed value (sha256 of tokens and token runs)",
+   "redaction": "rulegen_guard.prepare_model_input(): drops user / group / container id / host / environment fields, removes run and capture tokens (explicit list + pattern) and container ids, runs sentinelai.redact.Redactor, then fails closed if sentinelai.identity_scan or the extra token / IP / id checks still see anything (tests: tests/test_rulegen_guard.py::Isolation)"
+  },
+  "5_audit_log": "rulegen_guard.AuditLog: append-only JSONL (0600, under out/, PRIVATE) with a sha256 hash chain; per generation: model, digest, seed, prompt, raw output, their sha256, the extracted file sha256, verdict and every rejection reason per rule; verify_chain() before scoring",
+  "6_infrastructure": "owner / Hermes checks recorded in docs/STATE.md (session 27) before the holdout run: temporary sudo rule removed, Claude still has no sudo, Ollama listens on host-only only",
+  "7_publication": "before the first push: Q-D181-1 (6 real-data lines in unpushed history) must be resolved by the owner"
+ }
+}

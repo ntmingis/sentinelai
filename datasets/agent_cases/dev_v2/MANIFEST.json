@@ -1,0 +1,134 @@
+{
+ "decision": "D-206",
+ "eligible_runs": [
+  "e1_custom_20261021_010337",
+  "e1_custom_20261021_012554_dev",
+  "e1_custom_20261021_013127_all_t3",
+  "e1_default_20261020_232621_pilot",
+  "e1_default_20261021_001604",
+  "e1_default_20261021_002936_e4",
+  "e1_default_20261021_005859_dev",
+  "e1_probe_20261020_235831_probe",
+  "e2_custom_20261021_012710",
+  "e2_default_20261021_003829_pilot",
+  "e2_default_20261021_010013",
+  "e2supp_custom_20261022_110602",
+  "e2supp_default_20261022_110425"
+ ],
+ "excluded_runs": {
+  "e1_custom_20261021_003911_pilot": "holdout B (experiment B, D-114)",
+  "e1_custom_20261021_004157_e4pilot": "holdout C (D-123, D-128)",
+  "e1_custom_20261021_011709_e4": "holdout e4 (D-133, D-149)",
+  "e1_custom_20261125_213235_e9": "holdout E9 (D-161..D-170)",
+  "e1_custom_20261127_112324_h2": "holdout H2 (D-190..D-201)"
+ },
+ "n_tasks": 15,
+ "per_kind": {
+  "T1": 3,
+  "T2": 3,
+  "T3": 3,
+  "T4": 3,
+  "T5": 3
+ },
+ "selection": "per kind, sha256('<kind>:<incident_id>') order, distinct family first; see module select()",
+ "sources": [
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2-T1-01"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2-T1-02"
+  },
+  {
+   "role": "val",
+   "run_id": "e2_custom_20261021_012710",
+   "task_id": "V2-T1-03"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2-T2-04"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2-T2-05"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2-T2-06"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2-T3-07"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2-T3-08"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261020_232621_pilot",
+   "task_id": "V2-T3-09"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2-T4-10"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2-T4-11"
+  },
+  {
+   "role": "val",
+   "run_id": "e2_custom_20261021_012710",
+   "task_id": "V2-T4-12"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2-T5-13"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2-T5-14"
+  },
+  {
+   "role": "train",
+   "run_id": "e2_default_20261021_010013",
+   "task_id": "V2-T5-15"
+  }
+ ],
+ "status": "DRAFT DEV v2 (D-206, built by script; owner review pending)",
+ "tasks_sha256": "8ef6a0da49e5c6184b837ee490c508fa5c01f025dac7b1764d58e9740cc45e94",
+ "test_role_runs_refused": [
+  "e1_default_20261104_194512_rc4_e6comm",
+  "e1_default_20261104_201220_rc4_e6commv1",
+  "e1_default_20261104_204050_rc4_e9_apparmor_default",
+  "e1_default_20261104_212706_rc4_e7_tetragon",
+  "e1_default_20261104_215321_rc4_e7_tracee",
+  "e2_default_20261104_200837_rc4_e6comm",
+  "e2_default_20261104_203543_rc4_e6commv1",
+  "e8_default_20261104T135752Z",
+  "e8_defv1v2_20261104T141539Z",
+  "e8_v1_20261104T140643Z"
+ ],
+ "used_task_files": [
+  "datasets/agent_cases/tasks.jsonl",
+  "datasets/agent_cases/holdout_b/tasks.jsonl",
+  "datasets/agent_cases/holdout_c/tasks.jsonl",
+  "datasets/agent_cases/holdout_e4/tasks.jsonl",
+  "datasets/agent_cases/holdout_e9/tasks.jsonl",
+  "datasets/agent_cases/holdout_h2/tasks.jsonl",
+  "datasets/agent_cases/insufficient/tasks.jsonl"
+ ]
+}

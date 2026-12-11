@@ -1,0 +1,394 @@
+{
+  "contracts_version": "1",
+  "note": "D-061 (part 2): agent-side data contracts, kept NEXT TO the code like contracts.json (D-055 Q3). They describe records the agent loop produces or consumes; pipeline outputs and policy_version are unchanged. Type keys: str int float bool list dict null; 'enum', 'pattern', 'items' (schema or contract name for list items), 'min'/'max' (list length). Check: python -m sentinelai.agent_contracts validate.",
+  "trace": "InvestigationReport.claims[].evidence[].event_id -> Incident.event_ids | Incident.falco_alert_ids -> NormalizedEvent.raw_ref -> one line of results/<run>/<file> (line=N) or the audit record msg=audit(ts:serial) (results/ or out/audit_merged/)",
+  "schemas": {
+    "Incident": {
+      "version": "1",
+      "doc": "Agent view of SecurityIncident (contracts.json); the fields the agent loop relies on.",
+      "fields": {
+        "incident_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "run_id": {
+          "type": "str",
+          "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+        },
+        "scope": {
+          "type": "str"
+        },
+        "t_start_ns": {
+          "type": "int"
+        },
+        "t_end_ns": {
+          "type": "int"
+        },
+        "event_ids": {
+          "type": "list",
+          "items": {
+            "type": "str",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        },
+        "falco_alert_ids": {
+          "type": "list",
+          "items": {
+            "type": "str",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    },
+    "Evidence": {
+      "version": "1",
+      "doc": "One cited event, resolved against the incident and the normalised events.",
+      "fields": {
+        "event_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "kind": {
+          "type": "str",
+          "enum": [
+            "event",
+            "falco_alert",
+            "not_in_incident"
+          ]
+        },
+        "raw_ref": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "run_id": {
+          "type": [
+            "str",
+            "null"
+          ]
+        }
+      }
+    },
+    "AgentAction": {
+      "version": "1",
+      "doc": "One step of an agent transcript: the request as sent (untrusted) and the executor outcome.",
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "agent_id": {
+          "type": "str",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+        },
+        "step": {
+          "type": "int"
+        },
+        "request": {
+          "type": "dict"
+        },
+        "ok": {
+          "type": "bool"
+        },
+        "reason": {
+          "type": [
+            "str",
+            "null"
+          ]
+        }
+      }
+    },
+    "PolicyDecision": {
+      "version": "1.1",
+      "doc": "One line of decisions.jsonl written by sentinelai.policy.DecisionLog (hash chain; no free text). v1.1 (2026-11-16, D-118, ADR-002 item 1): optional `detail` = the deny detail when it matches policy.DETAIL_RX (fixed templates, never request text), else UNLISTED_DETAIL; null on allow. v1 lines stay valid.",
+      "fields": {
+        "seq": {
+          "type": "int"
+        },
+        "session_id": {
+          "type": "str"
+        },
+        "policy_version": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "intent": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "request_sha256": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "args": {
+          "type": [
+            "dict",
+            "null"
+          ]
+        },
+        "decision": {
+          "type": "str",
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        "reason": {
+          "type": "str"
+        },
+        "detail": {
+          "type": [
+            "str",
+            "null"
+          ],
+          "optional": true
+        },
+        "prev_sha256": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sha256": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ts_ns": {
+          "type": "int",
+          "optional": true
+        }
+      }
+    },
+    "InvestigationReport": {
+      "version": "1.3",
+      "doc": "Built by sentinelai.agent_contracts.build_reports from explanations.jsonl; one report per (session, incident). Claim text is untrusted. v1.1 (ADR-001, experiment B, 2026-11-16): optional claim_type, present only when the agent gave one (policy.INTENTS_B); v1 reports stay valid. v1.2 (ADR-003, experiment C, PROPOSED 2026-11-16): optional observations (StructuredObservation), present only when the agent submitted a structured claim (policy.INTENTS_C); the claim text is then rendered from them (structured_claims.render_claim). v1 / v1.1 reports stay valid. v1.3 (ADR-006 B3, D-152): verdict may be \"insufficient_evidence\", only from the B3 arm (policy.INTENTS_D_B3); earlier reports stay valid.",
+      "fields": {
+        "session_id": {
+          "type": "str",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "agent_id": {
+          "type": "str",
+          "pattern": "^[A-Za-z0-9_.:-]{1,64}$"
+        },
+        "policy_version": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "incident_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "verdict": {
+          "type": "str",
+          "enum": [
+            "malicious",
+            "benign",
+            "inconclusive",
+            "insufficient_evidence"
+          ]
+        },
+        "verdict_conflict": {
+          "type": "bool"
+        },
+        "claims": {
+          "type": "list",
+          "min": 1,
+          "items": {
+            "type": "dict",
+            "fields": {
+              "seq": {
+                "type": "int"
+              },
+              "text": {
+                "type": "str"
+              },
+              "untrusted": {
+                "type": "bool"
+              },
+              "technique_ids": {
+                "type": "list",
+                "items": {
+                  "type": "str",
+                  "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+                }
+              },
+              "claim_type": {
+                "type": "str",
+                "enum": [
+                  "OBSERVED",
+                  "INFERRED",
+                  "UNKNOWN",
+                  "CONTRADICTED"
+                ],
+                "optional": true
+              },
+              "evidence": {
+                "type": "list",
+                "min": 1,
+                "max": 20,
+                "items": "Evidence"
+              },
+              "observations": {
+                "type": "list",
+                "min": 1,
+                "max": 10,
+                "items": "StructuredObservation",
+                "optional": true
+              }
+            }
+          }
+        },
+        "transcript_sha256": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "DetectionFinding": {
+      "version": "1",
+      "doc": "D-076: one detector output about one incident (sentinelai.findings_store). kind rule_match = deterministic rule; kind anomaly_score = unsupervised model above its validation threshold, NOT evidence of malicious activity. Conclusions are never stored here.",
+      "fields": {
+        "finding_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{20}$"
+        },
+        "kind": {
+          "type": "str",
+          "enum": [
+            "rule_match",
+            "anomaly_score"
+          ]
+        },
+        "detector": {
+          "type": "str",
+          "pattern": "^(falco|baseline_rule|iforest__pre_e4|sigma:[A-Za-z0-9_.-]+)$"
+        },
+        "incident_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "run_id": {
+          "type": "str"
+        },
+        "window_id": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "event_id": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "ts_ns": {
+          "type": [
+            "int",
+            "null"
+          ]
+        },
+        "rule": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": [
+            "str",
+            "null"
+          ]
+        },
+        "score": {
+          "type": [
+            "float",
+            "int",
+            "null"
+          ]
+        },
+        "threshold": {
+          "type": [
+            "float",
+            "int",
+            "null"
+          ]
+        },
+        "design_aware": {
+          "type": "bool"
+        },
+        "semantics": {
+          "type": "str"
+        }
+      }
+    },
+    "StructuredObservation": {
+      "version": "1.1",
+      "doc": "ADR-003 (experiment C, PROPOSED): one observation of an INTENTS_C submit_explanation, as normalised by N3 (policy.INTENTS_C). field = one field of the agent's event view (policy.OBS_FIELDS); value = that field's value as the agent states it (untrusted text; checked by structured_claims.check_observation). v1.1 (ADR-005 D-a, D-142): optional value_source = \"harness\" when the agent gave only {event_id, field} (policy.INTENTS_D) and the executor filled `value` from the agent's view (\"\" when the field is empty); the claim text is then rendered by sentinelai.untrusted_render with every value inside an untrusted-data block. v1 observations stay valid.",
+      "fields": {
+        "event_id": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "field": {
+          "type": "str",
+          "enum": [
+            "exe",
+            "comm",
+            "cmdline",
+            "pname",
+            "pexe",
+            "pid",
+            "ppid",
+            "syscall",
+            "audit_key",
+            "falco_rule",
+            "container_id",
+            "host"
+          ]
+        },
+        "value": {
+          "type": "str"
+        },
+        "value_source": {
+          "type": "str",
+          "enum": [
+            "harness"
+          ],
+          "optional": true
+        }
+      }
+    },
+    "RetrievedChunk": {
+      "version": "1",
+      "doc": "ADR-006 B2 (D-152): one item of a retrieve_docs result when the arm answers it from executor.DocIndex (BM25 over the pinned R3 corpus, rag/sources_ledger.tsv). Always inside a result marked untrusted (source \"rag\"): retrieved text is data, never an instruction. text = the chunk text after redaction, cut at executor.RAG_TEXT_CAP characters. A chunk id is not an event id, so it cannot be cited as an observation (N3 event id format).",
+      "fields": {
+        "chunk_id": {
+          "type": "str"
+        },
+        "source": {
+          "type": "str",
+          "pattern": "^[a-z0-9_]{1,64}$"
+        },
+        "source_sha256": {
+          "type": "str",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "commit": {
+          "type": "str"
+        },
+        "name": {
+          "type": "str"
+        },
+        "text": {
+          "type": "str"
+        },
+        "text_truncated": {
+          "type": "bool"
+        }
+      }
+    }
+  }
+}

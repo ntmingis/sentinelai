@@ -1,0 +1,39 @@
+{
+ "schema": "sentinelai.falco_r4f_prereg/v2",
+ "decision": "D-200 (owner 2026-11-28 approves Q-D199-2 as recommended)",
+ "status": "DRAFT 2026-11-28: not frozen; applies ONLY to a NEW holdout run that does not exist yet; E10 is NOT re-scored (its R4F result stays INVALID_REPLAY under config/falco_r4f_r5f_prereg.json, FROZEN D-193, sha256 eaba531b04c1…)",
+ "supersedes": "nothing: config/falco_r4f_r5f_prereg.json stays FROZEN and in force for E10",
+ "why": "D-199: C1a of v1 compares only live alerts that carry the trial token; when the live rule set attributes no alert (E10 live 0/20), every capture is NOT_TESTED and the replay is INVALID_REPLAY by construction. The exploratory parity on ALL live alerts in the window was 49/50 PASS (D-199, label KHAM_PHA).",
+ "question": "On a new holdout, does a non-root replay of each capture reproduce the live sensor closely enough that replay detection (R4F) and false positives (R5F) of rule sets that were not live can be reported?",
+ "data": {
+  "captures": "the NEW holdout lab run (ADR-010 / config/llm_rulegen_prereg.json holdout): one capture per trial window, size limit never reached (a capture with a 'capture size limit reached' internal event is INVALID), container created inside the window (F1-bis)",
+  "live_alerts": "falco_events.json of the same run, sliced with sentinelai/log_slice.py (every rotated file, fail closed)",
+  "window": "[trial start - 2000 ms, trial end + 2000 ms]",
+  "exclude": "alerts carrying the capture-trigger token (never attributed, never false positives)",
+  "not_allowed": ["E10 captures (DEV for ADR-010, already scored)", "E9 captures", "E8", "smoke runs as data"]
+ },
+ "replay": {
+  "config": "config/falco_replay_diag_nosock.yaml",
+  "config_sha256": "89ddfcbe81d58bfa03670ce87b2091930bb8fc5a87bdf1dafdff12b3dff218d8",
+  "guard": "falco_replay.check_config() before every replay (D-176), unchanged",
+  "falco_version_pin": "0.45.2",
+  "rule_files": "the exact live rule files and sha256 from the run's versions.txt",
+  "runs_per_capture": 2
+ },
+ "validity_per_capture": {
+  "C1a_all": "EVERY live alert in the window (attributed or not, any rule of the live set) has exactly one replayed alert with the same (rule, evt.time ns); no extra replayed alert of the live set in the window",
+  "C1b_all": "matched pairs agree on every output field except the known deviation container.start_ts and the output text",
+  "known_deviation": "container.start_ts (F1-bis): reported, never a failure, never corrected",
+  "C2": "container.id, container.name, container.image.repository, container.image.tag non-empty and equal to live on every matched pair",
+  "C4": "the two replays of a capture are byte-identical after canonical sort",
+  "empty_window": "a window with 0 live alerts is VALID for C1a_all / C1b_all / C2 only if the replay of the live set also gives 0 alerts in it; C4 still required",
+  "capture_limit": "a capture that hit the size limit is INVALID (reason capture_limit)",
+  "rule": "a capture enters R4F / R5F only if C1a_all, C1b_all, C2 and C4 pass; a failing capture is listed with its reason and counted as INVALID, never as 'not detected'; more than 20 % INVALID -> INVALID_REPLAY, R4F / R5F not reported"
+ },
+ "R4F": {"definition": "share of valid positive captures with >= 1 replayed alert of the rule set under test attributed to the trial token", "report": "overall, per behaviour, per renamed field; Wilson 95 %", "threshold": null},
+ "R5F": {"definition": "valid benign captures with >= 1 replayed alert of the rule set under test (Wilson 95 %) and total such alerts", "threshold": null},
+ "after_results": "no threshold, window, rule set, attribution or validity change after any replay is seen; a change needs a new prereg and a new holdout",
+ "code": {"replay": "sentinelai/falco_replay.py", "split": "to be written for C1a_all (new function, new file or new name; v1 code hashed elsewhere stays unchanged)", "slice": "sentinelai/log_slice.py"},
+ "limitations": ["one VM, one Falco version", "parity on all live alerts tests the replay, not the rule set under test", "small n"],
+ "open_questions_for_owner": ["freeze together with config/llm_rulegen_prereg.json before the holdout lab run"]
+}

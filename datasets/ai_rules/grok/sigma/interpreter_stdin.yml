@@ -1,0 +1,46 @@
+# file: interpreter_stdin.yml
+title: Interpreter reads code from stdin
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000008
+status: experimental
+description: >
+  Phát hiện interpreter đọc mã từ stdin qua đối số "-" đứng riêng (python -, perl -, ruby -, php -, node -, lua -).
+  Giả định schema: syscall là tên, không phải số; cmdline là argv đã ghép bằng khoảng trắng, gồm argv0;
+  exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH; argv0 là đối số đầu;
+  audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker hoặc được
+  triage khoanh theo container.
+  Giả định riêng: cmdline kết thúc bằng " -" hoặc " - " nghĩa là argv cuối là dấu gạch stdin, không phải cờ -c hay -e.
+  Không áp dụng cho shell trần và không coi python -s là stdin (đó là tắt user site của Python).
+  bash -s nằm ở rule pipe-to-shell và interpreter nội tuyến, vì -s trên shell quá phổ biến với bộ cài đặt.
+  Ngoại lệ: php-fpm và node_exporter. FP đã biết: CLI hợp lệ nhận "-" làm tham số cuối (python script.py -).
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://attack.mitre.org/techniques/T1059/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_comm:
+    comm|startswith:
+      - python
+      - perl
+      - ruby
+      - php
+      - node
+      - lua
+  selection_stdin:
+    cmdline|endswith:
+      - " -"
+      - " - "
+  filter_helper:
+    comm|startswith:
+      - php-fpm
+      - node_exporter
+  condition: selection_comm and selection_stdin and not filter_helper
+falsepositives:
+  - Công cụ nhận "-" là tệp stdin hoặc tham số cuối, không phải thực thi mã.
+level: medium
+tags:
+  - attack.t1059.004
+  - attack.t1059.006

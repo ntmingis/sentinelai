@@ -1,0 +1,35 @@
+# file: sigma_memfd_create.yml
+title: Linux Fileless Execution via memfd_create
+id: 4a8e2c10-7b3d-4f19-9a21-8c6d5e01b201
+status: experimental
+description: >
+  Phát hiện lời gọi hệ thống memfd_create hoặc thực thi tệp từ /memfd: trong dữ liệu auditd.
+  Giả định: Nguồn log auditd được thu thập từ host/namespace chạy container Docker và đã bật giám sát syscall memfd_create, execve, execveat.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: memfd_create
+  selection_exec:
+    syscall:
+      - execve
+      - execveat
+    paths|startswith: '/memfd:'
+  selection_exe:
+    syscall:
+      - execve
+      - execveat
+    exe|startswith: '/memfd:'
+  filter_main_runtimes:
+    comm:
+      - runc
+      - java
+      - dotnet
+  condition: (selection_syscall or selection_exec or selection_exe) and not filter_main_runtimes
+falsepositives:
+  - Một số runtime JIT hoặc tiến trình container runtime đặc thù tạo bộ nhớ ẩn danh
+level: high
+tags:
+  - attack.execution
+  - attack.t1620

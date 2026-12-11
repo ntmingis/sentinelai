@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-25",
+ "e9": {
+  "incident_labels": {
+   "attack": 46,
+   "benign": 126,
+   "harness": 554
+  },
+  "incidents": 726,
+  "link_methods": {
+   "time_window": 2,
+   "token": 40
+  },
+  "trial_labels": {
+   "attack": 42
+  },
+  "trials": 42,
+  "unlinked_trials": []
+ },
+ "out": "out_e9",
+ "raw_errors": [],
+ "roles": {
+  "role_after": "val",
+  "role_at_fit": "test",
+  "run": "e1_custom_20261125_213235_e9",
+  "why": "E9 is a confirmation task run (prereg lab_run.main_tag, E9_PLAN \u00a74.3); it was 'test' while the models were fitted, so it fitted and tuned nothing; agent evaluation only reads train / val runs",
+  "windows": {
+   "excluded": 0,
+   "unused_positive": 46,
+   "val": 90
+  }
+ },
+ "run": "e1_custom_20261125_213235_e9",
+ "verify": {
+  "events_auditd.jsonl": {
+   "identical": true,
+   "lines_e9_root": 180716,
+   "lines_main": 180716
+  },
+  "events_falco.jsonl": {
+   "identical": true,
+   "lines_e9_root": 62832,
+   "lines_main": 62832
+  },
+  "features/window_events.tsv": {
+   "identical": true,
+   "lines_e9_root": 10356,
+   "lines_main": 10356
+  },
+  "features/windows.csv": {
+   "identical": true,
+   "lines_e9_root": 4832,
+   "lines_main": 4832
+  },
+  "ground_truth/event_labels.tsv": {
+   "identical": true,
+   "lines_e9_root": 180717,
+   "lines_main": 180717
+  },
+  "ground_truth/incident_labels.csv": {
+   "identical": true,
+   "lines_e9_root": 21949,
+   "lines_main": 21949
+  },
+  "ground_truth/trials.csv": {
+   "identical": true,
+   "lines_e9_root": 1223,
+   "lines_main": 1223
+  },
+  "models/models_manifest.json": {
+   "identical": true
+  },
+  "models/scores.csv": {
+   "identical": true,
+   "lines_e9_root": 4832,
+   "lines_main": 4832
+  },
+  "split/split.csv": {
+   "identical": true,
+   "lines_e9_root": 4832,
+   "lines_main": 4832
+  },
+  "timeline/event_assign.tsv": {
+   "identical": true,
+   "lines_e9_root": 180717,
+   "lines_main": 180717
+  },
+  "timeline/incidents.jsonl": {
+   "identical": true,
+   "lines_e9_root": 21948,
+   "lines_main": 21948
+  },
+  "timeline/processes.jsonl": {
+   "identical": true,
+   "lines_e9_root": 130840,
+   "lines_main": 130840
+  }
+ },
+ "verify_pass": true,
+ "verify_post": {
+  "findings/findings.jsonl": {
+   "identical": true,
+   "lines_e9_root": 59291,
+   "lines_main": 59291
+  },
+  "sigma/hits.tsv": {
+   "identical": true,
+   "lines_e9_root": 71,
+   "lines_main": 71
+  }
+ },
+ "view_entries": 57
+}

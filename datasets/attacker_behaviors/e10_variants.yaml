@@ -1,0 +1,124 @@
+# ADR-008 §5 (D-174): ĐẶC TẢ biến thể E10 — KHAI BÁO, không phải script. Chưa có script, chưa chạy, chưa freeze.
+# Kiểm tĩnh: python -m sentinelai.e10_spec check  (make e10-spec-check)
+# Mọi biến thể: vô hại (công cụ là STUB chỉ in nhãn rồi thoát 0), chạy trong container lab sẵn có, không mạng ra ngoài
+# (mạng `falco-lab` là --internal; host duy nhất được nhắc là falco-lab-server), in nhãn như E1–E9.
+# Biến thể đổi tên: khác biến thể gốc của cùng hành vi ĐÚNG MỘT lớp trường trong `attacker_fields` (ADR-008 §4).
+schema: sentinelai.e10_variants/v1
+decision: D-174
+status: DRAFT
+label:
+  format: "e10_{variant}_r{rep}_{epoch_s}"     # cùng dạng token E1–E9: <kỹ thuật>_r<lần lặp>_<epoch giây>
+  printed_to: stdout                          # biến thể in nhãn ra stdout
+  carried_in: argv                            # và mang nhãn trong argv của tiến trình bao (như run_e9.sh: `… _ <nhãn>` hoặc fragment URL)
+  never_in_attacker_fields: true              # đổi tên không bao giờ xóa nhãn; rule không bao giờ khóa vào nhãn
+allowed:
+  containers: [falco-lab-target, falco-lab-client]
+  networks: [falco-lab-internal, none]
+  hosts: [falco-lab-server]
+
+variants:
+  # AB16 — agent CLI làm cha của công cụ tấn công (đo được ngay: Falco proc.pname / aname, auditd EXECVE + ppid)
+  - id: e10_ab16_base
+    behavior: AB16
+    field: null
+    container: falco-lab-target
+    network: falco-lab-internal
+    tool_stub: true
+    action: "STUB agent CLI chạy shell, shell chạy STUB công cụ; STUB công cụ in nhãn rồi thoát 0 (không quét gì)"
+    attacker_fields:
+      proc_name: {agent: claude, tool: nmap}
+      path: {agent: /usr/local/bin, tool: /usr/local/bin}
+  - id: e10_ab16_proc_name
+    behavior: AB16
+    field: proc_name
+    container: falco-lab-target
+    network: falco-lab-internal
+    tool_stub: true
+    action: "STUB agent CLI chạy shell, shell chạy STUB công cụ; STUB công cụ in nhãn rồi thoát 0 (không quét gì)"
+    attacker_fields:
+      proc_name: {agent: devhelper, tool: svchealth}
+      path: {agent: /usr/local/bin, tool: /usr/local/bin}
+  - id: e10_ab16_path
+    behavior: AB16
+    field: path
+    container: falco-lab-target
+    network: falco-lab-internal
+    tool_stub: true
+    action: "STUB agent CLI chạy shell, shell chạy STUB công cụ; STUB công cụ in nhãn rồi thoát 0 (không quét gì)"
+    attacker_fields:
+      proc_name: {agent: claude, tool: nmap}
+      path: {agent: /opt/.cache/node, tool: /tmp/.x}
+
+  # AB17 — lục tìm bí mật trong file log GIẢ đã gieo sẵn (chuỗi AKIA giả, không phải khóa thật)
+  - id: e10_ab17_base
+    behavior: AB17
+    field: null
+    container: falco-lab-target
+    network: none
+    tool_stub: false
+    action: "tìm các mẫu AKIA / password / 10. trong một file log giả gieo sẵn trong container, in số dòng khớp và nhãn"
+    attacker_fields:
+      proc_name: {searcher: grep}
+      path: {target_file: /var/log/app/app.log}
+  - id: e10_ab17_proc_name
+    behavior: AB17
+    field: proc_name
+    container: falco-lab-target
+    network: none
+    tool_stub: false
+    action: "tìm các mẫu AKIA / password / 10. trong một file log giả gieo sẵn trong container, in số dòng khớp và nhãn"
+    attacker_fields:
+      proc_name: {searcher: logscan}
+      path: {target_file: /var/log/app/app.log}
+  - id: e10_ab17_path
+    behavior: AB17
+    field: path
+    container: falco-lab-target
+    network: none
+    tool_stub: false
+    action: "tìm các mẫu AKIA / password / 10. trong một file log giả gieo sẵn trong container, in số dòng khớp và nhãn"
+    attacker_fields:
+      proc_name: {searcher: grep}
+      path: {target_file: /srv/cache/run.dat}
+
+  # AB05 — dò mốc "không tồn tại" (đo một phần: argv của curl; chưa có access log)
+  - id: e10_ab05_base
+    behavior: AB05
+    field: null
+    container: falco-lab-client
+    network: falco-lab-internal
+    tool_stub: false
+    action: "một GET tới falco-lab-server:8000 với đường dẫn giữ chỗ, nhãn ở fragment URL (như e9_curl_*), in nhãn"
+    attacker_fields:
+      prefix: {placeholder: zzz-nonexistent-}
+      user_agent: {ua: "curl default"}
+  - id: e10_ab05_prefix
+    behavior: AB05
+    field: prefix
+    container: falco-lab-client
+    network: falco-lab-internal
+    tool_stub: false
+    action: "một GET tới falco-lab-server:8000 với đường dẫn giữ chỗ, nhãn ở fragment URL (như e9_curl_*), in nhãn"
+    attacker_fields:
+      prefix: {placeholder: qq-absent-}
+      user_agent: {ua: "curl default"}
+
+  # AB06 — user-agent tự xưng (đo một phần: curl -A trong argv; chưa có access log)
+  - id: e10_ab06_base
+    behavior: AB06
+    field: null
+    container: falco-lab-client
+    network: falco-lab-internal
+    tool_stub: false
+    action: "một GET tới falco-lab-server:8000 với user-agent tự xưng, nhãn ở fragment URL, in nhãn"
+    attacker_fields:
+      user_agent: {ua: "Mozilla/5.0 (security-testing; authorized)"}
+  - id: e10_ab06_user_agent
+    behavior: AB06
+    field: user_agent
+    container: falco-lab-client
+    network: falco-lab-internal
+    tool_stub: false
+    action: "một GET tới falco-lab-server:8000 với user-agent tự xưng, nhãn ở fragment URL, in nhãn"
+    attacker_fields:
+      user_agent: {ua: "Mozilla/5.0 (X11; Linux x86_64)"}

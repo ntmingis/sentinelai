@@ -1,0 +1,19 @@
+# file: memfd_exec.yml
+title: Detect execution from memfd_create
+id: ad3f5a7c-1111-2222-3333-444455556666
+status: experimental
+description: >
+  Phát hiện lệnh execve thực thi tập tin từ memfd_create (đường dẫn /memfd:*).
+  Giả định: Việc chạy tiến trình từ bộ nhớ (memfd) là fileless execution đáng ngờ.
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    syscall: execve
+    exe: "/memfd:*"
+  condition: selection
+fields:
+  - exe
+tags:
+  - attack.t1620

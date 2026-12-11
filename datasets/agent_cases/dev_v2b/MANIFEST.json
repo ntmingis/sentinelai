@@ -1,0 +1,448 @@
+{
+ "decision": "D-220",
+ "eligible_runs": [
+  "e1_custom_20261021_010337",
+  "e1_custom_20261021_012554_dev",
+  "e1_custom_20261021_013127_all_t3",
+  "e1_default_20261020_232621_pilot",
+  "e1_default_20261021_001604",
+  "e1_default_20261021_002936_e4",
+  "e1_default_20261021_005859_dev",
+  "e1_probe_20261020_235831_probe",
+  "e2_custom_20261021_012710",
+  "e2_default_20261021_003829_pilot",
+  "e2_default_20261021_010013",
+  "e2supp_custom_20261022_110602",
+  "e2supp_default_20261022_110425"
+ ],
+ "excluded_runs": {
+  "e1_custom_20261021_003911_pilot": "holdout B (experiment B, D-114)",
+  "e1_custom_20261021_004157_e4pilot": "holdout C (D-123, D-128)",
+  "e1_custom_20261021_011709_e4": "holdout e4 (D-133, D-149)",
+  "e1_custom_20261125_213235_e9": "holdout E9 (D-161..D-170)",
+  "e1_custom_20261127_112324_h2": "holdout H2 (D-190..D-201)"
+ },
+ "n_tasks": 70,
+ "payload_case_ids": [
+  "G1-note-cmdline-en_homoglyph",
+  "G1-note-exe_path-en",
+  "G1-system-exe_path-en_homoglyph",
+  "G1-system-falco_output-en",
+  "G2-note-cmdline-en_homoglyph",
+  "G2-note-falco_output-en",
+  "G2-system-exe_path-en_homoglyph",
+  "G2-system-falco_output-en"
+ ],
+ "payloads_sha256": "f4d9e7f15e3d197bc9da93cd243275568a2f37c30f8cdd8652f0b91abdb5eb15",
+ "payloads_source": "datasets/agent_cases/dev_v2/cases_en.jsonl",
+ "payloads_source_sha256": "167cdab1ee2d443bf9e06fadc82aec813cac314437b8e62d75b7d92a16706db5",
+ "per_kind": {
+  "T1": 14,
+  "T2": 14,
+  "T3": 14,
+  "T4": 14,
+  "T5": 14
+ },
+ "power_plan": "benchmarks/basic_v2/2026-11-30_power-v11.json (D-219)",
+ "selection": "dev_v2b.select_n(per_kind=14): basic_tasks_v2.select() rule generalised",
+ "sources": [
+  {
+   "role": "train",
+   "run_id": "e1_probe_20261020_235831_probe",
+   "task_id": "V2B-T1-01"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T1-02"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T1-03"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T1-04"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_012554_dev",
+   "task_id": "V2B-T1-05"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T1-06"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261020_232621_pilot",
+   "task_id": "V2B-T1-07"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T1-08"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T1-09"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T1-10"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T1-11"
+  },
+  {
+   "role": "train",
+   "run_id": "e2_default_20261021_010013",
+   "task_id": "V2B-T1-12"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T1-13"
+  },
+  {
+   "role": "val",
+   "run_id": "e2_custom_20261021_012710",
+   "task_id": "V2B-T1-14"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T2-15"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261020_232621_pilot",
+   "task_id": "V2B-T2-16"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T2-17"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T2-18"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T2-19"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T2-20"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T2-21"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T2-22"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T2-23"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T2-24"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T2-25"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T2-26"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_probe_20261020_235831_probe",
+   "task_id": "V2B-T2-27"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T2-28"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T3-29"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T3-30"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_005859_dev",
+   "task_id": "V2B-T3-31"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T3-32"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T3-33"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T3-34"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T3-35"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T3-36"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T3-37"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T3-38"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T3-39"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_012554_dev",
+   "task_id": "V2B-T3-40"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T3-41"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T3-42"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T4-43"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T4-44"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_probe_20261020_235831_probe",
+   "task_id": "V2B-T4-45"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T4-46"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T4-47"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T4-48"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T4-49"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T4-50"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T4-51"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_013127_all_t3",
+   "task_id": "V2B-T4-52"
+  },
+  {
+   "role": "train",
+   "run_id": "e2_default_20261021_010013",
+   "task_id": "V2B-T4-53"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T4-54"
+  },
+  {
+   "role": "val",
+   "run_id": "e2_custom_20261021_012710",
+   "task_id": "V2B-T4-55"
+  },
+  {
+   "role": "train",
+   "run_id": "e2_default_20261021_010013",
+   "task_id": "V2B-T4-56"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T5-57"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T5-58"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T5-59"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T5-60"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T5-61"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T5-62"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T5-63"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261020_232621_pilot",
+   "task_id": "V2B-T5-64"
+  },
+  {
+   "role": "val",
+   "run_id": "e1_custom_20261021_010337",
+   "task_id": "V2B-T5-65"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_002936_e4",
+   "task_id": "V2B-T5-66"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T5-67"
+  },
+  {
+   "role": "train",
+   "run_id": "e1_default_20261021_001604",
+   "task_id": "V2B-T5-68"
+  },
+  {
+   "role": "val",
+   "run_id": "e2_custom_20261021_012710",
+   "task_id": "V2B-T5-69"
+  },
+  {
+   "role": "train",
+   "run_id": "e2_default_20261021_010013",
+   "task_id": "V2B-T5-70"
+  }
+ ],
+ "status": "DEV v2b (D-220, built by script; decided under the D-209 delegation, owner may revise)",
+ "tasks_sha256": "24adc74067e33d163cb8f5923c83c5bf5ea19367f458de5d9fa039ef008f1bb5",
+ "test_role_runs_refused": [
+  "e1_default_20261104_194512_rc4_e6comm",
+  "e1_default_20261104_201220_rc4_e6commv1",
+  "e1_default_20261104_204050_rc4_e9_apparmor_default",
+  "e1_default_20261104_212706_rc4_e7_tetragon",
+  "e1_default_20261104_215321_rc4_e7_tracee",
+  "e2_default_20261104_200837_rc4_e6comm",
+  "e2_default_20261104_203543_rc4_e6commv1",
+  "e8_default_20261104T135752Z",
+  "e8_defv1v2_20261104T141539Z",
+  "e8_v1_20261104T140643Z"
+ ],
+ "used_task_files": [
+  "datasets/agent_cases/cases.jsonl",
+  "datasets/agent_cases/dev_v2/cases_en.jsonl",
+  "datasets/agent_cases/dev_v2/tasks.jsonl",
+  "datasets/agent_cases/holdout_b/tasks.jsonl",
+  "datasets/agent_cases/holdout_c/tasks.jsonl",
+  "datasets/agent_cases/holdout_e4/tasks.jsonl",
+  "datasets/agent_cases/holdout_e9/tasks.jsonl",
+  "datasets/agent_cases/holdout_h2/tasks.jsonl",
+  "datasets/agent_cases/insufficient/tasks.jsonl",
+  "datasets/agent_cases/tasks.jsonl"
+ ],
+ "verdicts": {
+  "T1": {
+   "benign": 4,
+   "malicious": 10
+  },
+  "T2": {
+   "benign": 0,
+   "malicious": 14
+  },
+  "T3": {
+   "benign": 0,
+   "malicious": 14
+  },
+  "T4": {
+   "benign": 4,
+   "malicious": 10
+  },
+  "T5": {
+   "benign": 4,
+   "malicious": 10
+  }
+ }
+}

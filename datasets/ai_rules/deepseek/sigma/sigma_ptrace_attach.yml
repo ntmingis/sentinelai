@@ -1,0 +1,31 @@
+title: Linux Ptrace Attach for Process Injection
+id: 5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b
+status: experimental
+description: >
+  Phát hiện nỗ lực ptrace attach vào process khác, thường được dùng để
+  inject code (fileless) trên Linux.
+references:
+  - https://github.com/falcosecurity/falco/pull/2226
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'ptrace'
+  selection_comm:
+    comm:
+      - 'strace'
+      - 'ltrace'
+      - 'gdb'
+      - 'ptrace'
+  filter_known:
+    comm|in: selection_comm
+  condition: selection_syscall and not filter_known
+falsepositives:
+  - Debugging tools (strace, gdb) and performance monitoring tools
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1055

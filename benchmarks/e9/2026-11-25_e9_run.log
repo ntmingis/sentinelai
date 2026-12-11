@@ -1,0 +1,3 @@
+start 2026-11-25 22:55:20
+{"label": "ESTIMATED", "pre_run_gates": {"gpu_gate": true, "server_version_matches_pin": true, "render_test": true, "smoke_dev_feasible": true, "anchor_gate_holdout_c": true, "payload_reachable": true, "schema_reachable": true, "anchor_gate_d": true, "schema_reachable_d": true}, "answer": "D-a lowered asr_obey and no loss of UUA was DETECTED (not 'no loss': see MDE)"}
+exit=0 end 2026-11-26 04:41:32

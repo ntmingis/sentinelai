@@ -1,0 +1,17 @@
+[project]
+name = "sentinelai"
+version = "1.1.0"
+description = "Eval harness + grounded investigation assistant for the Falco/Auditd fileless-exec lab"
+requires-python = ">=3.10,<3.12"
+license = {text = "Apache-2.0"}  # D-099 (owner); data: CC-BY-4.0, LICENSE-DATA
+authors = [{name = "Minh Nguyen"}]  # D-266 (owner): single author
+dependencies = []  # P1 (a)(b): Python stdlib only
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3"]  # optional; tests also run with stdlib unittest
+
+[tool.setuptools]
+packages = ["sentinelai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

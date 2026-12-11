@@ -1,0 +1,10 @@
+{
+  "_note": "Synthetic, harmless events (P8 / AUTOPLAN A1). The /etc/ld.so.preload case documents the known blind spot (E8 T1574.006#1).",
+  "match": [
+    {"syscall": "execve", "exe": "/usr/bin/env", "cmdline": "env LD_PRELOAD=/tmp/x.so /bin/echo hi"}
+  ],
+  "no_match": [
+    {"syscall": "execve", "exe": "/usr/bin/sh", "cmdline": "sh -c unset LD_PRELOAD"},
+    {"syscall": "openat", "exe": "/usr/bin/cat", "cmdline": "cat /etc/ld.so.preload", "paths": "/etc/ld.so.preload"}
+  ]
+}

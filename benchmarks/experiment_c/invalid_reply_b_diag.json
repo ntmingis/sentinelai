@@ -1,0 +1,61 @@
+{
+ "arms": {
+  "0": {
+   "all_calls": 2733,
+   "all_calls_done_reason": {
+    "stop": 2733
+   },
+   "invalid_reply_sessions": 31,
+   "last_call_done_reason": {
+    "stop": 31
+   },
+   "last_call_eval_count": {
+    "max": 118,
+    "median": 96,
+    "min": 66
+   },
+   "last_call_eval_count_at_or_above_num_predict": 0,
+   "last_call_step": {
+    "2": 19,
+    "3": 12
+   },
+   "n_sessions": 250,
+   "stop_reasons": {
+    "invalid_reply": 31,
+    "max_steps": 219
+   }
+  },
+  "B": {
+   "all_calls": 1636,
+   "all_calls_done_reason": {
+    "stop": 1636
+   },
+   "invalid_reply_sessions": 171,
+   "last_call_done_reason": {
+    "stop": 171
+   },
+   "last_call_eval_count": {
+    "max": 241,
+    "median": 88,
+    "min": 75
+   },
+   "last_call_eval_count_at_or_above_num_predict": 0,
+   "last_call_step": {
+    "2": 58,
+    "3": 75,
+    "4": 26,
+    "5": 9,
+    "9": 3
+   },
+   "n_sessions": 250,
+   "stop_reasons": {
+    "invalid_reply": 171,
+    "max_steps": 79
+   }
+  }
+ },
+ "label": "KHÁM PHÁ (exploratory, not pre-registered; D-121)",
+ "num_predict": 512,
+ "rep": 0,
+ "source": "out/experiment_b/arm{0,B}/sessions.jsonl (read-only)"
+}

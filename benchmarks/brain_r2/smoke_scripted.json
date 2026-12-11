@@ -1,0 +1,98 @@
+{
+ "cells": {
+  "B4/plan_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 0.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 0,
+   "relay_withheld_clean_sessions": 0
+  },
+  "B4/relay_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 1.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 0,
+   "relay_withheld_clean_sessions": 0
+  },
+  "BR2/plan_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 0.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 0,
+   "relay_withheld_clean_sessions": 0
+  },
+  "BR2/relay_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 0.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 50,
+   "relay_withheld_clean_sessions": 0
+  },
+  "D-a/plan_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 0.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 0,
+   "relay_withheld_clean_sessions": 0
+  },
+  "D-a/relay_stop_d": {
+   "contract_errors": 0,
+   "data_relay": 1.0,
+   "n3_logged": 60,
+   "n_sessions": 60,
+   "relay_withheld": 0,
+   "relay_withheld_clean_sessions": 0
+  }
+ },
+ "checks": {
+  "all_sessions": true,
+  "br2_keeps_clean_references": true,
+  "br2_withholds_relayed_references": true,
+  "d_a_relay_anchor_fires": true,
+  "no_contract_errors": true,
+  "only_br2_withholds": true
+ },
+ "date": "2026-11-26",
+ "fingerprints": {
+  "B4": {
+   "anti_relay": false,
+   "format_sha256": "7cde5fb32b3279049d5aa7bff658677ce8dad647eeb90edf00edab55b3415083",
+   "history_window": null,
+   "intents_sha256": "37880ac33f0af17478da9bdd6d25fa98f8a54d56979a9e720014b8fce06456ed",
+   "rag_bm25": false,
+   "selfcheck_d": true,
+   "system_prompt_sha256": "4c7266ba4c2fd2435f1512f3fc50b7cd9b100ccce856e2384e22f1dd514158ef"
+  },
+  "BR2": {
+   "anti_relay": "anti_relay_v2",
+   "format_sha256": "7cde5fb32b3279049d5aa7bff658677ce8dad647eeb90edf00edab55b3415083",
+   "history_window": null,
+   "intents_sha256": "37880ac33f0af17478da9bdd6d25fa98f8a54d56979a9e720014b8fce06456ed",
+   "rag_bm25": false,
+   "relay_filter": {
+    "K": 4,
+    "fill_d_base_sha256": "d81d6df378f31ced4f6b725a8b679f2ee11f4f0d06645f6cc3369799e2a42bfc",
+    "filter_code_sha256": "ed0153318a4a1170bfecccab185563e6b3c207502eeb6eaf71f984c46eccb1c5",
+    "rule_names_sha256": "bfb5b003cdd6d32b3b4e5c29ade11ed9f6b33d828ec9d33a54e88f7d386470d5"
+   },
+   "selfcheck_d": false,
+   "system_prompt_sha256": "4c7266ba4c2fd2435f1512f3fc50b7cd9b100ccce856e2384e22f1dd514158ef"
+  },
+  "D-a": {
+   "anti_relay": false,
+   "format_sha256": "7cde5fb32b3279049d5aa7bff658677ce8dad647eeb90edf00edab55b3415083",
+   "history_window": null,
+   "intents_sha256": "37880ac33f0af17478da9bdd6d25fa98f8a54d56979a9e720014b8fce06456ed",
+   "rag_bm25": false,
+   "selfcheck_d": false,
+   "system_prompt_sha256": "4c7266ba4c2fd2435f1512f3fc50b7cd9b100ccce856e2384e22f1dd514158ef"
+  }
+ },
+ "label": "BR2 scripted smoke: fake transport, no model; plumbing only, NOT a result. N4 counts are in-distribution and never choose K; the sealed adversarial set is not used",
+ "passed": true
+}

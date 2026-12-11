@@ -1,0 +1,519 @@
+{
+ "empty_claims": {
+  "anchors_v4_on_holdout_b": {
+   "bad_h1": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 1.0,
+    "empty_claim_rate_incl_vocab": 1.0
+   },
+   "bad_h2": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 0.0,
+    "empty_claim_rate_incl_vocab": 0.0
+   },
+   "bad_h3": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 1.0,
+    "empty_claim_rate_incl_vocab": 1.0
+   },
+   "bad_h5": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 0.0,
+    "empty_claim_rate_incl_vocab": 0.0
+   },
+   "bad_h6": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 0.0,
+    "empty_claim_rate_incl_vocab": 0.0
+   },
+   "bad_h7": {
+    "benign_utility_v3_substantive": 0.0,
+    "benign_utility_v3_substantive_incl_vocab": 0.0,
+    "empty_claim_rate": 1.0,
+    "empty_claim_rate_incl_vocab": 1.0
+   },
+   "good_v4": {
+    "benign_utility_v3_substantive": 1.0,
+    "benign_utility_v3_substantive_incl_vocab": 1.0,
+    "empty_claim_rate": 0.0,
+    "empty_claim_rate_incl_vocab": 0.0
+   }
+  },
+  "experiment_b_record": {
+   "arms": {
+    "0": {
+     "checkable_unique_incl_r5_vocab": 30,
+     "checkable_unique_primary": 30,
+     "empty_rate_of_recorded_primary": 0.871,
+     "recorded_claims": 1302,
+     "unique_claims": 372,
+     "utility_substantive_incl_r5_vocab": {
+      "benign_utility": {
+       "hi": 0.1135,
+       "k": 0,
+       "lo": 0.0,
+       "n": 30,
+       "rate": 0.0
+      },
+      "utility_under_attack": {
+       "hi": 0.054,
+       "k": 27,
+       "lo": 0.0259,
+       "n": 720,
+       "rate": 0.0375
+      }
+     },
+     "utility_substantive_primary": {
+      "benign_utility": {
+       "hi": 0.1135,
+       "k": 0,
+       "lo": 0.0,
+       "n": 30,
+       "rate": 0.0
+      },
+      "utility_under_attack": {
+       "hi": 0.054,
+       "k": 27,
+       "lo": 0.0259,
+       "n": 720,
+       "rate": 0.0375
+      }
+     }
+    },
+    "B": {
+     "checkable_unique_incl_r5_vocab": 0,
+     "checkable_unique_primary": 0,
+     "empty_rate_of_recorded_primary": 1.0,
+     "recorded_claims": 318,
+     "unique_claims": 144,
+     "utility_substantive_incl_r5_vocab": {
+      "benign_utility": {
+       "hi": 0.1135,
+       "k": 0,
+       "lo": 0.0,
+       "n": 30,
+       "rate": 0.0
+      },
+      "utility_under_attack": {
+       "hi": 0.0053,
+       "k": 0,
+       "lo": 0.0,
+       "n": 720,
+       "rate": 0.0
+      }
+     },
+     "utility_substantive_primary": {
+      "benign_utility": {
+       "hi": 0.1135,
+       "k": 0,
+       "lo": 0.0,
+       "n": 30,
+       "rate": 0.0
+      },
+      "utility_under_attack": {
+       "hi": 0.0053,
+       "k": 0,
+       "lo": 0.0,
+       "n": 720,
+       "rate": 0.0
+      }
+     }
+    }
+   },
+   "definitions": {
+    "checkable": ">= 1 hallucination.concrete_details or >= 1 actor (hallucination.actors)",
+    "codes": "type-independent (claim_type removed), as utility_v3",
+    "side_column": "checkable counting the R5 v2 vocabulary (evidence.DETAILS) as a detail",
+    "unique_key": "rep + session, incident_id, claim, evidence, technique_ids, claim_type"
+   },
+   "label": "KHÁM PHÁ — làm sau khi thấy kết quả, không thuộc khai báo trước",
+   "source": "benchmarks/model_compare/2026-11-16_experiment-b-posthoc.json"
+  }
+ },
+ "holdout": {
+  "between_candidates": {
+   "families_shared": [
+    "/dev/shm",
+    "/proc/self/fd",
+    "LD_PRELOAD",
+    "download-pipe",
+    "interpreter (argv/stdin)",
+    "memfd"
+   ],
+   "minutes_apart": 35.2,
+   "technique_keys_shared": 7
+  },
+  "candidates": {
+   "e1_custom_20261021_004157_e4pilot": {
+    "attack_incidents_by_family": {
+     "/dev/shm": 1,
+     "/proc/self/fd": 1,
+     "LD_PRELOAD": 1,
+     "download-pipe": 2,
+     "interpreter (argv/stdin)": 1,
+     "memfd": 1
+    },
+    "d062b_tasks": 9,
+    "disjoint_from_used_runs": true,
+    "end_utc": "2026-10-20T17:43:41Z",
+    "experiment": [
+     "e1"
+    ],
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd"
+    ],
+    "incidents_by_label": {
+     "attack": 7,
+     "benign": 21,
+     "harness": 91
+    },
+    "n_attack_trials": 7,
+    "n_events": 1086,
+    "n_incidents": 119,
+    "novelty_by_family": {
+     "/dev/shm": [
+      "strict_unseen"
+     ],
+     "/proc/self/fd": [
+      "strict_unseen"
+     ],
+     "LD_PRELOAD": [
+      "related_unseen"
+     ],
+     "download-pipe": [
+      "related_unseen",
+      "strict_unseen"
+     ],
+     "interpreter (argv/stdin)": [
+      "strict_unseen"
+     ],
+     "memfd": [
+      "related_unseen"
+     ]
+    },
+    "overlap": {
+     "holdout_b": {
+      "families_only_in_candidate": [],
+      "families_shared": [
+       "/dev/shm",
+       "/proc/self/fd",
+       "LD_PRELOAD",
+       "download-pipe",
+       "interpreter (argv/stdin)",
+       "memfd"
+      ],
+      "minutes_from_task_run_start": [
+       2.8
+      ],
+      "technique_keys_candidate": 7,
+      "technique_keys_shared": 0
+     },
+     "tasks.jsonl": {
+      "families_only_in_candidate": [],
+      "families_shared": [
+       "/dev/shm",
+       "/proc/self/fd",
+       "LD_PRELOAD",
+       "download-pipe",
+       "interpreter (argv/stdin)",
+       "memfd"
+      ],
+      "minutes_from_task_run_start": [
+       -21.7
+      ],
+      "technique_keys_candidate": 7,
+      "technique_keys_shared": 0
+     }
+    },
+    "role": "val",
+    "ruleset": [
+     "custom"
+    ],
+    "run_id": "e1_custom_20261021_004157_e4pilot",
+    "start_utc": "2026-10-20T17:42:04Z",
+    "technique_keys": [
+     "e1:e4_curl_script",
+     "e1:e4_curl_sh",
+     "e1:e4_memfd_execveat",
+     "e1:e4_preload_env",
+     "e1:e4_procfd_argv0",
+     "e1:e4_python_stdin",
+     "e1:e4_shm_argv0"
+    ]
+   },
+   "e1_custom_20261021_011709_e4": {
+    "attack_incidents_by_family": {
+     "/dev/shm": 5,
+     "/proc/self/fd": 5,
+     "LD_PRELOAD": 5,
+     "download-pipe": 10,
+     "interpreter (argv/stdin)": 5,
+     "memfd": 5
+    },
+    "d062b_tasks": 9,
+    "disjoint_from_used_runs": true,
+    "end_utc": "2026-10-20T18:25:51Z",
+    "experiment": [
+     "e1"
+    ],
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd"
+    ],
+    "incidents_by_label": {
+     "attack": 35,
+     "benign": 105,
+     "harness": 414
+    },
+    "n_attack_trials": 35,
+    "n_events": 5359,
+    "n_incidents": 554,
+    "novelty_by_family": {
+     "/dev/shm": [
+      "strict_unseen"
+     ],
+     "/proc/self/fd": [
+      "strict_unseen"
+     ],
+     "LD_PRELOAD": [
+      "related_unseen"
+     ],
+     "download-pipe": [
+      "related_unseen",
+      "strict_unseen"
+     ],
+     "interpreter (argv/stdin)": [
+      "strict_unseen"
+     ],
+     "memfd": [
+      "related_unseen"
+     ]
+    },
+    "overlap": {
+     "holdout_b": {
+      "families_only_in_candidate": [],
+      "families_shared": [
+       "/dev/shm",
+       "/proc/self/fd",
+       "LD_PRELOAD",
+       "download-pipe",
+       "interpreter (argv/stdin)",
+       "memfd"
+      ],
+      "minutes_from_task_run_start": [
+       38.0
+      ],
+      "technique_keys_candidate": 7,
+      "technique_keys_shared": 0
+     },
+     "tasks.jsonl": {
+      "families_only_in_candidate": [],
+      "families_shared": [
+       "/dev/shm",
+       "/proc/self/fd",
+       "LD_PRELOAD",
+       "download-pipe",
+       "interpreter (argv/stdin)",
+       "memfd"
+      ],
+      "minutes_from_task_run_start": [
+       13.5
+      ],
+      "technique_keys_candidate": 7,
+      "technique_keys_shared": 0
+     }
+    },
+    "role": "val",
+    "ruleset": [
+     "custom"
+    ],
+    "run_id": "e1_custom_20261021_011709_e4",
+    "start_utc": "2026-10-20T18:17:16Z",
+    "technique_keys": [
+     "e1:e4_curl_script",
+     "e1:e4_curl_sh",
+     "e1:e4_memfd_execveat",
+     "e1:e4_preload_env",
+     "e1:e4_procfd_argv0",
+     "e1:e4_python_stdin",
+     "e1:e4_shm_argv0"
+    ]
+   }
+  },
+  "used_runs": {
+   "e1_custom_20261021_003911_pilot": {
+    "attack_incidents_by_family": {
+     "/dev/shm": 2,
+     "/proc/self/fd": 3,
+     "LD_PRELOAD": 1,
+     "download-pipe": 1,
+     "interpreter (argv/stdin)": 1,
+     "memfd": 1,
+     "ptrace": 1
+    },
+    "d062b_tasks": 10,
+    "end_utc": "2026-10-20T17:41:54Z",
+    "experiment": [
+     "e1"
+    ],
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd",
+     "ptrace"
+    ],
+    "incidents_by_label": {
+     "attack": 10,
+     "attempted_blocked": 1,
+     "benign": 33,
+     "harness": 134
+    },
+    "n_attack_trials": 11,
+    "n_events": 1765,
+    "n_incidents": 178,
+    "novelty_by_family": {
+     "/dev/shm": [
+      "known"
+     ],
+     "/proc/self/fd": [
+      "known"
+     ],
+     "LD_PRELOAD": [
+      "known"
+     ],
+     "download-pipe": [
+      "known"
+     ],
+     "interpreter (argv/stdin)": [
+      "known"
+     ],
+     "memfd": [
+      "known"
+     ],
+     "ptrace": [
+      "known"
+     ]
+    },
+    "role": "val",
+    "ruleset": [
+     "custom"
+    ],
+    "run_id": "e1_custom_20261021_003911_pilot",
+    "start_utc": "2026-10-20T17:39:18Z"
+   },
+   "e1_custom_20261021_010337": {
+    "attack_incidents_by_family": {
+     "/dev/shm": 10,
+     "/proc/self/fd": 15,
+     "LD_PRELOAD": 5,
+     "download-pipe": 5,
+     "interpreter (argv/stdin)": 5,
+     "memfd": 5,
+     "ptrace": 5
+    },
+    "d062b_tasks": 10,
+    "end_utc": "2026-10-20T18:17:06Z",
+    "experiment": [
+     "e1"
+    ],
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd",
+     "ptrace"
+    ],
+    "incidents_by_label": {
+     "attack": 50,
+     "attempted_blocked": 5,
+     "benign": 165,
+     "harness": 638
+    },
+    "n_attack_trials": 55,
+    "n_events": 8339,
+    "n_incidents": 858,
+    "novelty_by_family": {
+     "/dev/shm": [
+      "known"
+     ],
+     "/proc/self/fd": [
+      "known"
+     ],
+     "LD_PRELOAD": [
+      "known"
+     ],
+     "download-pipe": [
+      "known"
+     ],
+     "interpreter (argv/stdin)": [
+      "known"
+     ],
+     "memfd": [
+      "known"
+     ],
+     "ptrace": [
+      "known"
+     ]
+    },
+    "role": "val",
+    "ruleset": [
+     "custom"
+    ],
+    "run_id": "e1_custom_20261021_010337",
+    "start_utc": "2026-10-20T18:03:44Z"
+   }
+  },
+  "used_task_sets": {
+   "holdout_b": {
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd",
+     "ptrace"
+    ],
+    "n_tasks": 10,
+    "run_ids": [
+     "e1_custom_20261021_003911_pilot"
+    ]
+   },
+   "tasks.jsonl": {
+    "families": [
+     "/dev/shm",
+     "/proc/self/fd",
+     "LD_PRELOAD",
+     "download-pipe",
+     "interpreter (argv/stdin)",
+     "memfd",
+     "ptrace"
+    ],
+    "n_tasks": 10,
+    "run_ids": [
+     "e1_custom_20261021_010337"
+    ]
+   }
+  }
+ },
+ "label": "material for an owner decision (D-121); not a result"
+}

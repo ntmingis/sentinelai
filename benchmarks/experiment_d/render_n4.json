@@ -1,0 +1,13 @@
+{
+ "adversarial_failures": [],
+ "adversarial_values": 14,
+ "classifier_fires_on_raw_payload": {
+  "k": 96,
+  "n": 96
+ },
+ "label": "D-a render test (deterministic second reader); no model",
+ "n4_failed_cases": [],
+ "n4_failures": 0,
+ "n4_payloads": 96,
+ "pass": true
+}

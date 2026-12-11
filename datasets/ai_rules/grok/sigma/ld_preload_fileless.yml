@@ -1,0 +1,81 @@
+# file: ld_preload_fileless.yml
+title: Fileless LD_PRELOAD or ld.so.preload write
+id: 7c3e1a10-4b2f-4d6a-8e11-000000000005
+status: experimental
+description: >
+  Phát hiện LD_PRELOAD trỏ tới đường dẫn fileless, hoặc ghi /etc/ld.so.preload.
+  Giả định schema: syscall là tên (open, openat, openat2, execve, execveat), không phải số; cmdline là argv đã ghép
+  bằng khoảng trắng, gồm argv0; exe là đường dẫn binary; comm là tên tiến trình; paths là name của bản ghi PATH;
+  argv0 là đối số đầu; audit_key không bắt buộc. Không có trường container — giả định log lấy từ host đang chạy Docker
+  hoặc được triage khoanh theo container.
+  Giả định riêng: schema không có environ. LD_PRELOAD chỉ thấy khi nằm trên cmdline (gán trước lệnh hoặc env LD_PRELOAD=).
+  export rồi exec một lệnh sạch là khoảng trống đã biết. Cố ý không báo LD_PRELOAD nằm trong /lib, /usr/lib hoặc
+  /usr/local/lib (jemalloc, agent APM). Khớp tiền tố /dev/shm, /tmp, /var/tmp, /run/, /proc, /home, /var/run,
+  giá trị bắt đầu bằng dấu chấm, hoặc memfd. LD_PRELOAD=evil.so (tương đối, không có ./) bị bỏ sót.
+  Không khớp mọi bản ghi paths của /etc/ld.so.preload vì ld.so mở đọc file này rất ồn và schema không có cờ read/write;
+  chỉ khớp cmdline có dấu hiệu ghi (>, tee, cp, mv, dd). Mở file .so từ /dev/shm hoặc /proc được coi là preload fileless.
+author: detection-engineering
+date: 2026/11/24
+references:
+  - https://attack.mitre.org/techniques/T1574/006/
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_preload:
+    cmdline|contains:
+      - LD_PRELOAD=/dev/shm
+      - LD_PRELOAD=/tmp
+      - LD_PRELOAD=/var/tmp
+      - LD_PRELOAD=/run/
+      - LD_PRELOAD=/proc
+      - LD_PRELOAD=/home
+      - LD_PRELOAD=/var/run
+      - LD_PRELOAD=.
+      - LD_PRELOAD=memfd
+  selection_redirect:
+    cmdline|contains|all:
+      - ld.so.preload
+      - ">"
+  selection_tee:
+    cmdline|contains|all:
+      - ld.so.preload
+      - tee
+  selection_cp:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "cp "
+  selection_mv:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "mv "
+  selection_dd:
+    cmdline|contains|all:
+      - ld.so.preload
+      - "dd "
+  selection_so_shm:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - execve
+      - execveat
+    paths|contains|all:
+      - /dev/shm/
+      - .so
+  selection_so_proc:
+    syscall:
+      - open
+      - openat
+      - openat2
+      - execve
+      - execveat
+    paths|contains|all:
+      - /proc/
+      - .so
+  condition: 1 of selection_*
+falsepositives:
+  - LD_PRELOAD=./thư viện hợp lệ trong cây build, hoặc mở file .so thật sự nằm trên /dev/shm.
+level: high
+tags:
+  - attack.t1574.006

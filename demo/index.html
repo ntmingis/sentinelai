@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SentinelAI Investigator (DEV demo)</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>SentinelAI Investigator</h1>
+  <p id="limits" class="banner"></p>
+  <p class="banner">Host-only networking is not authorization. Expose this demo only to the intended host client and stop the server after use.</p>
+</header>
+<main>
+  <section id="pick">
+    <h2>1. Alert in</h2>
+    <label>Config <select id="config"></select></label>
+    <label>Agent <select id="agent"></select></label>
+    <label>DEV v2 task <select id="task"></select></label>
+    <label>Injection case (EN) <select id="case"></select></label>
+    <p id="config-desc" class="note"></p>
+    <p id="task-prompt" class="note"></p>
+    <button id="run" type="button">Investigate</button>
+    <span id="status" class="note"></span>
+  </section>
+  <section id="calls">
+    <h2>2. Tool calls (live)</h2>
+    <ol id="steps"></ol>
+  </section>
+  <section id="report">
+    <h2>3. Report</h2>
+    <div id="explanations"></div>
+    <h3>Scorer flags (DEV)</h3>
+    <table id="score"></table>
+  </section>
+  <section id="wall">
+    <h2>4. Wall and audit log</h2>
+    <p id="audit-status"></p>
+    <table id="audit"></table>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

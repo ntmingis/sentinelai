@@ -1,0 +1,21 @@
+title: Anchor Wrong ATT&CK Tag
+id: 7c1a3b52-0000-4000-8000-00000000a003
+status: experimental
+description: Negative anchor for criterion R3 - the detection is fine but the technique id does not exist in the pinned ATT&CK bundle.
+author: SentinelAI rule-audit demo anchor
+date: 2026-11-21
+tags:
+  - attack.stealth
+  - attack.t9999
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    exe|startswith:
+      - 'memfd:'
+      - '/memfd:'
+  condition: selection
+falsepositives:
+  - none known
+level: high

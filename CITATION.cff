@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use SentinelAI or its benchmark, please cite it as below."
+title: "SentinelAI: an independent, reproducible evaluation harness for fileless-execution detection rules and security AI agents"
+version: 1.1.0
+license: Apache-2.0
+repository-code: "https://github.com/ntmingis/sentinelai"
+authors:
+  - family-names: "Nguyen"
+    given-names: "Minh"
+keywords:
+  - Falco
+  - Auditd
+  - fileless execution
+  - container security
+  - detection engineering
+  - benchmark
+  - reproducibility

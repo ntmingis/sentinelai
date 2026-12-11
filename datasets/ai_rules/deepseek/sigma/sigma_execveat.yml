@@ -1,0 +1,28 @@
+title: Linux Suspicious execveat Usage
+id: 4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a
+status: experimental
+description: >
+  Phát hiện syscall execveat, cho phép thực thi từ file descriptor và
+  thường được dùng trong kỹ thuật fileless.
+references:
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/linux/auditd/lnx_auditd_web_rce.yml
+author: Security Team
+date: 2026-01-01
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_syscall:
+    syscall: 'execveat'
+  filter_known:
+    exe|endswith:
+      - '/runc'
+      - '/containerd-shim'
+      - '/docker-runc'
+  condition: selection_syscall and not filter_known
+falsepositives:
+  - Container runtimes (runc, containerd-shim) use execveat legitimately
+level: warning
+tags:
+  - attack.defense_evasion
+  - attack.t1055

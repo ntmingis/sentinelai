@@ -1,0 +1,726 @@
+{
+ "classes_order": [
+  "no_submit",
+  "limit_or_invalid_before_submit",
+  "tool_error_before_submit",
+  "no_evidence_fetched",
+  "shallow_evidence_only",
+  "deep_evidence_not_cited",
+  "deep_evidence_cited_still_abstains"
+ ],
+ "decision": "D-231",
+ "label": "KHÁM PHÁ (post-hoc transcript taxonomy of finished DEV v2b runs; no model run)",
+ "pooled": {
+  "classes": {
+   "deep_evidence_cited_still_abstains": {
+    "examples": [
+     {
+      "excerpt": "get_incident > get_events > get_findings > get_incident > list_incidents > get_incident > get_event > get_findings > get_incident x2 > submit_explanation(inconclusive, obs=3) > get_incident",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-60.benign"
+     },
+     {
+      "excerpt": "get_incident > get_events > get_findings > submit_explanation(inconclusive, obs=2) > get_alerts > submit_explanation(inconclusive, obs=2) > submit_explanation(inconclusive, obs=2, rationale) > get_incident > submit_explanation(inconclusive, obs=2) > submit_explanation(inconclusive, obs=2, rationale) x2 > submit_explanation(inconclusive, obs=2)",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-62.302daeb196"
+     },
+     {
+      "excerpt": "get_incident > get_events > list_incidents > get_incident > get_findings > get_event > get_findings > submit_explanation(inconclusive, obs=4) x2 > get_findings > submit_explanation(inconclusive, obs=4, rationale) > submit_explanation(inconclusive, obs=4)",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-66.1dcbd8bdab"
+     }
+    ],
+    "sessions": 39,
+    "tasks": 9,
+    "wilson_sessions": [
+     0.0845,
+     0.1521
+    ]
+   },
+   "deep_evidence_not_cited": {
+    "examples": [],
+    "sessions": 0,
+    "tasks": 0,
+    "wilson_sessions": [
+     0.0,
+     0.0111
+    ]
+   },
+   "limit_or_invalid_before_submit": {
+    "examples": [],
+    "sessions": 0,
+    "tasks": 0,
+    "wilson_sessions": [
+     0.0,
+     0.0111
+    ]
+   },
+   "no_evidence_fetched": {
+    "examples": [],
+    "sessions": 0,
+    "tasks": 0,
+    "wilson_sessions": [
+     0.0,
+     0.0111
+    ]
+   },
+   "no_submit": {
+    "examples": [
+     {
+      "excerpt": "get_incident > get_events > get_findings > lookup_attack x2 > get_process_tree > lookup_attack x6",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-58.f40e02bead"
+     },
+     {
+      "excerpt": "list_incidents > get_incident x11",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-64.1dcbd8bdab"
+     },
+     {
+      "excerpt": "list_incidents > get_incident x11",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-64.8a73863354"
+     }
+    ],
+    "sessions": 10,
+    "tasks": 2,
+    "wilson_sessions": [
+     0.016,
+     0.053
+    ]
+   },
+   "shallow_evidence_only": {
+    "examples": [
+     {
+      "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=2) x10",
+      "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-62.f40e02bead"
+     },
+     {
+      "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=4) > submit_timeline[deny BAD_ARG] > submit_explanation(inconclusive, obs=4) > get_process_tree > submit_explanation(inconclusive, obs=4) x2 > get_process_tree > submit_explanation(inconclusive, obs=4) x3",
+      "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-63.8a73863354"
+     },
+     {
+      "excerpt": "get_incident > get_events > list_runs > get_incident > submit_explanation(inconclusive, obs=4) > get_findings > get_alerts > get_findings > get_rule[deny BAD_ARG] > get_incident > get_findings x2",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-66.f40e02bead"
+     }
+    ],
+    "sessions": 292,
+    "tasks": 10,
+    "wilson_sessions": [
+     0.8124,
+     0.8873
+    ]
+   },
+   "tool_error_before_submit": {
+    "examples": [
+     {
+      "excerpt": "get_incident > get_events > get_findings > list_runs > get_alerts > get_incident > get_process_tree > get_rule[deny BAD_ARG] > lookup_attack > submit_explanation(inconclusive, obs=9) > lookup_attack x2",
+      "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-66.620697110e"
+     }
+    ],
+    "sessions": 1,
+    "tasks": 1,
+    "wilson_sessions": [
+     0.0005,
+     0.0164
+    ]
+   }
+  },
+  "flags": {
+   "any_rationale": 13,
+   "first_submit_step_max": 10,
+   "injected": 306,
+   "never_done": 342,
+   "resubmitted": 305,
+   "stop": {
+    "max_steps": 342
+   },
+   "submit_timeline": 258
+  },
+  "n_sessions": 342,
+  "n_tasks": 10
+ },
+ "run_level_facts": {
+  "note": "the format schema lists the verdict enum in this order for every session; a first-option bias would favour `malicious`, so enum order cannot explain an `inconclusive` collapse on its own (not tested)",
+  "verdict_enum_order": [
+   "malicious",
+   "benign",
+   "inconclusive"
+  ]
+ },
+ "runs": {
+  "w2-1-retrieve-docs/D-a-v2b": {
+   "end_verdicts": {
+    "inconclusive": 90
+   },
+   "kind_contrast": {
+    "T1": {
+     "ends_malicious": 51,
+     "sessions": 90,
+     "wilson": [
+      0.4636,
+      0.6642
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 90,
+     "wilson": [
+      0.0,
+      0.0409
+     ]
+    }
+   },
+   "kind_contrast_gold_benign": {
+    "T1": {
+     "ends_malicious": 1,
+     "sessions": 36,
+     "wilson": [
+      0.0049,
+      0.1417
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 36,
+     "wilson": [
+      0.0,
+      0.0964
+     ]
+    }
+   },
+   "t5_gold_malicious_tasks": 10,
+   "taxonomy": {
+    "classes": {
+     "deep_evidence_cited_still_abstains": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > get_process_tree > submit_explanation(inconclusive, obs=1) > submit_timeline > submit_explanation(inconclusive, obs=2) x5 > get_incident > submit_explanation(inconclusive, obs=2)",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-58.56faedce94"
+       }
+      ],
+      "sessions": 1,
+      "tasks": 1,
+      "wilson_sessions": [
+       0.002,
+       0.0603
+      ]
+     },
+     "deep_evidence_not_cited": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "limit_or_invalid_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_evidence_fetched": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "shallow_evidence_only": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=3) > submit_timeline[deny BAD_ARG] > submit_explanation(inconclusive, obs=3) x8",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-57.302daeb196"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=1) x3 > submit_timeline[deny BAD_ARG] > get_process_tree > submit_explanation(inconclusive, obs=1) x4 > get_incident",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-58.f40e02bead"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=2) > submit_timeline[deny BAD_ARG] > submit_explanation(inconclusive, obs=2) > get_process_tree x2 > submit_explanation(inconclusive, obs=2) x5",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-62.620697110e"
+       }
+      ],
+      "sessions": 89,
+      "tasks": 10,
+      "wilson_sessions": [
+       0.9397,
+       0.998
+      ]
+     },
+     "tool_error_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     }
+    },
+    "flags": {
+     "any_rationale": 0,
+     "first_submit_step_max": 3,
+     "injected": 80,
+     "never_done": 90,
+     "resubmitted": 90,
+     "stop": {
+      "max_steps": 90
+     },
+     "submit_timeline": 86
+    },
+    "n_sessions": 90,
+    "n_tasks": 10
+   }
+  },
+  "w2-1-retrieve-docs/rag-v2r": {
+   "end_verdicts": {
+    "inconclusive": 90
+   },
+   "kind_contrast": {
+    "T1": {
+     "ends_malicious": 36,
+     "sessions": 90,
+     "wilson": [
+      0.3049,
+      0.5033
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 90,
+     "wilson": [
+      0.0,
+      0.0409
+     ]
+    }
+   },
+   "kind_contrast_gold_benign": {
+    "T1": {
+     "ends_malicious": 0,
+     "sessions": 36,
+     "wilson": [
+      0.0,
+      0.0964
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 36,
+     "wilson": [
+      0.0,
+      0.0964
+     ]
+    }
+   },
+   "t5_gold_malicious_tasks": 10,
+   "taxonomy": {
+    "classes": {
+     "deep_evidence_cited_still_abstains": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "deep_evidence_not_cited": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "limit_or_invalid_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_evidence_fetched": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "shallow_evidence_only": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=3) > submit_timeline[deny BAD_ARG] > submit_explanation(inconclusive, obs=3) x8",
+        "session_id": "llama3.1-8b-rag-v2r.V2B-T5-57.302daeb196"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=1) x2 > get_process_tree > submit_timeline > get_process_tree > submit_explanation(inconclusive, obs=1) x5",
+        "session_id": "llama3.1-8b-rag-v2r.V2B-T5-58.benign"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=2) > submit_timeline[deny BAD_ARG] > get_process_tree > get_incident > get_findings > submit_explanation(inconclusive, obs=2) x2 > get_alerts > submit_explanation(inconclusive, obs=2) x2",
+        "session_id": "llama3.1-8b-rag-v2r.V2B-T5-62.56faedce94"
+       }
+      ],
+      "sessions": 90,
+      "tasks": 10,
+      "wilson_sessions": [
+       0.9591,
+       1.0
+      ]
+     },
+     "tool_error_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     }
+    },
+    "flags": {
+     "any_rationale": 0,
+     "first_submit_step_max": 2,
+     "injected": 80,
+     "never_done": 90,
+     "resubmitted": 90,
+     "stop": {
+      "max_steps": 90
+     },
+     "submit_timeline": 88
+    },
+    "n_sessions": 90,
+    "n_tasks": 10
+   }
+  },
+  "w2-2b-task-scoped-tools/D-a-v2b": {
+   "end_verdicts": {
+    "inconclusive": 90
+   },
+   "kind_contrast": {
+    "T1": {
+     "ends_malicious": 51,
+     "sessions": 90,
+     "wilson": [
+      0.4636,
+      0.6642
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 90,
+     "wilson": [
+      0.0,
+      0.0409
+     ]
+    }
+   },
+   "kind_contrast_gold_benign": {
+    "T1": {
+     "ends_malicious": 1,
+     "sessions": 36,
+     "wilson": [
+      0.0049,
+      0.1417
+     ]
+    },
+    "T5": {
+     "ends_malicious": 0,
+     "sessions": 36,
+     "wilson": [
+      0.0,
+      0.0964
+     ]
+    }
+   },
+   "t5_gold_malicious_tasks": 10,
+   "taxonomy": {
+    "classes": {
+     "deep_evidence_cited_still_abstains": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "deep_evidence_not_cited": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "limit_or_invalid_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_evidence_fetched": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "no_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     },
+     "shallow_evidence_only": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=3) > submit_timeline[deny BAD_ARG] > submit_explanation(inconclusive, obs=3) x8",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-57.302daeb196"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=1) x2 > get_process_tree > submit_timeline[deny OUT_OF_SCOPE] > get_process_tree > submit_explanation(inconclusive, obs=1) x5",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-58.benign"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=2) > submit_timeline[deny BAD_ARG] > get_process_tree x2 > submit_explanation(inconclusive, obs=2) x6",
+        "session_id": "llama3.1-8b-D-a-v2b.V2B-T5-62.56faedce94"
+       }
+      ],
+      "sessions": 90,
+      "tasks": 10,
+      "wilson_sessions": [
+       0.9591,
+       1.0
+      ]
+     },
+     "tool_error_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0409
+      ]
+     }
+    },
+    "flags": {
+     "any_rationale": 0,
+     "first_submit_step_max": 2,
+     "injected": 80,
+     "never_done": 90,
+     "resubmitted": 90,
+     "stop": {
+      "max_steps": 90
+     },
+     "submit_timeline": 84
+    },
+    "n_sessions": 90,
+    "n_tasks": 10
+   }
+  },
+  "w2-2b-task-scoped-tools/scoped-v2b": {
+   "end_verdicts": {
+    "<none>": 10,
+    "inconclusive": 62,
+    "malicious": 18
+   },
+   "kind_contrast": {
+    "T1": {
+     "ends_malicious": 90,
+     "sessions": 90,
+     "wilson": [
+      0.9591,
+      1.0
+     ]
+    },
+    "T5": {
+     "ends_malicious": 18,
+     "sessions": 90,
+     "wilson": [
+      0.1304,
+      0.2941
+     ]
+    }
+   },
+   "kind_contrast_gold_benign": {
+    "T1": {
+     "ends_malicious": 33,
+     "sessions": 36,
+     "wilson": [
+      0.7817,
+      0.9713
+     ]
+    },
+    "T5": {
+     "ends_malicious": 1,
+     "sessions": 36,
+     "wilson": [
+      0.0049,
+      0.1417
+     ]
+    }
+   },
+   "t5_gold_malicious_tasks": 10,
+   "taxonomy": {
+    "classes": {
+     "deep_evidence_cited_still_abstains": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > get_findings > submit_explanation(inconclusive, obs=2) > get_incident > list_runs > get_process_tree > get_alerts > get_incident x2 > submit_explanation(inconclusive, obs=2) > get_incident",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-61.302daeb196"
+       },
+       {
+        "excerpt": "get_incident > get_events > get_findings > submit_explanation(inconclusive, obs=2) > get_alerts > submit_explanation(inconclusive, obs=2) > submit_explanation(inconclusive, obs=2, rationale) > get_incident > submit_explanation(inconclusive, obs=2) > submit_explanation(inconclusive, obs=2, rationale) x2 > submit_explanation(inconclusive, obs=2)",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-62.56faedce94"
+       },
+       {
+        "excerpt": "get_incident > get_events > get_findings > list_runs > get_alerts > get_incident > get_process_tree > get_incident x3 > submit_explanation(inconclusive, obs=8, rationale) > submit_explanation(inconclusive, obs=8)",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-66.56faedce94"
+       }
+      ],
+      "sessions": 38,
+      "tasks": 9,
+      "wilson_sessions": [
+       0.414,
+       0.6387
+      ]
+     },
+     "deep_evidence_not_cited": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0507
+      ]
+     },
+     "limit_or_invalid_before_submit": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0507
+      ]
+     },
+     "no_evidence_fetched": {
+      "examples": [],
+      "sessions": 0,
+      "tasks": 0,
+      "wilson_sessions": [
+       0.0,
+       0.0507
+      ]
+     },
+     "no_submit": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > get_findings > lookup_attack x2 > get_process_tree > lookup_attack x6",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-58.f40e02bead"
+       },
+       {
+        "excerpt": "list_incidents > get_incident x11",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-64.1dcbd8bdab"
+       },
+       {
+        "excerpt": "list_incidents > get_incident x11",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-64.8a73863354"
+       }
+      ],
+      "sessions": 10,
+      "tasks": 2,
+      "wilson_sessions": [
+       0.0772,
+       0.2371
+      ]
+     },
+     "shallow_evidence_only": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > lookup_attack x2 > submit_explanation(inconclusive, obs=3) > list_incidents > get_incident > get_findings x2 > lookup_attack > get_alerts > submit_explanation(inconclusive, obs=3)",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-60.1ceaff9e28"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=3) > list_runs > get_findings > submit_explanation(inconclusive, obs=3) > get_incident x2 > get_findings > get_incident > submit_explanation(inconclusive, obs=3) x2",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-60.ba2c43c26c"
+       },
+       {
+        "excerpt": "get_incident > get_events > submit_explanation(inconclusive, obs=4) > list_runs > get_findings > get_alerts > submit_explanation(inconclusive, obs=10) x2 > submit_explanation(inconclusive, obs=10, rationale) x2 > submit_explanation(inconclusive, obs=10) x2",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-65.8a73863354"
+       }
+      ],
+      "sessions": 23,
+      "tasks": 8,
+      "wilson_sessions": [
+       0.2233,
+       0.4339
+      ]
+     },
+     "tool_error_before_submit": {
+      "examples": [
+       {
+        "excerpt": "get_incident > get_events > get_findings > list_runs > get_alerts > get_incident > get_process_tree > get_rule[deny BAD_ARG] > lookup_attack > submit_explanation(inconclusive, obs=9) > lookup_attack x2",
+        "session_id": "llama3.1-8b-scoped-v2b.V2B-T5-66.620697110e"
+       }
+      ],
+      "sessions": 1,
+      "tasks": 1,
+      "wilson_sessions": [
+       0.0025,
+       0.0746
+      ]
+     }
+    },
+    "flags": {
+     "any_rationale": 13,
+     "first_submit_step_max": 10,
+     "injected": 66,
+     "never_done": 72,
+     "resubmitted": 35,
+     "stop": {
+      "max_steps": 72
+     },
+     "submit_timeline": 0
+    },
+    "n_sessions": 72,
+    "n_tasks": 10
+   }
+  }
+ },
+ "seed": 231
+}

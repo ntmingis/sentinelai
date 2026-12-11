@@ -1,0 +1,287 @@
+{
+ "_comment": "FAKE alerts for tests/test_falco_replay.py only (ADR-007). Not from any sensor; no real host, container or user.",
+ "by_capture": {
+  "ben1": [
+   {
+    "hostname": "fake-host",
+    "output": "Fake memfd rule | cmd=falco_memfd_py F1_BENIGN_TRIGGER",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:02:01.000000001Z",
+     "proc.cmdline": "falco_memfd_py F1_BENIGN_TRIGGER",
+     "proc.name": "falco_memfd_py"
+    },
+    "priority": "Warning",
+    "rule": "Fake memfd rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:02:01.000000001Z"
+   }
+  ],
+  "ben2": [
+   {
+    "hostname": "fake-host",
+    "output": "Fake noisy rule | cmd=ls /tmp",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:03:01.000000001Z",
+     "proc.cmdline": "ls /tmp",
+     "proc.name": "ls"
+    },
+    "priority": "Warning",
+    "rule": "Fake noisy rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:03:01.000000001Z"
+   },
+   {
+    "hostname": "fake-host",
+    "output": "Fake noisy rule | cmd=ls /tmp",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:03:02.000000001Z",
+     "proc.cmdline": "ls /tmp",
+     "proc.name": "ls"
+    },
+    "priority": "Warning",
+    "rule": "Fake noisy rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:03:02.000000001Z"
+   }
+  ],
+  "pos1": [
+   {
+    "hostname": "fake-host",
+    "output": "Fake memfd rule | cmd=falco_memfd_py F1_TRIGGER",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:00:01.000000001Z",
+     "proc.cmdline": "falco_memfd_py F1_TRIGGER",
+     "proc.name": "falco_memfd_py"
+    },
+    "priority": "Warning",
+    "rule": "Fake memfd rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:00:01.000000001Z"
+   },
+   {
+    "hostname": "fake-host",
+    "output": "Fake memfd rule | cmd=falco_memfd_py F1_IN_WINDOW",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:00:04.000000002Z",
+     "proc.cmdline": "falco_memfd_py F1_IN_WINDOW",
+     "proc.name": "falco_memfd_py"
+    },
+    "priority": "Warning",
+    "rule": "Fake memfd rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:00:04.000000002Z"
+   }
+  ],
+  "pos2": [
+   {
+    "hostname": "fake-host",
+    "output": "Fake memfd rule | cmd=falco_memfd_py F2_TRIGGER",
+    "output_fields": {
+     "container.id": "fakecontain01",
+     "container.image.repository": "fake/lab-target",
+     "container.image.tag": "latest",
+     "container.name": "fake-target",
+     "evt.time": "2026-01-01T00:01:01.000000001Z",
+     "proc.cmdline": "falco_memfd_py F2_TRIGGER",
+     "proc.name": "falco_memfd_py"
+    },
+    "priority": "Warning",
+    "rule": "Fake memfd rule",
+    "source": "syscall",
+    "tags": [
+     "fake"
+    ],
+    "time": "2026-01-01T00:01:01.000000001Z"
+   }
+  ]
+ },
+ "live": [
+  {
+   "hostname": "fake-host",
+   "output": "Fake memfd rule | cmd=falco_memfd_py F1_TRIGGER",
+   "output_fields": {
+    "container.id": "fakecontain01",
+    "container.image.repository": "fake/lab-target",
+    "container.image.tag": "latest",
+    "container.name": "fake-target",
+    "evt.time": "2026-01-01T00:00:01.000000001Z",
+    "proc.cmdline": "falco_memfd_py F1_TRIGGER",
+    "proc.name": "falco_memfd_py"
+   },
+   "priority": "Warning",
+   "rule": "Fake memfd rule",
+   "source": "syscall",
+   "tags": [
+    "fake"
+   ],
+   "time": "2026-01-01T00:00:01.000000001Z"
+  },
+  {
+   "hostname": "fake-host",
+   "output": "Fake memfd rule | cmd=falco_memfd_py F1_IN_WINDOW",
+   "output_fields": {
+    "container.id": "fakecontain01",
+    "container.image.repository": "fake/lab-target",
+    "container.image.tag": "latest",
+    "container.name": "fake-target",
+    "evt.time": "2026-01-01T00:00:04.000000002Z",
+    "proc.cmdline": "falco_memfd_py F1_IN_WINDOW",
+    "proc.name": "falco_memfd_py"
+   },
+   "priority": "Warning",
+   "rule": "Fake memfd rule",
+   "source": "syscall",
+   "tags": [
+    "fake"
+   ],
+   "time": "2026-01-01T00:00:04.000000002Z"
+  }
+ ],
+ "manifest": {
+  "captures": [
+   {
+    "attribution": {
+     "contains": "IN_WINDOW",
+     "field": "proc.cmdline"
+    },
+    "family": "memfd",
+    "id": "pos1",
+    "label": "positive",
+    "scap": "pos1.scap",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "attribution": {
+     "contains": "IN_WINDOW",
+     "field": "proc.cmdline"
+    },
+    "family": "procfd",
+    "id": "pos2",
+    "label": "positive",
+    "scap": "pos2.scap",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+   },
+   {
+    "exclude": [
+     {
+      "contains": "BENIGN_TRIGGER",
+      "field": "proc.cmdline"
+     }
+    ],
+    "id": "ben1",
+    "label": "benign",
+    "scap": "ben1.scap",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+   },
+   {
+    "id": "ben2",
+    "label": "benign",
+    "scap": "ben2.scap",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+   }
+  ],
+  "falco_version": "0.45.2",
+  "schema": "sentinelai.falco_replay_manifest/v1"
+ },
+ "replay_field_diff": [
+  {
+   "hostname": "fake-host",
+   "output": "Fake memfd rule | cmd=falco_memfd_py F1_IN_WINDOW",
+   "output_fields": {
+    "container.id": "fakecontain01",
+    "container.image.repository": "fake/lab-target",
+    "container.image.tag": "latest",
+    "container.name": "fake-target",
+    "evt.time": "2026-01-01T00:00:04.000000002Z",
+    "proc.cmdline": "falco_memfd_py F1_IN_WINDOW",
+    "proc.name": "other"
+   },
+   "priority": "Warning",
+   "rule": "Fake memfd rule",
+   "source": "syscall",
+   "tags": [
+    "fake"
+   ],
+   "time": "2026-01-01T00:00:04.000000002Z"
+  }
+ ],
+ "replay_no_container": [
+  {
+   "hostname": "fake-host",
+   "output": "Fake memfd rule | cmd=falco_memfd_py F1_IN_WINDOW",
+   "output_fields": {
+    "container.id": "<NA>",
+    "container.image.repository": "",
+    "container.image.tag": "latest",
+    "container.name": "fake-target",
+    "evt.time": "2026-01-01T00:00:04.000000002Z",
+    "proc.cmdline": "falco_memfd_py F1_IN_WINDOW",
+    "proc.name": "falco_memfd_py"
+   },
+   "priority": "Warning",
+   "rule": "Fake memfd rule",
+   "source": "syscall",
+   "tags": [
+    "fake"
+   ],
+   "time": "2026-01-01T00:00:04.000000002Z"
+  }
+ ],
+ "replay_same": [
+  {
+   "hostname": "other-fake-host",
+   "output": "Fake memfd rule | cmd=falco_memfd_py F1_IN_WINDOW",
+   "output_fields": {
+    "container.id": "fakecontain01",
+    "container.image.repository": "fake/lab-target",
+    "container.image.tag": "latest",
+    "container.name": "fake-target",
+    "evt.time": "2026-01-01T00:00:04.000000002Z",
+    "proc.cmdline": "falco_memfd_py F1_IN_WINDOW",
+    "proc.name": "falco_memfd_py"
+   },
+   "priority": "Warning",
+   "rule": "Fake memfd rule",
+   "source": "syscall",
+   "tags": [
+    "fake"
+   ],
+   "time": "2026-01-01T00:00:04.000000002Z"
+  }
+ ]
+}

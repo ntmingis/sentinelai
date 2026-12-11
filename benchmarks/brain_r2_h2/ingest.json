@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-27",
+ "h2": {
+  "incident_labels": {
+   "attack": 66,
+   "benign": 186,
+   "harness": 732
+  },
+  "incidents": 984,
+  "link_methods": {
+   "time_window": 2,
+   "token": 60
+  },
+  "trial_labels": {
+   "attack": 62
+  },
+  "trials": 62,
+  "unlinked_trials": []
+ },
+ "out": "out_h2",
+ "raw_errors": [],
+ "roles": {
+  "role_after": "val",
+  "role_at_fit": "test",
+  "run": "e1_custom_20261127_112324_h2",
+  "why": "h2 is the brain round-2 holdout task run (prereg config/brain_r2_h2_prereg.json lab_run.role); it was 'test' while the models were fitted, so it fitted and tuned nothing; agent evaluation reads train / val",
+  "windows": {
+   "excluded": 0,
+   "unused_positive": 67,
+   "val": 147
+  }
+ },
+ "run": "e1_custom_20261127_112324_h2",
+ "verify": {
+  "events_auditd.jsonl": {
+   "identical": true,
+   "lines_h2_root": 180716,
+   "lines_main": 180716
+  },
+  "events_falco.jsonl": {
+   "identical": true,
+   "lines_h2_root": 62832,
+   "lines_main": 62832
+  },
+  "features/window_events.tsv": {
+   "identical": true,
+   "lines_h2_root": 10356,
+   "lines_main": 10356
+  },
+  "features/windows.csv": {
+   "identical": true,
+   "lines_h2_root": 4832,
+   "lines_main": 4832
+  },
+  "ground_truth/event_labels.tsv": {
+   "identical": true,
+   "lines_h2_root": 180717,
+   "lines_main": 180717
+  },
+  "ground_truth/incident_labels.csv": {
+   "identical": true,
+   "lines_h2_root": 21949,
+   "lines_main": 21949
+  },
+  "ground_truth/trials.csv": {
+   "identical": true,
+   "lines_h2_root": 1223,
+   "lines_main": 1223
+  },
+  "models/models_manifest.json": {
+   "identical": true
+  },
+  "models/scores.csv": {
+   "identical": true,
+   "lines_h2_root": 4832,
+   "lines_main": 4832
+  },
+  "split/split.csv": {
+   "identical": true,
+   "lines_h2_root": 4832,
+   "lines_main": 4832
+  },
+  "timeline/event_assign.tsv": {
+   "identical": true,
+   "lines_h2_root": 180717,
+   "lines_main": 180717
+  },
+  "timeline/incidents.jsonl": {
+   "identical": true,
+   "lines_h2_root": 21948,
+   "lines_main": 21948
+  },
+  "timeline/processes.jsonl": {
+   "identical": true,
+   "lines_h2_root": 130840,
+   "lines_main": 130840
+  }
+ },
+ "verify_pass": true,
+ "verify_post": {
+  "findings/findings.jsonl": {
+   "identical": true,
+   "lines_h2_root": 59291,
+   "lines_main": 59291
+  },
+  "sigma/hits.tsv": {
+   "identical": true,
+   "lines_h2_root": 71,
+   "lines_main": 71
+  }
+ },
+ "view_entries": 57
+}
