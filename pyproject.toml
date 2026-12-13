@@ -1,6 +1,6 @@
 [project]
 name = "sentinelai"
-version = "1.1.0"
+version = "1.2.0"
 description = "Eval harness + grounded investigation assistant for the Falco/Auditd fileless-exec lab"
 requires-python = ">=3.10,<3.12"
 license = {text = "Apache-2.0"}  # D-099 (owner); data: CC-BY-4.0, LICENSE-DATA

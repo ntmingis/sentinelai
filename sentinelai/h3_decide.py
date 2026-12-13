@@ -386,6 +386,8 @@ def _strip(x):
     """Drop the exact rational objects (kept as hi_exact strings) so the decision is JSON."""
     if isinstance(x, dict):
         return {k: _strip(v) for k, v in x.items() if k != "hi_raw"}
+    if isinstance(x, list):
+        return [_strip(v) for v in x]
     return x
 
 

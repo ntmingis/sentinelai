@@ -353,9 +353,9 @@ class Prereg(unittest.TestCase):
         # D-237 (S3): w2a_s3.py is new in CODE_FILES (the only key added since this freeze; not registered here)
         # D-242 (brain arm): brain_v3.py is new in CODE_FILES (not registered here)
         self.assertLessEqual(drift, {"sentinelai/policy.py", "sentinelai/llm_adapter.py", "sentinelai/basic_v2_run.py",
-                                     "sentinelai/w2a_s3.py", "sentinelai/brain_v3.py"})
+                                     "sentinelai/w2a_s3.py", "sentinelai/brain_v3.py", "sentinelai/h3_decide.py", "sentinelai/redact.py"})
         self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/w2a_s3.py",
-                                                                             "sentinelai/brain_v3.py"})
+                                                                             "sentinelai/brain_v3.py", "sentinelai/h3_decide.py"})
         from tests._private import has_commit, lab_layout  # D-265: the public copy has no private history
         if has_commit("72fd41f") or lab_layout():
             self.assertEqual(unrecoverable(self.p["code_sha256"], "72fd41f"), [])

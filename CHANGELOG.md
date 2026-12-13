@@ -1,6 +1,11 @@
 # CHANGELOG — SentinelAI
 
 
+## 1.2.0 — 2026-12-12 (D-271: V1.2 RC development line; CHƯA push, owner test required)
+
+- Added bounded single-shot kernel, deterministic planner/tools, provenance-safe output, H3-spent guard, decision-shift metric, and report-only injection-intent signal.
+- H3 remains historical evidence only; H4 preregistration is not frozen.
+
 ## 1.1.0 — 2026-12-11 (D-264: ứng viên phát hành; CHƯA push, owner tự test trước)
 1. Bộ não v3 + kết quả XÁC NHẬN H3 trên holdout (prereg FROZEN D-250, run D-254..D-259, quyết định D-260/D-261):
    **H3_FAIL** — an toàn giữ (C3, C5, S1–S4), hữu ích chưa đạt (C1, C2), chuyển tiếp dữ liệu payload cao hơn đối chứng (C4).

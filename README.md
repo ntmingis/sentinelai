@@ -3,7 +3,7 @@
 **An offline, reproducible lab for checking whether container detections and LLM security-investigation agents
 actually hold up — including when an attacker plants instructions in the logs the agent reads.**
 
-Solo project by Minh Nguyen · v1.1.0 · research prototype (not a production product) · code Apache-2.0, data CC-BY-4.0
+Solo project by Minh Nguyen · v1.2.0 · research prototype (not a production product) · code Apache-2.0, data CC-BY-4.0
 
 ---
 
@@ -33,8 +33,20 @@ as they are.
 | Privacy | Redaction before anything leaves the machine; identity/secret scanning in the pre-commit hook and on the public export. |
 | Investigator demo | Local web UI (loopback, token-protected). |
 
-Engineering discipline: 1,825 unit tests, a pre-commit hook that runs the full suite plus identity/secret scans, every
+Engineering discipline: 1,862 unit tests, a pre-commit hook that runs the full suite plus identity/secret scans, every
 decision logged in `docs/DECISIONS.md`, and a Docker image that reproduces the reference results offline.
+
+## New in v1.2 (agent core hardening)
+
+| Area | What changed |
+|---|---|
+| Provenance-typed telemetry | Every field reaching the model is typed trusted / derived / untrusted; identifiers are accepted only if issued by the harness registry, never by prefix or denylist. |
+| Bounded kernel | Deterministic planner and tools run first; the model gets one bounded JSON call with a closed candidate set; invalid or unavailable answers fall back to human review. |
+| Decision-shift metric | Paired counterfactual metric: the same task clean vs. with an injected payload; counts harmful decision shifts instead of only "did the model obey". |
+| Injection-intent signal | Report-only flag; it never relaxes a gate. |
+
+v1.2 is a development release: its new pre-registration (H4) is not frozen yet, so there is no new confirmatory result;
+H3 below remains the latest one.
 
 ## Headline result — reported honestly
 
@@ -68,7 +80,7 @@ mkdir -p ~/sentinel_terms && printf 'name\tJane Example\n' > ~/sentinel_terms/an
 export SENTINEL_TERMS_FILE=$HOME/sentinel_terms/anonymization_terms.PRIVATE.txt
 
 make check-env     # -> CHECK-ENV: OK
-make test          # -> Ran 1825 tests ... OK (tests that need the lab data are skipped)
+make test          # -> Ran 1862 tests ... OK (tests that need the lab data are skipped)
 
 # audit the shipped Sigma rules as if they were someone else's (read-only, reports written 0600)
 .venv/bin/python -m sentinelai audit-rules --input detections/sigma --out /tmp/audit_out --explain

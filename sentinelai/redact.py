@@ -7,7 +7,7 @@ appears in events A and B" and cite event_id / raw_ref, which are never redacted
 own hashes / relative paths and are needed by the evidence validator). The label -> value table stays
 on this machine (`save_mapping`, mode 0600, under out/).
 
-Matching rules follow the lab's public-export scanner (tools/public_export_lib.py, Group 8): private terms
+Matching rules follow the lab's public-export scanner (tools/public_export_lib.py): private terms
 from config/anonymization_terms.PRIVATE.txt (`<category>\\t<term>`), case- and diacritic-insensitive with
 [space _ . -] allowed between words; plus the machine's own hostname, $USER, $HOME and machine-id read at
 runtime so a stale term file cannot hide them. Term values are never printed.

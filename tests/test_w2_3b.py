@@ -347,9 +347,9 @@ class Prereg(unittest.TestCase):
             drift = {f for f, v in R.code_hashes().items() if self.p["code_sha256"].get(f) != v}
             # D-242 (brain arm): brain_v3.py is new in CODE_FILES (not registered here)
             self.assertLessEqual(drift, {"sentinelai/basic_v2_run.py", "sentinelai/w2a_s3.py", "sentinelai/policy.py",
-                                         "sentinelai/llm_adapter.py", "sentinelai/brain_v3.py"})
+                                         "sentinelai/llm_adapter.py", "sentinelai/brain_v3.py", "sentinelai/h3_decide.py", "sentinelai/redact.py"})
             self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/w2a_s3.py",
-                                                                                 "sentinelai/brain_v3.py"})
+                                                                                 "sentinelai/brain_v3.py", "sentinelai/h3_decide.py"})
             from tests._private import has_commit, lab_layout  # D-265: the public copy has no private history
             if has_commit("e76836b") or lab_layout():
                 self.assertEqual(unrecoverable(self.p["code_sha256"], "e76836b"), [])

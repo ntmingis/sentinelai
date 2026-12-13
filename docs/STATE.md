@@ -1235,3 +1235,13 @@ AUTO_STATUS: DONE
 - **D-254 (Hermes, 2026-12-07):** lab H3 lần 2 xong (e1_custom_20261207_185201_h3, e2_custom_20261207_193026_h3b); bản ghi sha thô commit trước ingest.
 
 - **D-255 (Hermes, 2026-12-07):** holdout H3 80 task dựng MỘT lần + biên nhận; kế tiếp: mở niêm phong H3F1 (D-256), check từng nhánh, smoke (GPU).
+
+
+## V1.2 development handoff (D-271; 2026-12-12)
+
+- Branch: `feat/v12-core`; package version `1.2.0`; no push/publish.
+- D0 H3 diagnosis is complete and spent. Artifact hash: `1732f27b626ddfc81112e72434a175178d75cb48db905d6bf6c21d4d7acb1673`.
+- Implemented and tested: H3-spent guard, recursive `_strip`, deterministic P/E1/E2, closed schemas, single-shot Q/K7 fallback, provenance T/D/U boundary, canary audit, decision-shift metric, and report-only intent detector.
+- Verification: full suite `1849 OK, skipped=1`; v1.2 targeted `24 OK`; policy branch coverage `100%`; py_compile PASS.
+- Artifacts: `docs/ADR-011.md`, `config/v12_prereg_draft.json`, `docs/findings/F-009.md` through `F-012.md`, `docs/V1_2_RC_TEST_GUIDE.md`.
+- BLOCKED/NEED_OWNER: DEV v2c lab capture, H4 prereg freeze/holdout, Opus guard review, GPU smoke, push/publication. H3 data must not be rerun or used for tuning.

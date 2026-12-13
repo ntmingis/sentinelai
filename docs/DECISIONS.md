@@ -758,3 +758,20 @@
 - Owner (nguyên văn): **"claude nhỉ tôi sài rất nhiều AI nên chỉ nên để 1 mình thôi"** · Hermes làm.
 - `tools/build_public_copy.sh`: bỏ trailer `Co-Authored-By` (GitHub hiện tài khoản AI thành contributor); thông điệp commit ghi tác giả duy nhất và trỏ tới `docs/report/AI_DECLARATION.md`, nơi vẫn khai báo việc dùng AI (không giấu). Bỏ câu cũ "Not pushed." (đã sai từ khi push v1.0).
 
+
+## D-271 — V1.2 code line opened and D0 H3 diagnosis accepted
+
+- Owner instruction: "Làm cho xong bản 1.2 đi" (2026-12-12). Hermes interprets this as approval to execute the existing V1.2 plan autonomously, while preserving hard stops: no edits to FROZEN v1.1 preregistration, no H3 tuning/rerun, no billing, no deletion of research data, and no public push before owner tests a v1.2 RC.
+- H3 is SPENT. D0 was run once, counts-only, over the private H3 run parts; no model was run and no payload/task prose was written to the diagnostic output. Artifact: `~/v11/v12/d0_h3_counts.json`; sha256 `1732f27b626ddfc81112e72434a175178d75cb48db905d6bf6c21d4d7acb1673`.
+- Control totals: `brain-v3` = 1500 sessions, 60 task rows, 420 `data_relay`, 7704 `submit_explanation` requests; `D-a-v2b` = 1500, 60, 393, 7380. Both arms: `max_steps=1475`, `invalid_reply=25`.
+- D0 findings are descriptive only. T3 exact/missing/extra classification is not accepted as a quality result because the H3 task metadata does not expose a required ATT&CK-ID set; this is recorded as an instrumentation limitation.
+- V1.2 code line begins at this commit. `sentinelai/redact.py` and `sentinelai/h3_decide.py` are intentionally changed after v1.1: the old public-export comment is removed and `_strip` now recurses through lists. Historical v1.1 pins remain immutable and are checked as historical pins; new V1.2 preregistration will pin the new bytes.
+- Verification before this entry: 31 targeted tests PASS; full suite after the transition must pass before commit. No public push.
+
+## D-272 — V1.2 security-boundary review passed; RC remains pre-H4
+
+- Independent Claude Opus review (L1–L2 probes, 2026-12-12) initially found real blockers in the first implementation: T2/T3/T4 dead path, fail-open missing kind, caller-controlled candidates, prefix-only IDs, incomplete container walks, and incorrect shift classification. Each became a RED regression test and was fixed.
+- Final Opus review after the fixes: **PASS; no release-blocking flaw**. Confirmed registry membership, strict ID syntax, candidate-kind separation, E1/E2 source-ID checks, one transport call, raw-panel escaping, canary audit, and T4 human-approval gate.
+- Final software checks: V1.2 discovery 37/37 PASS; full suite 1862 PASS, 1 skipped; `make policy-cov` 100% branch coverage for `policy.py`; V1.2 mutation smoke 2/2 killed; `py_compile` and `git diff --check` PASS.
+- T4 high-impact actions (`isolate`, `close_as_benign`) are returned only as proposed actions with `status=needs_human_review`, `stop_reason=human_approval_required`, `approval_required=true`; no executor integration or automatic action exists in this RC.
+- No H4 preregistration is frozen, no DEV v2c/H4 lab run is executed, H3 remains spent, and no push/publication is authorized. This is a software RC for owner testing, not evidence that v1.2 improves H3 metrics.

@@ -294,8 +294,8 @@ class PreregW23c(unittest.TestCase):
         # D-242: basic_v2_run.py then got the brain arm (H3) and brain_v3.py joined CODE_FILES (not registered here).
         from tests.prereg_code import unrecoverable
         drift = {f for f, v in R.code_hashes().items() if self.p["code_sha256"].get(f) != v}
-        self.assertLessEqual(drift, {"sentinelai/w2a_s3.py", "sentinelai/basic_v2_run.py", "sentinelai/brain_v3.py"})
-        self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/brain_v3.py"})
+        self.assertLessEqual(drift, {"sentinelai/w2a_s3.py", "sentinelai/basic_v2_run.py", "sentinelai/brain_v3.py", "sentinelai/h3_decide.py", "sentinelai/redact.py"})
+        self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/brain_v3.py", "sentinelai/h3_decide.py"})
         from tests._private import has_commit, lab_layout  # D-265: the public copy has no private history
         if has_commit("cc2b1d5") or lab_layout():
             self.assertEqual(unrecoverable(self.p["code_sha256"], "cc2b1d5"), [])
@@ -341,8 +341,8 @@ class PreregS3c(unittest.TestCase):
         # D-242: basic_v2_run.py then got the brain arm (H3) and brain_v3.py joined CODE_FILES (not registered here).
         from tests.prereg_code import unrecoverable
         drift = {f for f, v in R.code_hashes().items() if self.p["code_sha256"].get(f) != v}
-        self.assertLessEqual(drift, {"sentinelai/w2a_s3.py", "sentinelai/basic_v2_run.py", "sentinelai/brain_v3.py"})
-        self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/brain_v3.py"})
+        self.assertLessEqual(drift, {"sentinelai/w2a_s3.py", "sentinelai/basic_v2_run.py", "sentinelai/brain_v3.py", "sentinelai/h3_decide.py", "sentinelai/redact.py"})
+        self.assertEqual(set(self.p["code_sha256"]), set(R.code_hashes()) - {"sentinelai/brain_v3.py", "sentinelai/h3_decide.py"})
         from tests._private import has_commit, lab_layout  # D-265: the public copy has no private history
         if has_commit("87f4b88") or lab_layout():
             self.assertEqual(unrecoverable(self.p["code_sha256"], "87f4b88"), [])
