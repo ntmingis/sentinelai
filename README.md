@@ -3,7 +3,7 @@
 **An offline, reproducible lab for checking whether container detections and LLM security-investigation agents
 actually hold up — including when an attacker plants instructions in the logs the agent reads.**
 
-Solo project by Minh Nguyen · v1.2.0 · research prototype (not a production product) · code Apache-2.0, data CC-BY-4.0
+Minh Nguyen · v1.2.0 · research prototype (not a production product) · code Apache-2.0, data CC-BY-4.0
 
 ---
 
