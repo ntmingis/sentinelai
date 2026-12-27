@@ -10,8 +10,12 @@
 > Do not rely on it as your only protection. Attack programs, test cases and reviews were produced largely with automated tools,
 > and no outside expert has repeated the results.
 
-This branch holds the finished and measured core of version 1.3, with its own short history. Version 1.2 is on the
-[`main`](https://github.com/ntmingis/sentinelai/tree/main) branch and is a different code base.
+### Branch guide (v1.3 vs. v1.2)
+
+| Branch | Scope | Automated tests |
+|---|---|---|
+| **`release/v1.3-ready`** *(this default branch — v1.3)* | Default-deny `nftables` egress gateway, `ssh-keygen` signed time/byte-bounded approvals & revocations, hash-chained append-only SQLite ledger, Falco lab auto-cut | **539** tests |
+| **[`main`](https://github.com/ntmingis/sentinelai/tree/main)** *(v1.2 — separate codebase)* | Offline Falco + `auditd` telemetry correlation pipeline, read-only Falco/Sigma `audit-rules` static checks (`file:line` evidence), and local-LLM indirect prompt-injection evaluation | **1,862** unit tests |
 
 ## What it does
 
