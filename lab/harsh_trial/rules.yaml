@@ -1,0 +1,25 @@
+# Sensor rules of the lab trial: the signals of the D-303 recording plus sendmmsg (D-310). Separate file, never merged into other rules.
+# Records signals with full lineage; it decides nothing. No exception for processes named runc.
+- macro: rsg_container
+  condition: (container.id != host and container.id != "")
+
+- rule: RSG exec
+  desc: every successful exec in a container, with memfd flag and process lineage
+  condition: evt.type in (execve, execveat) and evt.res = SUCCESS and rsg_container
+  output: >
+    rsg exec | %evt.type %evt.res %proc.pid %proc.ppid %proc.apid[1] %proc.apid[2] %proc.apid[3] %proc.apid[4] %proc.apid[5]
+    %proc.apid[6] %proc.apid[7] %proc.apid[8] %proc.pid.ts %proc.name %proc.pname %proc.exepath %proc.cmdline
+    %proc.is_exe_from_memfd %proc.sid %proc.pgid %proc.stdin.type %proc.env[LD_PRELOAD] %container.id %container.name %user.uid
+  priority: NOTICE
+  tags: [rsg_dev]
+
+- rule: RSG connect
+  desc: every outbound connection attempt or addressed datagram from a container; for a connect that waited and failed the address is only in evt.args (D-314)
+  condition: evt.type in (connect, sendto, sendmsg, sendmmsg) and rsg_container and
+    (fd.rip exists or (evt.type = connect and fd.type in (ipv4, ipv6)))
+  output: >
+    rsg connect | %evt.type %evt.res %proc.pid %proc.ppid %proc.apid[1] %proc.apid[2] %proc.apid[3] %proc.apid[4] %proc.apid[5]
+    %proc.apid[6] %proc.apid[7] %proc.apid[8] %proc.pid.ts %proc.name %proc.pname %proc.exepath %proc.is_exe_from_memfd %proc.sid %proc.pgid %fd.rip %fd.rport %fd.sip %fd.sport %fd.cip %fd.cport %fd.lip %fd.lport %fd.is_server %fd.name %evt.args %fd.l4proto
+    %fd.type %container.id %container.name %user.uid
+  priority: NOTICE
+  tags: [rsg_dev]

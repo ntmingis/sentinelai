@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SentinelAI canonical event v1",
+  "description": "One normalised telemetry record. Every adapter in v1.3 Sprint 2 emits trust_class U (untrusted). Free text from the source lives only inside attrs and only in the content-addressed JSONL artifact; ledger columns never copy it.",
+  "$comment": "Validator subset: type, required, enum, const, properties, additionalProperties (true/false), pattern, minimum, maximum (sentinelai/v13_event.py). OTel GenAI attributes are status Development; this schema and the otel_genai adapter follow github.com/open-telemetry/semantic-conventions-genai@203e363943bd35b0f1d32cc9ba8bc17bb64b181d (Apache-2.0). A change of that commit is a visible version bump of the adapter parser_version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "source", "ts_ns", "trust_class", "artifact_sha256", "raw_ref", "kind", "attrs"],
+  "properties": {
+    "schema_version": {"const": "event_v1"},
+    "event_id": {"type": "string", "pattern": "^evt-[0-9a-f]{64}$"},
+    "source": {"type": "string", "enum": ["falco", "auditd", "otel_genai"]},
+    "ts_ns": {"type": "integer", "minimum": 1, "maximum": 253402300799999999999},
+    "trust_class": {"const": "U"},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "raw_ref": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:#/-]{0,199}$"},
+    "kind": {"type": "string", "enum": ["process_exec", "memfd_create", "ptrace", "bpf", "file_open", "file_write", "network_connect", "network_send", "other", "invoke_agent", "chat", "execute_tool"]},
+    "attrs": {"type": "object"}
+  }
+}

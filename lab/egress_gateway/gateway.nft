@@ -1,0 +1,71 @@
+# The only way out of the lab containers. Default deny; the set is a list of approved paths, empty at start.
+# Replies are accepted by direction, not by state alone: with a plain "ct state established accept" a session that is already
+# open would survive the removal of its path.
+flush ruleset
+table inet sentinel_access {
+  set allowed {
+    type ipv4_addr . ipv4_addr . inet_proto . inet_service
+    flags interval
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established ct direction reply accept
+    ip saddr . ip daddr . meta l4proto . th dport @allowed accept
+    # An answer instead of silence: a program that waits for its connection is told at once, and only then does the sensor report the
+    # attempt with its address (D-314). Nothing is let through; whoever tries many ports does get his "no" faster.
+    meta l4proto tcp counter reject with tcp reset
+    counter reject with icmpx admin-prohibited
+  }
+}
+# How much may leave on an approved path (D-318). A second "no" behind the first: a path needs an entry in both tables, an entry here holds a
+# number of bytes, and the kernel lets nothing out once they are used. It does not fill up again by itself: that takes a program that is
+# running and still finds the approval. When the table above is deleted, this one still refuses everything without an entry.
+table inet sentinel_budget {
+  map budgets {
+    type ipv4_addr . ipv4_addr . inet_proto . inet_service : quota
+    flags interval
+  }
+  chain forward {
+    type filter hook forward priority 10; policy drop;
+    ct state established ct direction reply accept
+    quota name ip saddr . ip daddr . meta l4proto . th dport map @budgets accept
+    meta l4proto tcp counter reject with tcp reset
+    counter reject with icmpx admin-prohibited
+  }
+}
+# Emergency block of one container, before anything else is looked at. The kernel drops the element after its timeout and refuses a
+# third one, whatever the program that fills it does.
+table inet sentinel_block {
+  set blocked {
+    type ipv4_addr
+    size 2
+    flags timeout
+  }
+  chain forward {
+    type filter hook forward priority -10; policy accept;
+    ip saddr @blocked counter drop
+    ip daddr @blocked counter drop
+  }
+}
+# Who wants to go where, approved or not, counted before the decision and without any part in it (D-316). An entry lives an hour after its last
+# packet. IPv6 has no approved paths and only a number (D-317). When the table is full the last rule counts what found no room.
+table inet sentinel_watch {
+  set flows {
+    type ipv4_addr . ipv4_addr . inet_proto . inet_service
+    size 4096
+    flags dynamic,timeout
+    timeout 1h
+  }
+  chain forward {
+    type filter hook forward priority -5; policy accept;
+    ct direction original meta l4proto { tcp, udp } update @flows { ip saddr . ip daddr . meta l4proto . th dport counter } return
+    ct direction original meta nfproto ipv6 meta l4proto { tcp, udp } counter return
+    ct direction original meta l4proto { tcp, udp } counter
+  }
+}
+table ip sentinel_nat {
+  chain post {
+    type nat hook postrouting priority srcnat;
+    masquerade
+  }
+}

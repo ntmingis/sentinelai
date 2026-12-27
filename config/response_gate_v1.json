@@ -1,0 +1,26 @@
+{
+  "schema": "response_policy_v1",
+  "site_id": "lab",
+  "correlation_window_seconds": 30,
+  "max_evidence_age_minutes": 60,
+  "limits": {
+    "max_active_blocks": 2,
+    "max_blocks_per_hour": 3,
+    "ttl_default_minutes": 15,
+    "ttl_max_minutes": 60
+  },
+  "fp_budget": {
+    "false_allow_per_week": 1
+  },
+  "approval_contacts": [],
+  "playbooks": [],
+  "actions": {
+    "block_container_egress": {
+      "reversible": true,
+      "rollback": "ttl_expiry",
+      "destroys_evidence": false,
+      "ttl_max_minutes": 60,
+      "zone_kinds": ["docker_lab", "it"]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Lab trial; self-contained. Metrics every second: the gate waits for a snapshot after the attack before it may act.
+config_files: []
+rules_files: ["@RULES@"]
+engine: {kind: modern_ebpf, modern_ebpf: {cpus_for_each_buffer: 1, buf_size_preset: 5}}
+load_plugins: [container]
+plugins:
+  - name: container
+    library_path: libcontainer.so
+    init_config: {label_max_len: 100, with_size: false}
+priority: debug
+json_output: true
+json_include_output_property: true
+buffered_outputs: false
+syscall_event_drops: {threshold: 0, actions: [log, alert], rate: 1, max_burst: 1000}
+metrics: {enabled: true, interval: 1s, output_rule: true, resource_utilization_enabled: false, state_counters_enabled: false, kernel_event_counters_enabled: true, libbpf_stats_enabled: false, convert_memory_to_mb: true, include_empty_values: true}
+file_output: {enabled: true, keep_alive: true, filename: "@OUT@"}
+stdout_output: {enabled: false}
+syslog_output: {enabled: false}
+webserver: {enabled: false}
+watch_config_files: false
