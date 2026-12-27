@@ -116,6 +116,7 @@ not mean that no data leaked. Every line was measured in one lab, with harmless 
   1,200 stored approvals a revoked path was measured closing after 23 to 32 seconds, past the 15-second limit (simulated kernel, real signatures). The
   measurements in the report used only a few approvals.
 - If very many approvals are stored, the ledger is slow to read and a revocation can then take longer than its 15-second limit; those approvals are added by a trusted operator, not by a container.
+- If the administrators replace the root key, approvals that were revoked under the old key count as approved again and nothing warns of it; this needs administrator rights, not a container, and has so far been reproduced only in simulation, not on the real lab.
 - **The automatic cut can come late or not at all** when the host itself is in trouble. A person is told then. The refusal by default does not depend on it.
 - **Keep the sensor's output and the record on a disk that containers cannot fill.** If Sentinel's own log shares the system disk, the disk is full,
   and the link to the gateway breaks at the same time, Sentinel goes completely silent (seen 3 of 3).
