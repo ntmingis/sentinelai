@@ -4,7 +4,13 @@ SentinelAI limits where programs in Linux containers can send data, and keeps a 
 
 > **Status: research prototype, tested in one lab.** On a real system it is fit to observe, not to cut connections by itself.
 > Do not rely on it as your only protection.
+In short: If an attacker takes over an application running in a Linux container, SentinelAI limits where that application can send data. Every destination needs a signed approval that expires and can be revoked.
 
+What this project shows: Linux container and network security (Docker, nftables), attack detection (Falco), signed approvals and tamper-evident logging, Python, and testing with pass criteria fixed in advance.
+
+Results, one lab: no data reached an unapproved destination in 80 of 80 runs with a program running from memory. Data did leak through approved destinations (20 of 20). 539 automated tests pass.
+
+Status: student research prototype, not a finished product. Attack programs, test cases and reviews were produced largely with automated tools, and no outside expert has repeated the results.
 This branch holds the finished and measured core of version 1.3, with its own short history. Version 1.2 is on the
 [`main`](https://github.com/ntmingis/sentinelai/tree/main) branch and is a different code base.
 
