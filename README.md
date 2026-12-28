@@ -4,7 +4,7 @@
 
 **What this project shows:** Linux container and network security (Docker, nftables), attack detection (Falco), signed approvals and tamper-evident logging, Python, and testing with pass criteria fixed in advance.
 
-**Results, one lab:** no data reached an unapproved destination in 80 of 80 runs with a program running from memory. Data did leak through approved destinations (20 of 20). 539 automated tests pass.
+**Results, one lab:** no data reached an unapproved destination in 20 of 20 runs in each of four variants of a program running from memory. Data did leak through approved destinations (20 of 20). 539 automated tests pass.
 
 > **Status: student research prototype, tested in one lab.** On a real system it is fit to observe, not to cut connections by itself.
 > Do not rely on it as your only protection. Attack programs, test cases and reviews were produced largely with automated tools,
@@ -98,7 +98,7 @@ not mean that no data leaked. Every line was measured in one lab, with harmless 
 | How long did data flow after a revocation? | At most 11.0 s |
 | The same, with the system disk completely full | At most 10.044 s in 6 runs, against a limit of 15 s |
 | The same, under faults of the ledger, the budget program or the gateway | Up to 33.59 s, against a limit of 35 s |
-| How long until the automatic cut, with the system disk completely full? | At most 1.68 s in 5 runs, against a limit of 10 s |
+| How long until the automatic cut, with the system disk completely full? | At most 1.76 s in 9 runs (5 by the author, at most 1.68 s; 4 by the reviewer, at most 1.76 s), against a limit of 10 s |
 | Was a legitimate tool that runs from memory cut by mistake? | **Yes, 20 of 20** (earlier version) |
 
 ## Known Limitations & NOT TESTED
@@ -123,6 +123,8 @@ not mean that no data leaked. Every line was measured in one lab, with harmless 
   measurements in the report used only a few approvals.
 - If very many approvals are stored, the ledger is slow to read and a revocation can then take longer than its 15-second limit; those approvals are added by a trusted operator, not by a container.
 - If the administrators replace the root key, approvals that were revoked under the old key count as approved again and nothing warns of it; this needs administrator rights, not a container, and has so far been reproduced only in simulation, not on the real lab.
+- If the system clock is set back, a revocation stops counting until the clock catches up. This has been reproduced only in simulation, not on the real lab.
+- If an old copy of the ledger is put back while the program is stopped, a revoked path can open again and nothing warns of it. This was shown in simulation on two later patched versions; for this version it is inferred, not tested.
 - **The automatic cut can come late or not at all** when the host itself is in trouble. A person is told then. The refusal by default does not depend on it.
 - **Keep the sensor's output and the record on a disk that containers cannot fill.** If Sentinel's own log shares the system disk, the disk is full,
   and the link to the gateway breaks at the same time, Sentinel goes completely silent (seen 3 of 3).
@@ -133,7 +135,7 @@ not mean that no data leaked. Every line was measured in one lab, with harmless 
 
 **NOT TESTED**
 - Real malware or ransomware, a real company's data or load, a second machine, or long periods of running.
-- Power loss, a physically broken disk, and the system clock set back.
+- Power loss, and a physically broken disk.
 - A sensor whose own files are on a full disk.
 - Other versions of the kernel, Docker, nftables or Falco.
 
