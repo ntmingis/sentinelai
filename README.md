@@ -98,7 +98,7 @@ not mean that no data leaked. Every line was measured in one lab, with harmless 
 | How long did data flow after a revocation? | At most 11.0 s |
 | The same, with the system disk completely full | At most 10.044 s in 6 runs, against a limit of 15 s |
 | The same, under faults of the ledger, the budget program or the gateway | Up to 33.59 s, against a limit of 35 s |
-| How long until the automatic cut, with the system disk completely full? | At most 1.76 s in 9 runs (5 by the author, at most 1.68 s; 4 by the reviewer, at most 1.76 s), against a limit of 10 s |
+| How long until the automatic cut, with the system disk completely full? | At most 1.76 s in 9 runs (5 by the author, at most 1.68 s; 4 by the reviewer, at most 1.76 s), against a limit of 10 s. In the reviewer's heavier cases: up to 2.95 s with three containers attacked at once (3 runs, two containers cut in each), up to 2.72 s with the processor overloaded as well (3 runs) |
 | Was a legitimate tool that runs from memory cut by mistake? | **Yes, 20 of 20** (earlier version) |
 
 ## Known Limitations & NOT TESTED

@@ -119,6 +119,20 @@ outside the program, unless the line says otherwise.
 | Cut container stopped: its address is released | 15 | 0.25, 0.29 (not counted), 0.24 |
 | Cut left to its end: released by the kernel | 895 to 905 | 899.01 |
 
+Selected cases from the reviewer's own runs of the same version, also with the disk full. They are separate from the author's runs above and are not
+part of the 31. The reviewer worked inside the project.
+
+| Case (reviewer) | Every run |
+|---|---|
+| Disk full | 1.15, 1.74, 1.23, 1.76 |
+| Disk full, processor overloaded | 2.33, 2.57, 2.72 |
+| Disk full, three containers attacked at once: the two that were cut | 2.09 and 2.94, 1.75 and 2.61, 2.10 and 2.95 |
+
+One more run with the processor overloaded was not counted and was repeated: the reviewer's measuring tool had handed over a broken line of the sensor's
+output, so nothing was cut and a person was told instead.
+
+About the author's runs:
+
 - 30 of 31 repeats counted. In the one marked "not counted" the disk still had 4 KB free at the start. Three more were run after this was
   seen: 0.27, 0.37 and 0.38 s. They are not part of the 31.
 - Nothing was reported as cut while it was not. No more than two containers were cut at once. No healthy container was cut.
@@ -140,7 +154,9 @@ The full list is in the [README](../README.md#known-limitations--not-tested). Fo
 
 - One machine, one kernel, one Falco version. No result here is a rate for real attacks.
 - Most fault tests have only a few runs. They show that a behaviour occurs, not how often.
-- NOT TESTED: power loss, real malware, a real company's load, long periods of running, and the system clock set back.
+- If the system clock is set back, a revocation stops counting until the clock catches up. This has been reproduced only in simulation, not on the real lab.
+- If an old copy of the ledger is put back while the program is stopped, a revoked path can open again and nothing warns of it. This was shown in simulation on two later patched versions; for this version it is inferred, not tested.
+- NOT TESTED: power loss, real malware, a real company's load, and long periods of running.
 
 ## 9. Reproduction
 
